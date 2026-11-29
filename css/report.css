@@ -59,7 +59,9 @@ caption {text-align:start;font-size:.9rem;color:#afbdd1;margin-bottom:10px;}
 .finding header {display:flex;gap:12px;color:#b5c4da;}
 .finding header code {color:#fff;}
 .finding h3 {margin-top:6px;}
-.shot-row { display:grid; grid-template-columns:104px minmax(0,1fr); gap:12px 16px; align-items:start; margin-top:12px; padding:8px 0; }
+.pair-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:4px 28px; margin-top:8px; }
+.pair-grid > .finding { border-top:0; border-bottom:1px solid #243046; }
+.shot-row { display:grid; grid-template-columns:104px minmax(0,1fr); gap:12px 16px; align-items:start; margin-top:12px; padding:10px 0 12px; }
 .shot-row img { width:100%; height:auto; border-radius:14px; border:1px solid #31445f; background:#070d18; }
 .shot-row p { max-width:none; }
 .shot-pair, .frame-grid { display:flex; flex-wrap:wrap; gap:12px; margin-top:14px; }
@@ -83,6 +85,7 @@ caption {text-align:start;font-size:.9rem;color:#afbdd1;margin-bottom:10px;}
     .cover-meta {display:flex;gap:20px;max-width:none;}
     .tools {gap:5px;}
     .sample-note {margin-bottom:18px;}
+    .pair-grid { grid-template-columns: 1fr; }
     .shot-row { grid-template-columns: 92px minmax(0,1fr); gap: 12px; }
     .shot-pair { flex-wrap: wrap; }
     .shot-pair img { width: 72px; }
