@@ -76,6 +76,9 @@
         const trigger = event.target.closest('[data-open-drawer],a[href="#account"],a[href="#order"],a[href="#language"]');
         if (trigger) {
             event.preventDefault();
+            if ((trigger.dataset.openDrawer || trigger.getAttribute('href') || '') .includes('guide')) {
+                window.SiteGuides?.show(trigger.dataset.guideTab || 'play-console');
+            }
             open(trigger.dataset.openDrawer || trigger.getAttribute('href').slice(1));
         } else if (event.target.closest('[data-close-drawer]') || event.target === backdrop) close();
     });
@@ -101,6 +104,20 @@
     }
     window.addEventListener('hashchange',fromHash);
     window.addEventListener('popstate',fromHash);
+    const guideTabs = ['play-console','play-reviews','team-size'];
+    function showGuide(name) {
+        const tab = guideTabs.includes(name) ? name : 'play-console';
+        document.querySelectorAll('#guide [data-guide]').forEach(button => {
+            button.setAttribute('aria-selected', String(button.dataset.guide === tab));
+        });
+        document.querySelectorAll('#guide [data-guide-panel]').forEach(panel => {
+            panel.hidden = panel.dataset.guidePanel !== tab;
+        });
+    }
+    document.querySelectorAll('#guide [data-guide]').forEach(button => {
+        button.addEventListener('click', () => showGuide(button.dataset.guide));
+    });
+    window.SiteGuides = {show:showGuide};
     window.SiteDrawers = {open,close,get active(){return active;}};
     setExpanded();fromHash();
 })();

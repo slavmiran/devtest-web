@@ -36,6 +36,7 @@
         state = defaults();
         let saved;
         try {saved = JSON.parse(localStorage.getItem(key()) || 'null');} catch (_) {}
+        let paypalCoerced = false;
         if (saved && typeof saved === 'object') {
             Object.keys(state).forEach(name => {
                 if (typeof state[name] === 'boolean') state[name] = saved[name] === true;
@@ -45,10 +46,15 @@
             state.fiatOrderId = Number.isSafeInteger(saved.fiatOrderId) && saved.fiatOrderId > 0 ? saved.fiatOrderId : null;
             if (!['free','paid'].includes(state.appType)) state.appType = 'free';
             if (!['crypto','paypal','bank'].includes(state.paymentMethod)) state.paymentMethod = 'crypto';
+            if (state.paymentMethod === 'paypal' && SiteConfig.PAYPAL_ENABLED === false) {
+                state.paymentMethod = 'crypto';
+                paypalCoerced = true;
+            }
             if (!SiteUtils.exchanges.some(ex => ex.id === state.exchange)) state.exchange = 'binance';
         }
         document.getElementById('resume-banner').hidden = !state.appName && !state.testingLink;
         renderFields();
+        if (paypalCoerced) save();
     }
     function clearReceipt(clearInput = true) {
         receiptFile = null; uploadedProof = null;
@@ -157,6 +163,7 @@
             if (input instanceof RadioNodeList) Array.from(input).forEach(el => {el.disabled = busy || !!boundOrder;});
             else if (input) input.disabled = busy || !!boundOrder;
         });
+        applyPaypal();
         document.getElementById('project-picker').disabled = busy || !!boundOrder;
         document.getElementById('receipt').disabled = busy;
         field('exchange').disabled = busy;
@@ -176,6 +183,21 @@
         successBox.textContent = t(keyName,{code:lastSuccess.code}); successBox.hidden = false;
         successBox.classList.add('notranslate'); successBox.setAttribute('translate','no');
         SiteI18n.toast(successBox.textContent);
+    }
+    function applyPaypal() {
+        const allowed = SiteConfig.PAYPAL_ENABLED !== false;
+        const paypal = field('paymentMethod');
+        const input = paypal instanceof RadioNodeList ? Array.from(paypal).find(el => el.value === 'paypal') : null;
+        const choice = document.getElementById('paypal-choice');
+        const badge = document.getElementById('paypal-off');
+        if (input) input.disabled = !allowed || busy || !!boundOrder;
+        if (choice) choice.classList.toggle('is-disabled', !allowed);
+        if (badge) badge.hidden = allowed;
+        if (!allowed && state.paymentMethod === 'paypal') {
+            state.paymentMethod = 'crypto';
+            if (paypal instanceof RadioNodeList) paypal.value = 'crypto';
+            document.querySelectorAll('[data-payment]').forEach(el => {el.hidden = el.dataset.payment !== 'crypto';});
+        }
     }
     function validate(stage) {
         if (stage >= 1) {
@@ -235,6 +257,12 @@
     async function submit() {
         sync(); clearMessages();
         if (state.fullReview) return;
+        if (state.paymentMethod === 'paypal' && SiteConfig.PAYPAL_ENABLED === false) {
+            state.paymentMethod = 'crypto';
+            renderFields();
+            error('paypalUnavailable');
+            return;
+        }
         const issue = boundOrder ? '' : validate(2);
         if (issue) {setStep(['missingDetails','missingLicense'].includes(issue)?1:2,true);error(issue);return;}
         if (!requireSession() || !requireCommerce()) return;

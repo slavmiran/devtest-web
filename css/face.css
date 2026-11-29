@@ -36,6 +36,9 @@
 .path-options li::before { position: absolute; inset-inline-start: 0; top: .73em; content: ""; width: 5px; height: 1px; background: #8394af; }
 .path-sub { display: block; margin-top: 4px; padding-inline-start: 2px; color: #9aabc3; font-size: .86rem; line-height: 1.4; }
 .path-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: auto; padding-top: 18px; }
+@media (min-width: 768px) {
+  .path-card.mutual .path-foot { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+}
 .path-foot small { font-size: .79rem; }
 .path-foot small[hidden] { display: none !important; }
 .path-action { display: inline-flex; align-items: center; justify-content: center; min-height: 41px; border: 1px solid #ffffff30; border-radius: 7px; padding: 8px 15px; color: #e7edf8; background: #ffffff05; font-size: .9rem; font-weight: 600; }
@@ -46,6 +49,7 @@
 .gateway-links { justify-content: end; margin-top: 7px; }
 .gateway-links a { font-size: .83rem; padding-block: 6px; color: var(--quiet); }
 .route-link, .trail a, .chapter a:not(.button):not(.chapter-row) { color: #abc8ed; text-underline-offset: 4px; }
+button.route-link { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-align: start; }
 .trail { margin-bottom:24px; font-size:.87rem; gap:10px; overflow-wrap:anywhere; }
 .trail i { color:#536781; }
 .trail-current { color:var(--muted); text-decoration:none; }

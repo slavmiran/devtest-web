@@ -49,9 +49,16 @@
 .checkout-editor .payment-methods .choice { position:relative; display:block; padding:9px 8px; text-align:start; }
 .checkout-editor .payment-methods input { position:absolute; opacity:0; }
 .checkout-editor .payment-methods .choice:focus-within, .receipt-dropzone:focus-within { outline:2px solid #8cb5ff; outline-offset:2px; }
-.checkout-editor .payment-methods .choice-inner { flex-direction:row; justify-content:space-between; gap:4px; }
-.checkout-editor .payment-methods .choice-title { color:inherit; font-size:.88rem; }
+.checkout-editor .payment-methods .choice-inner { flex-direction:row; justify-content:space-between; gap:4px; min-width:0; }
+.checkout-editor .payment-methods .choice-title { display:flex; flex:1; flex-direction:column; align-items:flex-start; gap:4px; min-width:0; color:inherit; font-size:.88rem; }
 .checkout-editor .payment-methods .choice-price { margin:0; font-size:.94rem; }
+.checkout-editor .payment-methods .choice.is-disabled { opacity:.48; cursor:not-allowed; }
+.checkout-editor .payment-methods .pay-off { display:block; max-width:100%; margin:0; padding:1px 6px; border-radius:999px; background:#243044; color:#c5d0e0; font-size:.68rem; font-weight:650; letter-spacing:.01em; line-height:1.25; white-space:normal; overflow-wrap:anywhere; }
+.guide-tabs { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px; max-width:100%; }
+.guide-tabs button { border:1px solid #31455f; background:transparent; color:#c5d2e4; border-radius:999px; padding:6px 10px; font:inherit; font-size:.78rem; line-height:1.25; cursor:pointer; }
+.guide-tabs button[aria-selected="true"] { background:#1c3f86; border-color:#3d6ed4; color:#fff; }
+.guide-content h3 { margin:16px 0 6px; font-size:1rem; }
+.guide-inline { margin:8px 0 0; }
 #page-checkout-slot .wizard-footer { position:static; margin:18px 0 0; padding:0; background:transparent; border:0; }
 #page-checkout-slot .wizard-footer:has(>.button[hidden]+.button[hidden]) { display:none; }
 .plan-box { padding:clamp(20px,2vw,32px); border:1px solid #263751; border-radius:15px; background:#101c31; }

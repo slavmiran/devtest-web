@@ -14,6 +14,7 @@
         BOT_USERNAME: dev ? 'DevTestHub_bot' : 'Android12TestersBot',
         SUPPORT_URL: 'https://t.me/garantXchange',
         GROUP_EMAIL: 'google-play-dev-test@googlegroups.com',
+        PAYPAL_ENABLED: false,
         PAYPAL_URL: 'https://paypal.me/devtesthub/23USD',
         PAYPAL_EMAIL: 'pay.hubstation@gmail.com'
     });
