@@ -541,6 +541,18 @@
             event.preventDefault();if(!requireSession())return;error('pricesUnavailable');
         }
     }));
+    const linkShot = document.getElementById('link-shot');
+    function closeLinkShot() { if (linkShot) linkShot.hidden = true; }
+    document.addEventListener('click', event => {
+        if (event.target.closest('[data-open-link-shot]')) { event.preventDefault(); if (linkShot) linkShot.hidden = false; }
+        else if (event.target.closest('[data-close-link-shot]')) closeLinkShot();
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || !linkShot || linkShot.hidden) return;
+        event.preventDefault();
+        event.stopPropagation();
+        closeLinkShot();
+    }, true);
     window.addEventListener('save-draft',()=>{sync();save();});
     window.addEventListener('pagehide',()=>{sync();save();});
     window.addEventListener('language-changed',()=>{
