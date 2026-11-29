@@ -140,19 +140,16 @@
     function updateControls() {
         const final = inline() || state.step === 3;
         const loggedIn = SiteAPI.isLoggedIn();
-        nextButton.hidden = final && state.fullReview;
+        nextButton.hidden = false;
         nextButton.textContent = t(busy ? 'processing' : !final ? 'continue' : !loggedIn ? 'serviceAccountPay' : 'submitOrder');
         nextButton.disabled = busy || (final && loggedIn && (!commerceReady || !enabled));
         document.getElementById('payment-instructions').hidden = !loggedIn || !commerceReady || !enabled;
-        document.getElementById('standard-payment').hidden = state.fullReview;
-        document.getElementById('managed-payment').hidden = !state.fullReview;
+        document.getElementById('standard-payment').hidden = false;
+        document.getElementById('managed-payment').hidden = true;
         document.getElementById('stars-order').hidden = state.fullReview;
         document.getElementById('plan-amount').textContent = state.fullReview ? '$75' : commerceReady ? '$' + prices[state.paymentMethod] : '—';
         field('fullReview').disabled = busy || !!boundOrder;
-        if (state.fullReview) {
-            const message = [t('serviceMessage'), state.appName.trim(), SiteUtils.normalizeLink(state.testingLink)].filter(Boolean);
-            document.getElementById('managed-order-link').href = SiteConfig.SUPPORT_URL + '?text=' + encodeURIComponent(message.join('\n'));
-        }
+        paintDue();
         requisitesButton.disabled = busy || !commerceReady || !enabled || !SiteAPI.isLoggedIn() || !!boundOrder;
         document.getElementById('wizard-back').disabled = busy;
         document.getElementById('clear-draft').disabled = busy;
@@ -215,8 +212,9 @@
         const project = account?.projects?.find(p => String(p.app_id) === document.getElementById('project-picker').value);
         if (project && pkg === project.package_name) {parts.push('app_id=' + project.app_id, 'package=' + pkg);}
         else if (pkg) parts.push('package=' + pkg);
+        if (state.fullReview) parts.push('full_review=yes');
         if (state.paymentMethod === 'bank') parts.push('currency=' + SiteUtils.cleanNote(state.currency), 'bank=' + SiteUtils.cleanNote(state.bankName),
-            'personal_account=' + (state.personalAccount ? 'yes':'no'), 'base_amount=' + prices.crypto, 'fee_amount=' + (prices.bank - prices.crypto));
+            'personal_account=' + (state.personalAccount ? 'yes':'no'), 'base_amount=' + dueAmount('crypto'), 'fee_amount=' + (dueAmount('bank') - dueAmount('crypto')));
         if (state.paymentMethod === 'crypto') parts.push('exchange=' + SiteUtils.exchanges.find(ex=>ex.id === state.exchange).name);
         return parts;
     }
@@ -224,7 +222,7 @@
         const parts = notes();
         if (proof) parts.push('proof=' + proof);
         return {app_name:state.appName.trim(),app_type:state.appType,testing_link:SiteUtils.normalizeLink(state.testingLink),
-            payment_method:state.paymentMethod,amount_usd:prices[state.paymentMethod],create_mode:mode,notes:parts.join('; ')};
+            payment_method:state.paymentMethod,amount_usd:dueAmount(state.paymentMethod),create_mode:mode,notes:parts.join('; ')};
     }
     function requireSession() {
         if (SiteAPI.isLoggedIn()) return true;
@@ -256,7 +254,6 @@
     }
     async function submit() {
         sync(); clearMessages();
-        if (state.fullReview) return;
         if (state.paymentMethod === 'paypal' && SiteConfig.PAYPAL_ENABLED === false) {
             state.paymentMethod = 'crypto';
             renderFields();
@@ -300,7 +297,7 @@
         document.getElementById('resume-banner').hidden = false;
     }
     async function requisites() {
-        if (busy || state.fullReview || state.paymentMethod !== 'bank') return;
+        if (busy || state.paymentMethod !== 'bank') return;
         sync(); clearMessages();
         const issue = validate(2);
         if (issue) {error(issue);return;}
@@ -389,6 +386,19 @@
         paypal.dataset.priceSupported = String(prices.paypal === 23);
         updateControls();
     }
+    function dueAmount(method) {
+        return state.fullReview ? 75 : prices[method];
+    }
+    function paintDue() {
+        const quoted = state.fullReview ? {crypto:75, paypal:75, bank:75, paypalFee:0} : {...prices, paypalFee:Math.max(0, prices.paypal - prices.crypto)};
+        document.querySelectorAll('#order-form [data-price]').forEach(el => {
+            el.textContent = String(quoted[el.dataset.price] ?? prices[el.dataset.price]);
+        });
+        const local = {paypalInstructions:'currentPaypal', payPaypal:'currentPaypalButton', bankInstructions:'currentBank'};
+        Object.entries(local).forEach(([keyName, copy]) => {
+            document.querySelectorAll('#order-form [data-i18n="' + keyName + '"]').forEach(el => { el.textContent = t(copy, quoted); });
+        });
+    }
     function renderPrices() {
         document.querySelectorAll('[data-price]').forEach(el=>{el.textContent=String(prices[el.dataset.price]);});
         const values={...prices,paypalFee:Math.max(0,prices.paypal-prices.crypto)};
@@ -397,6 +407,7 @@
         for(const [keyName,copy] of Object.entries(keys))document.querySelectorAll('[data-i18n="'+keyName+'"]').forEach(el=>{el.textContent=t(copy,values);});
         document.getElementById('paypal-link').hidden=prices.paypal!==23;
         if(prices.paypal!==23)document.querySelector('[data-payment="paypal"] details').open=true;
+        paintDue();
         SiteUtils.protect();
     }
     form.addEventListener('input', event => {
@@ -419,8 +430,7 @@
         event.preventDefault(); if (busy) return;
         sync();clearMessages();
         if (inline() || state.step === 3) {
-            if (state.fullReview) document.getElementById('managed-order-link').click();
-            else if (SiteAPI.isLoggedIn()) submit();
+            if (SiteAPI.isLoggedIn()) submit();
             else requireSession();
             return;
         }
@@ -534,7 +544,7 @@
     window.addEventListener('save-draft',()=>{sync();save();});
     window.addEventListener('pagehide',()=>{sync();save();});
     window.addEventListener('language-changed',()=>{
-        setStep(state.step);renderBank();
+        setStep(state.step);renderBank();paintDue();
         if(lastErrorKey)errorBox.textContent=t(lastErrorKey,{env:SiteConfig.ENV.toUpperCase()});
         if(lastSuccess)successBox.textContent=t(lastSuccess.key,{code:lastSuccess.code});
         if(commerceReady)document.getElementById('commerce-state').textContent=t(enabled?'pricesReady':'commerceDisabled');

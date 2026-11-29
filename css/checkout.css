@@ -97,15 +97,26 @@
 .guide-shot summary { display:flex; align-items:center; gap:10px; width:fit-content; max-width:100%; color:#d7e0ee; list-style:none; }
 .guide-shot summary::-webkit-details-marker { display:none; }
 .guide-shot summary::marker { content:""; }
-.guide-content .guide-thumb { width:76px; height:52px; object-fit:cover; object-position:top; flex:none; margin:0; border:1px solid #3a4e6a; border-radius:7px; }
+.guide-content .guide-shot img {
+  width:76px; height:52px; max-width:100%; object-fit:cover; object-position:top; flex:none; margin:0;
+  border:1px solid #3a4e6a; border-radius:8px;
+  transition:width .42s cubic-bezier(.2,.7,.2,1), height .42s cubic-bezier(.2,.7,.2,1), border-radius .42s;
+}
 .guide-shot summary span { font-size:.92rem; }
-.guide-shot[open] .guide-thumb { border-color:#8eadd4; }
-.guide-shot a { display:block; }
-.guide-shot a img { margin:10px 0 0; border:1px solid #2a3b54; border-radius:10px; }
-.guide-paid { margin-top:22px; padding-top:18px; border-top:1px solid #253044; }
-.guide-paid h3 { margin:0 0 6px; font-size:1.05rem; }
-.guide-paid > p { margin:0 0 14px; color:#b7c4d8; }
+.guide-shot[open] summary { display:grid; width:100%; justify-items:start; }
+.guide-shot[open] summary span { order:-1; }
 .guide-shot summary:focus-visible { outline:2px solid #8cb5ff; outline-offset:3px; border-radius:8px; }
+.guide-paid { margin-top:8px; }
+.guide-paid > summary { width:fit-content; color:#d7e0ee; font-size:1rem; list-style:none; }
+.guide-paid > summary::-webkit-details-marker { display:none; }
+.guide-paid > summary::marker { content:""; }
+.guide-paid > summary::before { content:""; display:inline-block; width:.45em; height:.45em; margin-inline-end:8px; border-inline-end:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(-45deg) translateY(-1px); }
+.guide-paid[open] > summary::before { transform:rotate(45deg) translateY(-2px); }
+.guide-paid-body { margin-top:12px; padding-top:14px; border-top:1px solid #253044; }
+.guide-paid-body > p { margin:0 0 14px; color:#b7c4d8; }
+@media (prefers-reduced-motion:reduce) {
+  .guide-content .guide-shot img { transition:none; }
+}
 .guide-content .copy-row { max-width:100%; }
 .guide-content code { overflow-wrap:anywhere; min-width:0; }
 .guide-bottom { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-top:28px; }

@@ -135,7 +135,32 @@
             syncShots();
         });
     }
-    document.querySelectorAll('#guide .guide-shot').forEach(node => node.addEventListener('toggle', syncShots));
+    function layoutShot(node) {
+        const img = node.querySelector('img');
+        if (!img) return;
+        const apply = () => {
+            if (!node.open) {
+                img.style.width = '76px';
+                img.style.height = '52px';
+                img.style.objectFit = 'cover';
+                return;
+            }
+            const summary = node.querySelector('summary');
+            const full = Math.max(220, summary.clientWidth || node.clientWidth);
+            const ratio = img.naturalWidth > 0 && img.naturalHeight > 0 ? img.naturalWidth / img.naturalHeight : 1.5;
+            img.style.width = full + 'px';
+            img.style.height = Math.round(full / ratio) + 'px';
+            img.style.objectFit = 'contain';
+        };
+        if (node.open && !img.complete) img.addEventListener('load', apply, {once:true});
+        apply();
+    }
+    document.querySelectorAll('#guide .guide-shot').forEach(node => {
+        node.addEventListener('toggle', () => { syncShots(); layoutShot(node); });
+    });
+    window.addEventListener('resize', () => {
+        document.querySelectorAll('#guide .guide-shot[open]').forEach(layoutShot);
+    });
     window.SiteGuides = {show:showGuide};
     window.SiteDrawers = {open,close,get active(){return active;}};
     setExpanded();fromHash();

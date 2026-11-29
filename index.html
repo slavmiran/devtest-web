@@ -25,18 +25,18 @@
   <link rel="stylesheet" href="css/face.css?v=10">
   <link rel="stylesheet" href="css/chapters.css?v=10">
   <link rel="stylesheet" href="css/trust.css?v=15">
-  <link rel="stylesheet" href="css/checkout.css?v=14">
+  <link rel="stylesheet" href="css/checkout.css?v=15">
   <script src="js/config.js?v=9"></script>
   <script src="js/utils.js?v=8" defer></script>
   <script src="js/languages.js?v=8" defer></script>
   <script src="js/site-copy.js?v=13" defer></script>
   <script src="js/faq-copy.js?v=9" defer></script>
-  <script src="js/service-copy.js?v=12" defer></script>
+  <script src="js/service-copy.js?v=13" defer></script>
   <script src="js/trust-copy.js?v=9" defer></script>
   <script src="js/i18n.js?v=8" defer></script>
-  <script src="js/drawers.js?v=10" defer></script>
+  <script src="js/drawers.js?v=11" defer></script>
   <script src="js/api.js?v=8" defer></script>
-  <script src="js/wizard.js?v=10" defer></script>
+  <script src="js/wizard.js?v=11" defer></script>
   <script src="js/app.js?v=9" defer></script>
   <script src="js/landing.js?v=9" defer></script>
   <script src="js/trust.js?v=10" defer></script>
@@ -266,20 +266,20 @@
 <div data-guide-panel="play-console">
 <div class="guide-lead"><p><span data-i18n="serviceGuideIntro">Prepare the closed track in your own account. We only need the testing link.</span></p><button type="button" class="guide-shot-toggle" data-guide-shots aria-pressed="false"><span data-i18n="guideShotsShow">Show screenshots</span><span data-i18n="guideShotsHide" hidden>Hide screenshots</span></button></div>
 <ol class="guide-steps">
-<li><p><span data-i18n="serviceGroupStep">Select Google Groups under Closed testing → Testers and add this address.</span></p><div class="copy-row"><code>google-play-dev-test@googlegroups.com</code><button type="button" class="text-button" data-copy="google-play-dev-test@googlegroups.com" data-i18n="copy">Copy</button></div><details class="guide-shot"><summary><img class="guide-thumb" src="assets/guides/Group.png" alt=""><span data-i18n="guideShotGroup">Tester group</span></summary><a href="assets/guides/Group.png" target="_blank" rel="noopener"><img src="assets/guides/Group.png" alt="Add the tester group in the closed track" loading="lazy"></a></details></li>
-<li><p><span data-i18n="serviceCountryStep">Make the track available in all countries and regions so the team can join.</span></p><details class="guide-shot"><summary><img class="guide-thumb" src="assets/guides/Countries.png" alt=""><span data-i18n="guideShotCountries">Countries and regions</span></summary><a href="assets/guides/Countries.png" target="_blank" rel="noopener"><img src="assets/guides/Countries.png" alt="Track availability by country" loading="lazy"></a></details></li>
-<li><p><span data-i18n="servicePublishStep">Send the changes for review. Once the track is available, copy “Join on Android”.</span></p><details class="guide-shot"><summary><img class="guide-thumb" src="assets/guides/Review.png" alt=""><span data-i18n="guideShotReview">Send for review</span></summary><a href="assets/guides/Review.png" target="_blank" rel="noopener"><img src="assets/guides/Review.png" alt="Send track changes for review" loading="lazy"></a></details></li>
+<li><p><span data-i18n="serviceGroupStep">Select Google Groups under Closed testing → Testers and add this address.</span></p><div class="copy-row"><code>google-play-dev-test@googlegroups.com</code><button type="button" class="text-button" data-copy="google-play-dev-test@googlegroups.com" data-i18n="copy">Copy</button></div><details class="guide-shot"><summary><img class="guide-thumb" src="assets/guides/Group.png" alt="Add the tester group in the closed track"><span data-i18n="guideShotGroup">Tester group</span></summary></details></li>
+<li><p><span data-i18n="serviceCountryStep">Make the track available in all countries and regions so the team can join.</span></p><details class="guide-shot"><summary><img class="guide-thumb" src="assets/guides/Countries.png" alt="Track availability by country"><span data-i18n="guideShotCountries">Countries and regions</span></summary></details></li>
+<li><p><span data-i18n="servicePublishStep">Send the changes for review. Once the track is available, copy “Join on Android”.</span></p><details class="guide-shot"><summary><img class="guide-thumb" src="assets/guides/Review.png" alt="Send track changes for review"><span data-i18n="guideShotReview">Send for review</span></summary></details></li>
 </ol>
-<section class="guide-paid" aria-labelledby="guide-paid-title"><h3 id="guide-paid-title" data-i18n="serviceGuidePaid">If the app is paid</h3><p data-i18n="guidePaidLead">Also set up License Testing so testers can install the build without buying it.</p><ol class="guide-steps">
-<li><p data-i18n="license1">Open Settings → License testing in Play Console.</p><details class="guide-shot"><summary><img class="guide-thumb" src="assets/guides/Settings_l.png" alt=""><span data-i18n="guideShotLicense">License testing</span></summary><a href="assets/guides/Settings_l.png" target="_blank" rel="noopener"><img src="assets/guides/Settings_l.png" alt="License testing settings" loading="lazy"></a></details></li>
-<li><p data-i18n="license2">Choose Google Groups and add:</p><div class="copy-row"><code>google-play-dev-test@googlegroups.com</code><button type="button" class="text-button" data-copy="google-play-dev-test@googlegroups.com" data-i18n="copy">Copy</button></div><p data-i18n="license3">Keep <code>RESPOND_NORMALLY</code> and save.</p><details class="guide-shot"><summary><img class="guide-thumb" src="assets/guides/RESPOND_NORMALY_l.png" alt=""><span data-i18n="guideShotRespond">License response</span></summary><a href="assets/guides/RESPOND_NORMALY_l.png" target="_blank" rel="noopener"><img src="assets/guides/RESPOND_NORMALY_l.png" alt="License response and Google Group" loading="lazy"></a></details></li>
-</ol></section>
+<details class="guide-paid"><summary data-i18n="serviceGuidePaid">If the app is paid</summary><div class="guide-paid-body"><p data-i18n="guidePaidLead">Also set up License Testing so testers can install the build without buying it.</p><ol class="guide-steps">
+<li><p data-i18n="license1">Open Settings → License testing in Play Console.</p><details class="guide-shot"><summary><img class="guide-thumb" src="assets/guides/Settings_l.png" alt="License testing settings"><span data-i18n="guideShotLicense">License testing</span></summary></details></li>
+<li><p data-i18n="license2">Choose Google Groups and add:</p><div class="copy-row"><code>google-play-dev-test@googlegroups.com</code><button type="button" class="text-button" data-copy="google-play-dev-test@googlegroups.com" data-i18n="copy">Copy</button></div><p data-i18n="license3">Keep <code>RESPOND_NORMALLY</code> and save.</p><details class="guide-shot"><summary><img class="guide-thumb" src="assets/guides/RESPOND_NORMALY_l.png" alt="License response and Google Group"><span data-i18n="guideShotRespond">License response</span></summary></details></li>
+</ol></div></details>
 </div>
 <div data-guide-panel="play-reviews" hidden>
 <h3 data-i18n="guideReviews1H">During closed testing</h3>
 <p data-i18n="guideReviews1P">Reviews that participants leave on Google Play during the closed test are sent privately to the developer. They support a positive signal for passing moderation, but they do not become public after the app is released to the store.</p>
 <h3 data-i18n="guideReviews2H">A public review after release</h3>
-<p data-i18n="guideReviews2P">If you tested the app on the closed track and, after it goes live, you decide to leave an honest public review, leave the testing program first. Open the app’s page in Google Play, scroll down to “You’re a beta tester,” and tap “Leave.” After that, the review is published publicly.</p>
+<p data-i18n="guideReviews2P">If you tested the app on the closed track and, after it goes live, you decide to leave an honest public review, leave the testing program first. Open the app’s page in Google Play, scroll down to “You’re a beta tester,” and tap “Leave.” After that, you can leave a public review.</p>
 </div>
 <div data-guide-panel="team-size" hidden>
 <p data-i18n="guideTeamP">For a mutual closed test, recruit about 20 testers—a buffer above the minimum of 12. If each person spends a focused 1.5–2 minutes, the team together reaches about 30 minutes of real activity a day. That is a comfortable guide for a confident Google Play review, and it is the team’s shared contribution, not one person’s personal quota.</p>

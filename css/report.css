@@ -42,6 +42,7 @@ h1 {font-size:clamp(3.4rem,7.8vw,6.3rem);line-height:.98;letter-spacing:-.075em;
 .contents a:hover {text-decoration:underline;}
 .report-section {padding-block:26px; border-top:1px solid #263248;}
 .report-section:first-child {border:0; padding-top:0;}
+.section-no {margin:0 0 6px; color:#8fb0dc; font:600 .8rem/1 ui-monospace, "Cascadia Mono", monospace; letter-spacing:.08em;}
 .report-section h2 {font-size:clamp(1.45rem,2.35vw,2rem); line-height:1.18;letter-spacing:-.035em;margin:0 0 14px;text-wrap:balance;}
 .report-section h3 {font-size:1.08rem;line-height:1.4;margin-top:16px;margin-bottom:4px;}
 .report-section p,.report-section dd {color:#bdcadb;max-width:64ch;}

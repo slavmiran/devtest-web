@@ -5,8 +5,8 @@
         const selected = language === 'ru' ? 'ru' : 'en';
         document.documentElement.lang = selected;
         document.title = selected === 'ru'
-            ? 'Fieldnote · Пример отчёта о тестировании | DevTestHub'
-            : 'Fieldnote · Sample app testing report | DevTestHub';
+            ? 'Пример полного разбора | DevTestHub'
+            : 'Sample full review | DevTestHub';
         for (const control of controls) {
             control.setAttribute('aria-pressed', String(control.dataset.language === selected));
         }
