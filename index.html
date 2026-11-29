@@ -24,22 +24,22 @@
   <link rel="stylesheet" href="css/redesign.css?v=8">
   <link rel="stylesheet" href="css/face.css?v=10">
   <link rel="stylesheet" href="css/chapters.css?v=10">
-  <link rel="stylesheet" href="css/trust.css?v=13">
-  <link rel="stylesheet" href="css/checkout.css?v=12">
+  <link rel="stylesheet" href="css/trust.css?v=15">
+  <link rel="stylesheet" href="css/checkout.css?v=14">
   <script src="js/config.js?v=9"></script>
   <script src="js/utils.js?v=8" defer></script>
   <script src="js/languages.js?v=8" defer></script>
   <script src="js/site-copy.js?v=13" defer></script>
   <script src="js/faq-copy.js?v=9" defer></script>
-  <script src="js/service-copy.js?v=11" defer></script>
+  <script src="js/service-copy.js?v=12" defer></script>
   <script src="js/trust-copy.js?v=9" defer></script>
   <script src="js/i18n.js?v=8" defer></script>
-  <script src="js/drawers.js?v=9" defer></script>
+  <script src="js/drawers.js?v=10" defer></script>
   <script src="js/api.js?v=8" defer></script>
   <script src="js/wizard.js?v=10" defer></script>
   <script src="js/app.js?v=9" defer></script>
   <script src="js/landing.js?v=9" defer></script>
-  <script src="js/trust.js?v=9" defer></script>
+  <script src="js/trust.js?v=10" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Service","name":"DevTestHub Private Google Play Testing","serviceType":"Google Play closed testing","url":"https://devtesthub.app/","provider":{"@type":"Organization","name":"DevTestHub","url":"https://devtesthub.app/"},"description":"A developer community for mutual Google Play testing and for growing published apps. The same community runs a managed 15-day private test with 12+ real testers. A written app review is available in the extended package.","offers":[{"@type":"Offer","name":"Private test, crypto","price":"23","priceCurrency":"USD","url":"https://devtesthub.app/#services/testing"},{"@type":"Offer","name":"Private test, PayPal or bank","price":"23","priceCurrency":"USD","url":"https://devtesthub.app/#services/testing"},{"@type":"Offer","name":"Full written review","price":"75","priceCurrency":"USD","url":"https://devtesthub.app/#services/testing"}]}
   </script>
@@ -76,7 +76,7 @@
       <div class="path-foot"><a class="path-action" href="#services"><span translate="yes" data-i18n="homeServiceCta">Order a service</span></a></div>
     </article>
   </div>
-  <a href="#trust" class="stats-ribbon" data-stats-ribbon><span data-stats-link data-i18n="statsRibbonFallback">Explore community statistics</span><span data-stats-strip hidden></span></a>
+  <a href="#trust" class="stats-ribbon is-pulling" data-stats-ribbon aria-busy="true"><span data-stats-link data-i18n="statsRibbonFallback">Explore community statistics</span><span data-stats-strip hidden></span><span class="stats-pull" data-stats-pull aria-hidden="true"><span class="stats-pull-cell"><span class="stats-filament"><i></i><i></i><i></i><i></i></span><span data-i18n="statsRibbonFeedback">Dev feedback</span></span><span class="stats-pull-cell"><span class="stats-filament"><i></i><i></i><i></i><i></i></span><span data-i18n="statsRibbonCycles">Released on Google Play</span></span><span class="stats-pull-cell"><span class="stats-filament"><i></i><i></i><i></i><i></i></span><span data-i18n="statsRibbonMedia">Media reports</span></span><span class="stats-pull-cell"><span class="stats-filament"><i></i><i></i><i></i><i></i></span><span data-i18n="statsRibbonDevices">Device configs</span></span><span class="stats-pull-cell"><span class="stats-filament"><i></i><i></i><i></i><i></i></span><span data-i18n="statsRibbonCheckins">Tests · 30d</span></span></span></a>
   <nav class="gateway-links" aria-label="Resources"><a href="#faq"><span translate="yes" data-i18n="homeQuestions">Questions & answers</span></a><a href="#build"><span translate="yes" data-i18n="homeTeam">Build with us</span></a></nav>
 </section>
 <section data-view id="community" class="chapter editorial community-index">
@@ -183,6 +183,17 @@
 <nav class="trail"><a href="#top" class="crumb" data-i18n="directoryHome">Home</a><i aria-hidden="true">/</i><span class="trail-current" aria-current="page" data-i18n="statsTitle">The community in numbers</span></nav>
 <h1 data-i18n="statsTitle">The community in numbers</h1>
 <p class="chapter-lead" data-i18n="statsLead">See who’s testing now and what developers have reported from their devices.</p>
+<div class="stats-pull-board" data-stats-pull aria-hidden="true">
+<div class="stats-heroes">
+<article class="stats-hero stats-hero-feedback"><div class="stats-filament stats-filament-hero"><i></i><i></i><i></i><i></i><i></i></div><h2 data-i18n="statsFeedback">Feedback for developers</h2></article>
+<article class="stats-hero"><div class="stats-filament stats-filament-hero"><i></i><i></i><i></i><i></i><i></i></div><h2 data-i18n="statsCycles">Apps released on Google Play</h2></article>
+</div>
+<div class="stats-supports">
+<article class="stats-support"><div class="stats-support-head"><div class="stats-filament stats-filament-support"><i></i><i></i><i></i><i></i></div><h3 data-i18n="statsMedia">Media reports</h3></div></article>
+<article class="stats-support"><div class="stats-support-head"><div class="stats-filament stats-filament-support"><i></i><i></i><i></i><i></i></div><h3 data-i18n="statsCheckins">Tests in 30 days</h3></div></article>
+<article class="stats-support"><div class="stats-support-head"><div class="stats-filament stats-filament-support"><i></i><i></i><i></i><i></i></div><h3 data-i18n="statsDevices">Device configurations</h3></div></article>
+</div>
+</div>
 <div class="stats-status" id="stats-status" role="status"><span data-stats-status-text data-i18n="statsLoading">Loading community figures…</span> <a href="https://t.me/googleplay_console_12testers" target="_blank" rel="noopener" data-i18n="statsSecondary">Read the public Daily Digest in Telegram</a><button type="button" data-stats-retry hidden data-i18n="statsRetry">Refresh figures</button></div>
 <div id="stats-overview" hidden>
 <div class="stats-stamp"><span data-i18n="statsUpdated">Updated</span> <time translate="no" data-stats-time></time></div>
@@ -253,12 +264,16 @@
 <header class="drawer-header"><h2 id="guide-title"><span data-i18n="guidesTitle">Guides</span></h2><button type="button" class="drawer-close" data-close-drawer aria-label="Close panel" data-i18n-aria="closePanel">×</button></header><div class="drawer-scroll guide-content">
 <div class="guide-tabs" role="tablist"><button type="button" role="tab" data-guide="play-console" aria-selected="true" data-i18n="guideTabConsole">Play Console</button><button type="button" role="tab" data-guide="play-reviews" aria-selected="false" data-i18n="guideTabReviews">Google Play reviews</button><button type="button" role="tab" data-guide="team-size" aria-selected="false" data-i18n="guideTabTeam">Team size &amp; activity</button></div>
 <div data-guide-panel="play-console">
-<p><span data-i18n="serviceGuideIntro">Prepare the closed track in your own account. We only need the testing link.</span></p>
+<div class="guide-lead"><p><span data-i18n="serviceGuideIntro">Prepare the closed track in your own account. We only need the testing link.</span></p><button type="button" class="guide-shot-toggle" data-guide-shots aria-pressed="false"><span data-i18n="guideShotsShow">Show screenshots</span><span data-i18n="guideShotsHide" hidden>Hide screenshots</span></button></div>
 <ol class="guide-steps">
-<li><p><span data-i18n="serviceGroupStep">Select Google Groups under Closed testing → Testers and add this address.</span></p><div class="copy-row"><code>google-play-dev-test@googlegroups.com</code><button type="button" class="text-button" data-copy="google-play-dev-test@googlegroups.com" data-i18n="copy">Copy</button></div><details><summary data-i18n="viewScreenshot">View setup screenshot</summary><a href="assets/guides/Group.png" target="_blank" rel="noopener"><img src="assets/guides/Group.png" alt="Add the tester group in the closed track" loading="lazy"></a></details></li>
-<li><p><span data-i18n="serviceCountryStep">Make the track available in all countries and regions so the team can join.</span></p><details><summary data-i18n="viewScreenshot">View setup screenshot</summary><a href="assets/guides/Countries.png" target="_blank" rel="noopener"><img src="assets/guides/Countries.png" alt="Track availability by country" loading="lazy"></a></details></li>
-<li><p><span data-i18n="servicePublishStep">Send the changes for review. Once the track is available, copy “Join on Android”.</span></p><details><summary data-i18n="viewScreenshot">View setup screenshot</summary><a href="assets/guides/Review.png" target="_blank" rel="noopener"><img src="assets/guides/Review.png" alt="Send track changes for review" loading="lazy"></a></details></li></ol>
-<details><summary><span data-i18n="serviceGuidePaid">Paid app? Set up License Testing</span></summary><ol><li data-i18n="license1">Open Settings → License testing in Play Console.</li><li data-i18n="license2">Choose Google Groups and add:</li></ol><div class="copy-row"><code>google-play-dev-test@googlegroups.com</code><button type="button" class="text-button" data-copy="google-play-dev-test@googlegroups.com" data-i18n="copy">Copy</button></div><p data-i18n="license3">Keep <code>RESPOND_NORMALLY</code> and save.</p><a href="assets/guides/Settings_l.png" target="_blank" rel="noopener"><img src="assets/guides/Settings_l.png" alt="License testing settings" loading="lazy"></a><a href="assets/guides/RESPOND_NORMALY_l.png" target="_blank" rel="noopener"><img src="assets/guides/RESPOND_NORMALY_l.png" alt="License response and Google Group" loading="lazy"></a></details>
+<li><p><span data-i18n="serviceGroupStep">Select Google Groups under Closed testing → Testers and add this address.</span></p><div class="copy-row"><code>google-play-dev-test@googlegroups.com</code><button type="button" class="text-button" data-copy="google-play-dev-test@googlegroups.com" data-i18n="copy">Copy</button></div><details class="guide-shot"><summary><img class="guide-thumb" src="assets/guides/Group.png" alt=""><span data-i18n="guideShotGroup">Tester group</span></summary><a href="assets/guides/Group.png" target="_blank" rel="noopener"><img src="assets/guides/Group.png" alt="Add the tester group in the closed track" loading="lazy"></a></details></li>
+<li><p><span data-i18n="serviceCountryStep">Make the track available in all countries and regions so the team can join.</span></p><details class="guide-shot"><summary><img class="guide-thumb" src="assets/guides/Countries.png" alt=""><span data-i18n="guideShotCountries">Countries and regions</span></summary><a href="assets/guides/Countries.png" target="_blank" rel="noopener"><img src="assets/guides/Countries.png" alt="Track availability by country" loading="lazy"></a></details></li>
+<li><p><span data-i18n="servicePublishStep">Send the changes for review. Once the track is available, copy “Join on Android”.</span></p><details class="guide-shot"><summary><img class="guide-thumb" src="assets/guides/Review.png" alt=""><span data-i18n="guideShotReview">Send for review</span></summary><a href="assets/guides/Review.png" target="_blank" rel="noopener"><img src="assets/guides/Review.png" alt="Send track changes for review" loading="lazy"></a></details></li>
+</ol>
+<section class="guide-paid" aria-labelledby="guide-paid-title"><h3 id="guide-paid-title" data-i18n="serviceGuidePaid">If the app is paid</h3><p data-i18n="guidePaidLead">Also set up License Testing so testers can install the build without buying it.</p><ol class="guide-steps">
+<li><p data-i18n="license1">Open Settings → License testing in Play Console.</p><details class="guide-shot"><summary><img class="guide-thumb" src="assets/guides/Settings_l.png" alt=""><span data-i18n="guideShotLicense">License testing</span></summary><a href="assets/guides/Settings_l.png" target="_blank" rel="noopener"><img src="assets/guides/Settings_l.png" alt="License testing settings" loading="lazy"></a></details></li>
+<li><p data-i18n="license2">Choose Google Groups and add:</p><div class="copy-row"><code>google-play-dev-test@googlegroups.com</code><button type="button" class="text-button" data-copy="google-play-dev-test@googlegroups.com" data-i18n="copy">Copy</button></div><p data-i18n="license3">Keep <code>RESPOND_NORMALLY</code> and save.</p><details class="guide-shot"><summary><img class="guide-thumb" src="assets/guides/RESPOND_NORMALY_l.png" alt=""><span data-i18n="guideShotRespond">License response</span></summary><a href="assets/guides/RESPOND_NORMALY_l.png" target="_blank" rel="noopener"><img src="assets/guides/RESPOND_NORMALY_l.png" alt="License response and Google Group" loading="lazy"></a></details></li>
+</ol></section>
 </div>
 <div data-guide-panel="play-reviews" hidden>
 <h3 data-i18n="guideReviews1H">During closed testing</h3>

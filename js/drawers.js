@@ -117,6 +117,25 @@
     document.querySelectorAll('#guide [data-guide]').forEach(button => {
         button.addEventListener('click', () => showGuide(button.dataset.guide));
     });
+    const shotButton = document.querySelector('[data-guide-shots]');
+    const shotNodes = () => [...document.querySelectorAll('#guide .guide-shot')];
+    function syncShots() {
+        if (!shotButton) return;
+        const open = shotNodes().length > 0 && shotNodes().every(node => node.open);
+        shotButton.setAttribute('aria-pressed', String(open));
+        const show = shotButton.querySelector('[data-i18n="guideShotsShow"]');
+        const hide = shotButton.querySelector('[data-i18n="guideShotsHide"]');
+        if (show) show.hidden = open;
+        if (hide) hide.hidden = !open;
+    }
+    if (shotButton) {
+        shotButton.addEventListener('click', () => {
+            const open = shotButton.getAttribute('aria-pressed') !== 'true';
+            shotNodes().forEach(node => { node.open = open; });
+            syncShots();
+        });
+    }
+    document.querySelectorAll('#guide .guide-shot').forEach(node => node.addEventListener('toggle', syncShots));
     window.SiteGuides = {show:showGuide};
     window.SiteDrawers = {open,close,get active(){return active;}};
     setExpanded();fromHash();

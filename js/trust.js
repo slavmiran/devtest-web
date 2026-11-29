@@ -223,6 +223,14 @@
 
     function render() {
         const visible = Boolean(snapshot);
+        const pulling = loading && !visible;
+        document.querySelectorAll('[data-stats-pull]').forEach(el => { el.hidden = !pulling; });
+        const ribbon = find('[data-stats-ribbon]');
+        if (ribbon) {
+            ribbon.classList.toggle('is-pulling', pulling);
+            ribbon.setAttribute('aria-busy', pulling ? 'true' : 'false');
+        }
+        chapter.setAttribute('aria-busy', pulling ? 'true' : 'false');
         find('#stats-overview').hidden = !visible;
         find('#stats-geo').hidden = !visible;
         find('#stats-status').hidden = visible;
