@@ -15,6 +15,35 @@
     const maxAge = 10 * 60 * 1000;
     const staleLimit = 24 * 60 * 60 * 1000;
     const cacheKey = 'dth.trust.v1.' + (window.SiteConfig?.ENV || 'prod');
+    const stripLags = ['.28s', '.58s', '.88s', '1.18s', '1.48s'];
+    const prodBaseline = {
+        status: 'success',
+        updated_at: '2026-11-30T13:57:19.639128+00:00',
+        metrics: {
+            production_releases: 942,
+            screenshot_reports: 32086,
+            screenshots_count: 71065,
+            media_reports_count: 71079,
+            checkins_30d: 31263,
+            bug_reports: 939,
+            ideas: 306,
+            play_reviews: 435,
+            report_comments: 328,
+            feedback_total: 2008,
+            device_configurations_count: 277,
+            countries: 78,
+            active_testers: 182,
+            total_testers: 736,
+            top_countries: [
+                { code: 'RU', active: 22, total: 85, share_pct: 11.5 },
+                { code: 'IN', active: 21, total: 77, share_pct: 10.5 },
+                { code: 'TR', active: 15, total: 56, share_pct: 7.6 },
+                { code: 'UZ', active: 10, total: 44, share_pct: 6.0 },
+                { code: 'ES', active: 9, total: 33, share_pct: 4.5 }
+            ]
+        },
+        last_completed_sprint: null
+    };
     const isCount = value => Number.isSafeInteger(value) && value >= 0;
 
     function isCountryRow(row) {
@@ -63,13 +92,16 @@
     const retry = chapter.querySelector('[data-stats-retry]');
     const geoToggle = chapter.querySelector('[data-stats-geo-toggle]');
     const sprintBlock = document.getElementById('stats-sprint');
+    const overviewEl = find('#stats-overview');
+    const canUseBaseline = (window.SiteConfig?.ENV || 'prod') === 'prod' && !String(location.href || '').startsWith('about:srcdoc');
+    const reducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let snapshot = null;
     let lastAttempt = 0;
     let loading = false;
     let failed = false;
     let timer;
-    let phaseTimer;
-    let phaseIndex = 0;
+    let countRaf = 0;
+    let updatedTimer;
     let geoExpanded = false;
 
     function readCache() {
@@ -139,9 +171,11 @@
 
     function fillStrip(m, number) {
         if (!strip) return;
-        const items = metrics.map(([field, , ribbon]) => {
+        const items = metrics.map(([field, , ribbon], idx) => {
             const item = node('span', undefined, 'stats-mini');
+            item.style.setProperty('--col-lag', stripLags[idx] || '0s');
             const value = node('strong', formatCount(number, metricValue(m, field)));
+            value.dataset.stripField = field;
             value.translate = false;
             item.append(value, node('span', t(ribbon)));
             return item;
@@ -250,46 +284,106 @@
         sprintBlock.hidden = false;
     }
 
-    function syncTelemetryStage() {
-        const phaseEl = chapter.querySelector('[data-telemetry-phase]');
-        const countEl = chapter.querySelector('[data-telemetry-step]');
-        const stepNodes = chapter.querySelectorAll('[data-telemetry-node]');
-        const current = (phaseIndex % 4) + 1;
-        if (phaseEl) phaseEl.textContent = t('statsPhase' + current);
-        if (countEl) countEl.textContent = '0' + current + ' / 04';
-        stepNodes.forEach((el, idx) => {
-            el.classList.toggle('is-active', idx === (current - 1));
-            el.classList.toggle('is-done', idx < (current - 1));
-        });
+    function activeSnapshot() {
+        if (snapshot) return snapshot;
+        if (loading && !failed && canUseBaseline) return prodBaseline;
+        return null;
     }
 
-    function updateTelemetryTicker(pulling) {
-        if (pulling) {
-            syncTelemetryStage();
-            if (!phaseTimer) {
-                phaseTimer = setInterval(() => {
-                    phaseIndex = (phaseIndex + 1) % 4;
-                    syncTelemetryStage();
-                }, 1450);
+    function cancelCountUp() {
+        if (countRaf) {
+            cancelAnimationFrame(countRaf);
+            countRaf = 0;
+        }
+        document.querySelectorAll('.is-flashing').forEach(el => el.classList.remove('is-flashing'));
+    }
+
+    function animateActualization(prevMetrics, nextMetrics, number) {
+        cancelCountUp();
+        if (!prevMetrics || reducedMotion() || String(location.href || '').startsWith('about:srcdoc')) return;
+        const targets = [];
+        const register = (el, field) => {
+            const from = metricValue(prevMetrics, field);
+            const to = metricValue(nextMetrics, field);
+            if (!isCount(from) || !isCount(to) || from === to) return;
+            el.textContent = formatCount(number, from);
+            el.classList.add('is-flashing');
+            targets.push({ el, from, to });
+        };
+        if (strip) {
+            strip.querySelectorAll('[data-strip-field]').forEach(el => register(el, el.dataset.stripField));
+        }
+        chapter.querySelectorAll('[data-count]').forEach(el => register(el, el.dataset.count));
+        if (overviewEl) {
+            overviewEl.classList.add('is-updated');
+            clearTimeout(updatedTimer);
+            updatedTimer = setTimeout(() => overviewEl.classList.remove('is-updated'), 1100);
+        }
+        if (!targets.length) return;
+        const started = performance.now();
+        const duration = 680;
+        const tick = now => {
+            const progress = Math.min(1, (now - started) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            targets.forEach(({ el, from, to }) => {
+                el.textContent = number.format(Math.round(from + (to - from) * eased));
+            });
+            if (progress < 1) {
+                countRaf = requestAnimationFrame(tick);
+            } else {
+                countRaf = 0;
+                targets.forEach(({ el, to }) => {
+                    el.textContent = number.format(to);
+                    setTimeout(() => el.classList.remove('is-flashing'), 260);
+                });
             }
-        } else if (phaseTimer) {
-            clearInterval(phaseTimer);
-            phaseTimer = null;
-            phaseIndex = 0;
+        };
+        countRaf = requestAnimationFrame(tick);
+    }
+
+    function updateStampAndSignal(data, syncing, locale) {
+        const parsedAt = Date.parse(data.updated_at);
+        const shortDate = new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(parsedAt);
+        const mediumDate = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }).format(parsedAt);
+        const fullDate = new Intl.DateTimeFormat(locale, {
+            dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC'
+        }).format(parsedAt) + ' UTC';
+        document.querySelectorAll('[data-stats-signal-date]').forEach(el => {
+            el.textContent = t('statsSnapshotFrom').replace('{date}', shortDate);
+        });
+        const dot = find('[data-stats-stamp-dot]');
+        const label = find('[data-stats-stamp-label]');
+        const stamp = find('[data-stats-time]');
+        if (dot) dot.hidden = !syncing;
+        if (syncing) {
+            if (label) label.textContent = t('statsTrustSyncing').replace('{date}', mediumDate);
+            if (stamp) stamp.hidden = true;
+        } else {
+            if (label) label.textContent = t('statsUpdated');
+            if (stamp) {
+                stamp.hidden = false;
+                stamp.dateTime = data.updated_at;
+                stamp.textContent = fullDate;
+            }
         }
     }
 
-    function render() {
-        const visible = Boolean(snapshot);
+    function render(animateFromMetrics = null) {
+        cancelCountUp();
+        const data = activeSnapshot();
+        const visible = Boolean(data);
         const pulling = loading && !visible;
+        const syncing = loading && visible;
         document.querySelectorAll('[data-stats-pull]').forEach(el => { el.hidden = !pulling; });
-        updateTelemetryTicker(pulling);
+        document.querySelectorAll('[data-stats-signal]').forEach(el => { el.hidden = !syncing; });
         const ribbon = find('[data-stats-ribbon]');
         if (ribbon) {
             ribbon.classList.toggle('is-pulling', pulling);
-            ribbon.setAttribute('aria-busy', pulling ? 'true' : 'false');
+            ribbon.classList.toggle('is-syncing', syncing);
+            ribbon.setAttribute('aria-busy', loading ? 'true' : 'false');
         }
-        chapter.setAttribute('aria-busy', pulling ? 'true' : 'false');
+        if (overviewEl) overviewEl.classList.toggle('is-syncing', syncing);
+        chapter.setAttribute('aria-busy', loading ? 'true' : 'false');
         find('#stats-overview').hidden = !visible;
         find('#stats-geo').hidden = !visible;
         find('#stats-status').hidden = visible;
@@ -298,6 +392,7 @@
         retry.disabled = loading;
         if (strip) {
             strip.hidden = !visible;
+            strip.classList.toggle('is-dimmed', syncing);
             find('[data-stats-link]').hidden = visible;
         }
         if (!visible) {
@@ -310,7 +405,7 @@
             chapter.querySelectorAll('[data-split]').forEach(el => { el.hidden = false; });
             return;
         }
-        const m = snapshot.metrics;
+        const m = data.metrics;
         const locale = document.documentElement.lang || 'en';
         const number = new Intl.NumberFormat(locale);
         chapter.querySelectorAll('[data-count]').forEach(el => {
@@ -321,14 +416,13 @@
             scale.hidden = false;
             scale.textContent = localizedScale(m, number);
         }
-        const stamp = find('[data-stats-time]');
-        stamp.dateTime = snapshot.updated_at;
-        stamp.textContent = new Intl.DateTimeFormat(locale, {
-            dateStyle:'medium', timeStyle:'short', timeZone:'UTC'
-        }).format(Date.parse(snapshot.updated_at)) + ' UTC';
+        updateStampAndSignal(data, syncing, locale);
         fillStrip(m, number);
         fillCountries(m, number, locale);
-        fillSprint(snapshot.last_completed_sprint ?? null, number, locale);
+        fillSprint(data.last_completed_sprint ?? null, number, locale);
+        if (animateFromMetrics && !syncing) {
+            animateActualization(animateFromMetrics, m, number);
+        }
     }
 
     function relevant() {
@@ -342,6 +436,9 @@
         retry.disabled = true;
         clearTimeout(timer);
         render();
+        const prevVisible = activeSnapshot();
+        const prevMetrics = prevVisible ? prevVisible.metrics : null;
+        let animateFrom = null;
         try {
             const payload = await SiteAPI.call('/web/trust-stats', {
                 auth: false,
@@ -349,6 +446,7 @@
                 timeoutMs: 25000
             });
             if (!isSnapshot(payload)) throw new Error('invalid_trust_snapshot');
+            animateFrom = prevMetrics;
             snapshot = payload;
             failed = false;
             writeCache(payload);
@@ -359,7 +457,7 @@
             }
         } finally {
             loading = false;
-            render();
+            render(animateFrom);
             timer = setTimeout(() => { if (relevant()) refresh(); }, maxAge);
         }
     }
@@ -367,16 +465,17 @@
     if (geoToggle) {
         geoToggle.addEventListener('click', () => {
             geoExpanded = !geoExpanded;
-            if (snapshot) {
+            const data = activeSnapshot();
+            if (data) {
                 const locale = document.documentElement.lang || 'en';
-                fillCountries(snapshot.metrics, new Intl.NumberFormat(locale), locale);
+                fillCountries(data.metrics, new Intl.NumberFormat(locale), locale);
             }
         });
     }
     function onReturn() { if (relevant()) refresh(); }
     window.addEventListener('hashchange', onReturn);
     document.addEventListener('visibilitychange', onReturn);
-    window.addEventListener('language-changed', render);
+    window.addEventListener('language-changed', () => render());
     if (snapshot) render();
     refresh();
 })();

@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="css/redesign.css?v=8">
   <link rel="stylesheet" href="css/face.css?v=10">
   <link rel="stylesheet" href="css/chapters.css?v=11">
-  <link rel="stylesheet" href="css/trust.css?v=16">
+  <link rel="stylesheet" href="css/trust.css?v=18">
   <link rel="stylesheet" href="css/checkout.css?v=24">
   <script src="js/config.js?v=9"></script>
   <script src="js/utils.js?v=8" defer></script>
@@ -36,14 +36,14 @@
   <script src="js/site-copy.js?v=15" defer></script>
   <script src="js/faq-copy.js?v=16" defer></script>
   <script src="js/service-copy.js?v=24" defer></script>
-  <script src="js/trust-copy.js?v=10" defer></script>
+  <script src="js/trust-copy.js?v=11" defer></script>
   <script src="js/i18n.js?v=9" defer></script>
   <script src="js/drawers.js?v=11" defer></script>
   <script src="js/api.js?v=9" defer></script>
   <script src="js/wizard.js?v=22" defer></script>
   <script src="js/app.js?v=10" defer></script>
   <script src="js/landing.js?v=10" defer></script>
-  <script src="js/trust.js?v=11" defer></script>
+  <script src="js/trust.js?v=12" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Service","name":"DevTestHub Private Google Play Testing","serviceType":"Google Play closed testing","url":"https://devtesthub.app/","provider":{"@type":"Organization","name":"DevTestHub","url":"https://devtesthub.app/"},"description":"A developer community for mutual Google Play testing and for growing published apps. The same community runs a managed 15-day private test with 12+ real testers. A written app review is available in the extended package.","offers":[{"@type":"Offer","name":"Private test, crypto","price":"23","priceCurrency":"USD","url":"https://devtesthub.app/#services/testing"},{"@type":"Offer","name":"Private test, PayPal or bank","price":"23","priceCurrency":"USD","url":"https://devtesthub.app/#services/testing"},{"@type":"Offer","name":"Detailed app review","price":"65","priceCurrency":"USD","url":"https://devtesthub.app/#services/testing"}]}
   </script>
@@ -80,7 +80,7 @@
       <div class="path-foot"><a class="path-action" href="#services"><span translate="yes" data-i18n="homeServiceCta">Order a service</span></a></div>
     </article>
   </div>
-  <a href="#trust" class="stats-ribbon is-pulling" data-stats-ribbon aria-busy="true"><span data-stats-link data-i18n="statsRibbonFallback">Explore community statistics</span><span data-stats-strip hidden></span><span class="stats-pull" data-stats-pull aria-hidden="true"><span class="stats-pull-meta"><span class="stats-pull-beacon"><i></i></span><span class="stats-pull-title" data-i18n="statsSyncing">Syncing live community telemetry</span><span class="stats-pull-eq"><i></i><i></i><i></i><i></i><i></i></span></span><span class="stats-pull-grid"><span class="stats-pull-cell"><span class="stats-slot"></span><span data-i18n="statsRibbonFeedback">Dev feedback</span></span><span class="stats-pull-cell"><span class="stats-slot"></span><span data-i18n="statsRibbonCycles">Released on Google Play</span></span><span class="stats-pull-cell"><span class="stats-slot"></span><span data-i18n="statsRibbonMedia">Media reports</span></span><span class="stats-pull-cell"><span class="stats-slot"></span><span data-i18n="statsRibbonDevices">Device configs</span></span><span class="stats-pull-cell"><span class="stats-slot"></span><span data-i18n="statsRibbonCheckins">Tests · 30d</span></span></span></span></a>
+  <a href="#trust" class="stats-ribbon is-pulling" data-stats-ribbon aria-busy="true"><span data-stats-link data-i18n="statsRibbonFallback">Explore community statistics</span><span class="stats-signal" data-stats-signal hidden aria-hidden="true"><span class="stats-signal-row stats-signal-desktop"><span class="stats-shimmer-text" data-i18n="statsActualizing">Updating community statistics…</span><span class="stats-signal-date" data-stats-signal-date></span></span><span class="stats-signal-row stats-signal-mobile"><span class="stats-signal-mobile-left"><span class="stats-mobile-pulse" aria-hidden="true"></span><span class="stats-shimmer-text" data-i18n="statsActualizingShort">Updating figures…</span></span><span class="stats-signal-date" data-stats-signal-date></span></span><span class="stats-signal-line" aria-hidden="true"><span class="stats-signal-node"></span><span class="stats-signal-beam-track"><span class="stats-signal-beam"></span></span></span></span><span data-stats-strip hidden></span><span class="stats-pull" data-stats-pull aria-hidden="true"><span class="stats-pull-beacon"><i></i></span><span class="stats-pull-title" data-i18n="statsSyncing">Updating community statistics…</span><span class="stats-pull-action" data-i18n="statsRibbonFallback">Explore community statistics</span></span></a>
   <nav class="gateway-links" aria-label="Resources"><a href="#faq"><span translate="yes" data-i18n="homeQuestions">Questions & answers</span></a><a href="#build"><span translate="yes" data-i18n="homeTeam">Build with us</span></a></nav>
 </section>
 <section data-view id="community" class="chapter editorial community-index">
@@ -192,75 +192,11 @@
 <nav class="trail"><a href="#top" class="crumb" data-i18n="directoryHome">Home</a><i aria-hidden="true">/</i><span class="trail-current" aria-current="page" data-i18n="statsTitle">The community in numbers</span></nav>
 <h1 data-i18n="statsTitle">The community in numbers</h1>
 <p class="chapter-lead" data-i18n="statsLead">See who’s testing now and what developers have reported from their devices.</p>
-<div class="stats-pull-board" data-stats-pull aria-hidden="true">
-<div class="telemetry-console">
-  <div class="telemetry-radar">
-    <svg viewBox="0 0 180 180" fill="none" aria-hidden="true">
-      <circle class="radar-sonar radar-sonar-1" cx="90" cy="90" r="34"/>
-      <circle class="radar-sonar radar-sonar-2" cx="90" cy="90" r="34"/>
-      <circle class="radar-ring-outer" cx="90" cy="90" r="76"/>
-      <circle class="radar-ring-mid" cx="90" cy="90" r="56"/>
-      <circle class="radar-ring-inner" cx="90" cy="90" r="36"/>
-      <g class="radar-links">
-        <path class="radar-stream s1" d="M128 24.2 Q122 58 90 90"/>
-        <path class="radar-stream s2" d="M166 90 Q130 78 90 90"/>
-        <path class="radar-stream s3" d="M128 155.8 Q120 116 90 90"/>
-        <path class="radar-stream s4" d="M52 155.8 Q62 118 90 90"/>
-        <path class="radar-stream s5" d="M14 90 Q50 102 90 90"/>
-        <path class="radar-stream s6" d="M52 24.2 Q64 60 90 90"/>
-      </g>
-      <g class="radar-nodes">
-        <circle class="radar-node n1" cx="128" cy="24.2" r="3.4"/>
-        <circle class="radar-node n2" cx="166" cy="90" r="3.4"/>
-        <circle class="radar-node n3" cx="128" cy="155.8" r="3.4"/>
-        <circle class="radar-node n4" cx="52" cy="155.8" r="3.4"/>
-        <circle class="radar-node n5" cx="14" cy="90" r="3.4"/>
-        <circle class="radar-node n6" cx="52" cy="24.2" r="3.4"/>
-      </g>
-      <g class="radar-core" transform="translate(68 68) scale(0.6875)">
-        <rect x="1" y="1" width="62" height="62" rx="14" fill="#071436" stroke="#1e4fd6" stroke-width="1.8"/>
-        <g fill="#FFFFFF">
-          <path d="M29 29H20A9 9 0 1 1 29 20Z"/>
-          <path d="M29 29H20A9 9 0 1 1 29 20Z" transform="rotate(90 32 32)"/>
-          <path d="M29 29H20A9 9 0 1 1 29 20Z" transform="rotate(180 32 32)"/>
-        </g>
-        <path d="M29 29H20A9 9 0 1 1 29 20Z" transform="rotate(270 32 32)" fill="#4ea8ff"/>
-      </g>
-    </svg>
-  </div>
-  <div class="telemetry-readout">
-    <div class="telemetry-top">
-      <span class="telemetry-badge"><i aria-hidden="true"></i><span data-i18n="statsLiveBadge">LIVE TELEMETRY</span></span>
-      <span class="telemetry-step-count notranslate" translate="no" data-telemetry-step>01 / 04</span>
-    </div>
-    <p class="telemetry-phase" data-telemetry-phase data-i18n="statsPhase1">Connecting to community telemetry…</p>
-    <div class="telemetry-steps">
-      <span class="telemetry-node is-active" data-telemetry-node><i aria-hidden="true"></i><span data-i18n="statsStep1">Nodes</span></span>
-      <span class="telemetry-node" data-telemetry-node><i aria-hidden="true"></i><span data-i18n="statsStep2">Devices</span></span>
-      <span class="telemetry-node" data-telemetry-node><i aria-hidden="true"></i><span data-i18n="statsStep3">Activity</span></span>
-      <span class="telemetry-node" data-telemetry-node><i aria-hidden="true"></i><span data-i18n="statsStep4">Ledger</span></span>
-    </div>
-    <div class="telemetry-spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="telemetry-progress" aria-hidden="true"><span></span></div>
-  </div>
-</div>
-<div class="telemetry-preview">
-  <div class="stats-heroes">
-    <article class="stats-hero stats-hero-feedback"><div class="telemetry-skeleton telemetry-skeleton-lg"></div><h2 data-i18n="statsFeedback">Feedback for developers</h2></article>
-    <article class="stats-hero"><div class="telemetry-skeleton telemetry-skeleton-lg"></div><h2 data-i18n="statsCycles">Apps released on Google Play</h2></article>
-  </div>
-  <div class="stats-supports">
-    <article class="stats-support"><div class="stats-support-head"><div class="telemetry-skeleton telemetry-skeleton-sm"></div><h3 data-i18n="statsMedia">Media reports</h3></div></article>
-    <article class="stats-support"><div class="stats-support-head"><div class="telemetry-skeleton telemetry-skeleton-sm"></div><h3 data-i18n="statsCheckins">Tests in 30 days</h3></div></article>
-    <article class="stats-support"><div class="stats-support-head"><div class="telemetry-skeleton telemetry-skeleton-sm"></div><h3 data-i18n="statsDevices">Device configurations</h3></div></article>
-  </div>
-</div>
-</div>
 <div class="stats-status" id="stats-status" role="status"><span data-stats-status-text data-i18n="statsLoading">Loading community figures…</span> <a href="https://t.me/googleplay_console_12testers" target="_blank" rel="noopener" data-i18n="statsSecondary">Read the public Daily Digest in Telegram</a><button type="button" data-stats-retry hidden data-i18n="statsRetry">Refresh figures</button></div>
 <div id="stats-overview" hidden>
-<div class="stats-stamp"><span data-i18n="statsUpdated">Updated</span> <time translate="no" data-stats-time></time></div>
+<div class="stats-stamp"><span class="stats-stamp-dot" data-stats-stamp-dot hidden aria-hidden="true"></span><span data-stats-stamp-label data-i18n="statsUpdated">Updated</span> <time translate="no" data-stats-time></time></div>
 <div class="stats-heroes">
-<article class="stats-hero stats-hero-feedback">
+<article class="stats-hero stats-hero-feedback" style="--card-lag:0s"><span class="stats-card-trace" aria-hidden="true"></span>
 <p class="stats-hero-value" data-count="feedback_total" translate="no"></p>
 <h2 data-i18n="statsFeedback">Feedback for developers</h2>
 <p class="stats-hint" data-i18n="statsFeedbackHint">Real feedback shared by community members across apps.</p>
@@ -271,16 +207,16 @@
 <div data-split="report_comments"><dt data-i18n="statsSplitComments">Comments</dt><dd data-count="report_comments" translate="no"></dd></div>
 </dl>
 </article>
-<article class="stats-hero">
+<article class="stats-hero" style="--card-lag:.42s"><span class="stats-card-trace" aria-hidden="true"></span>
 <p class="stats-hero-value" data-count="production_releases" translate="no"></p>
 <h2 data-i18n="statsCycles">Apps released on Google Play</h2>
 <p class="stats-hint" data-i18n="statsCyclesHint">Completed the full testing cycle on the platform.</p>
 </article>
 </div>
 <div class="stats-supports">
-<article class="stats-support"><div class="stats-support-head"><p class="stats-support-value" data-count="media_reports_count" translate="no"></p><h3 data-i18n="statsMedia">Media reports</h3></div><p data-i18n="statsMediaHint">Screenshots and videos from real participant devices.</p></article>
-<article class="stats-support"><div class="stats-support-head"><p class="stats-support-value" data-count="checkins_30d" translate="no"></p><h3 data-i18n="statsCheckins">Tests in 30 days</h3></div><p data-i18n="statsCheckinsHint">Daily app tests.</p></article>
-<article class="stats-support"><div class="stats-support-head"><p class="stats-support-value" data-count="device_configurations_count" translate="no"></p><h3 data-i18n="statsDevices">Device configurations</h3></div><p data-i18n="statsDevicesHint">Unique “device model + Android version” combinations.</p></article>
+<article class="stats-support" style="--card-lag:.28s"><span class="stats-card-trace" aria-hidden="true"></span><div class="stats-support-head"><p class="stats-support-value" data-count="media_reports_count" translate="no"></p><h3 data-i18n="statsMedia">Media reports</h3></div><p data-i18n="statsMediaHint">Screenshots and videos from real participant devices.</p></article>
+<article class="stats-support" style="--card-lag:.66s"><span class="stats-card-trace" aria-hidden="true"></span><div class="stats-support-head"><p class="stats-support-value" data-count="checkins_30d" translate="no"></p><h3 data-i18n="statsCheckins">Tests in 30 days</h3></div><p data-i18n="statsCheckinsHint">Daily app tests.</p></article>
+<article class="stats-support" style="--card-lag:1.04s"><span class="stats-card-trace" aria-hidden="true"></span><div class="stats-support-head"><p class="stats-support-value" data-count="device_configurations_count" translate="no"></p><h3 data-i18n="statsDevices">Device configurations</h3></div><p data-i18n="statsDevicesHint">Unique “device model + Android version” combinations.</p></article>
 </div>
 </div>
 <section class="stats-sprint" id="stats-sprint" hidden aria-labelledby="stats-sprint-title">

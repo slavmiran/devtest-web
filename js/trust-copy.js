@@ -58,16 +58,11 @@ Object.assign(window.SiteCopy.en, {
     "statsRetry": "Refresh figures",
     "statsUpdated": "Updated",
     "statsLoading": "Loading community figures…",
-    "statsSyncing": "Syncing live community telemetry",
-    "statsLiveBadge": "LIVE TELEMETRY",
-    "statsPhase1": "Connecting to community telemetry…",
-    "statsPhase2": "Aggregating device & Android matrix…",
-    "statsPhase3": "Verifying 30-day testing activity…",
-    "statsPhase4": "Compiling geography & sprint ledger…",
-    "statsStep1": "Nodes",
-    "statsStep2": "Devices",
-    "statsStep3": "Activity",
-    "statsStep4": "Ledger"
+    "statsSyncing": "Updating community statistics…",
+    "statsActualizing": "Updating community statistics…",
+    "statsActualizingShort": "Updating figures…",
+    "statsSnapshotFrom": "snapshot · {date}",
+    "statsTrustSyncing": "Snapshot from {date} · Updating…"
 });
 Object.assign(window.SiteCopy.ru, {
     "statsTitle": "Сообщество в цифрах",
@@ -128,14 +123,9 @@ Object.assign(window.SiteCopy.ru, {
     "statsRetry": "Обновить цифры",
     "statsUpdated": "Обновлено",
     "statsLoading": "Загружаем статистику сообщества…",
-    "statsSyncing": "Синхронизация метрик сообщества",
-    "statsLiveBadge": "ЖИВАЯ ТЕЛЕМЕТРИЯ",
-    "statsPhase1": "Подключение к телеметрии сообщества…",
-    "statsPhase2": "Сбор матрицы устройств и версий Android…",
-    "statsPhase3": "Сверка активности тестов за 30 дней…",
-    "statsPhase4": "Формирование географии и итогов спринта…",
-    "statsStep1": "Узлы",
-    "statsStep2": "Устройства",
-    "statsStep3": "Активность",
-    "statsStep4": "Итоги"
+    "statsSyncing": "Актуализация статистики сообщества…",
+    "statsActualizing": "Актуализация статистики сообщества…",
+    "statsActualizingShort": "Актуализация данных…",
+    "statsSnapshotFrom": "снимок от {date}",
+    "statsTrustSyncing": "Снимок от {date} · Актуализация…"
 });
