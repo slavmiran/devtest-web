@@ -65,7 +65,9 @@ caption {text-align:start;font-size:.9rem;color:#afbdd1;margin-bottom:10px;}
 .shot-row img { width:100%; height:auto; border-radius:14px; border:1px solid #31445f; background:#070d18; }
 .shot-row p { max-width:none; }
 .shot-pair, .frame-grid { display:flex; flex-wrap:wrap; gap:12px; margin-top:14px; }
-.shot-pair img, .frame-grid img { width:104px; border-radius:14px; border:1px solid #31445f; background:#070d18; }
+.shot-pair img, .frame-grid img, .store-shot { width:104px; max-width:100%; height:auto; border-radius:14px; border:1px solid #31445f; background:#070d18; }
+.store-shot { display:block; width:min(100%, 420px); margin-top:14px; }
+.pair-grid .shot-row { grid-template-columns:72px minmax(0,1fr); }
 .logcat { margin:12px 0 0; padding:14px 16px; overflow:auto; max-height:16rem; border:1px solid #31445f; border-radius:10px; background:#070d18; color:#d7e0ef; font:0.74rem/1.45 ui-monospace, Consolas, monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
 .check-table { margin-top:8px; }
 .check-row { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr) minmax(0,1.15fr); gap:8px 12px; padding:10px 0; border-bottom:1px solid #29354a; }

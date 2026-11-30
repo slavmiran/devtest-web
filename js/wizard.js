@@ -152,7 +152,8 @@
         document.getElementById('payment-instructions').hidden = stars ? (commerceReady && !enabled) : (!loggedIn || !commerceReady || !enabled);
         document.getElementById('standard-payment').hidden = false;
         document.getElementById('managed-payment').hidden = true;
-        document.getElementById('stars-order').hidden = state.fullReview;
+        const planReview = document.getElementById('plan-review');
+        if (planReview) planReview.hidden = !state.fullReview;
         const planMethod = state.paymentMethod === 'stars' ? 'crypto' : state.paymentMethod;
         const liveUsd = state.fullReview ? reviewPrice : (commerceReady ? prices[planMethod] : null);
         document.getElementById('plan-amount').textContent = liveUsd == null ? '—' : '$' + liveUsd;
@@ -628,7 +629,8 @@
     }
     const starsPayButton = document.getElementById('stars-pay');
     if (starsPayButton) starsPayButton.addEventListener('click', () => { if (!busy) payWithStars(); });
-    document.getElementById('stars-order').addEventListener('click', event => {
+    const starsOrder = document.getElementById('stars-order');
+    if (starsOrder) starsOrder.addEventListener('click', event => {
         event.preventDefault();
         if (busy) return;
         const starsInput = document.querySelector('input[name="paymentMethod"][value="stars"]');
