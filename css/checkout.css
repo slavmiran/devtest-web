@@ -54,12 +54,13 @@
 .review-option a, .coordinator-help { color:#aac9ff; text-decoration:underline; text-underline-offset:3px; }
 .checkout-editor .notice { font-size:.9rem; }
 .checkout-editor #managed-payment p { margin:0 0 12px; }
-.checkout-editor .payment-methods .choice { position:relative; display:block; padding:9px 8px; text-align:start; }
+.checkout-editor .payment-methods { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.checkout-editor .payment-methods .choice { position:relative; display:flex; align-items:stretch; height:auto; min-height:4.6rem; padding:12px; text-align:start; overflow:visible; }
 .checkout-editor .payment-methods input { position:absolute; opacity:0; }
 .checkout-editor .payment-methods .choice:focus-within, .receipt-dropzone:focus-within { outline:2px solid #8cb5ff; outline-offset:2px; }
-.checkout-editor .payment-methods .choice-inner { flex-direction:row; justify-content:space-between; gap:4px; min-width:0; }
-.checkout-editor .payment-methods .choice-title { display:flex; flex:1; flex-direction:column; align-items:flex-start; gap:4px; min-width:0; color:inherit; font-size:.88rem; }
-.checkout-editor .payment-methods .choice-price { margin:0; font-size:.94rem; }
+.checkout-editor .payment-methods .choice-inner { display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; gap:8px; width:100%; min-width:0; }
+.checkout-editor .payment-methods .choice-title { display:block; width:100%; min-width:0; color:inherit; font-size:.92rem; line-height:1.3; white-space:normal; overflow:visible; overflow-wrap:break-word; }
+.checkout-editor .payment-methods .choice-price { margin:0; font-size:.95rem; line-height:1.2; white-space:nowrap; }
 .checkout-editor .payment-methods .choice.is-disabled { opacity:.48; cursor:not-allowed; }
 .checkout-editor .payment-methods .pay-off, .checkout-editor .payment-methods .pay-badge { display:inline-block; max-width:100%; margin:4px 0 0; padding:1px 6px; border-radius:999px; background:#243044; color:#c5d0e0; font-size:.68rem; font-weight:650; letter-spacing:.01em; line-height:1.25; white-space:normal; overflow-wrap:anywhere; }
 .checkout-editor .payment-methods .pay-badge { background:#1c3f86; color:#fff; }
@@ -147,8 +148,7 @@
   #page-checkout-slot .app-pair { grid-template-columns:minmax(0,1fr); gap:12px; }
   .growth-process div { display:block; padding:16px 0; }
   .growth-process dd { margin-top:5px; }
-  .checkout-editor .payment-methods .choice-inner { flex-direction:column; gap:3px; }
-  .payment-methods { grid-template-columns:minmax(0,1fr); }
+  .checkout-editor .payment-methods { grid-template-columns:minmax(0,1fr); }
   .plan-box { padding:20px; }
 }
 

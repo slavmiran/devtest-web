@@ -20,6 +20,7 @@
     }
     function errorKey(error){
         if(error.status===404)return 'apiNotFound';
+        if(error.code==='website_auth_not_configured')return 'authUnavailable';
         if(error.status===503)return 'apiUnavailable';
         if(error.status===401)return 'apiUnauthorized';
         if(['network_error','request_timeout','invalid_response'].includes(error.code))return 'apiNetwork';
@@ -306,7 +307,13 @@
         if(loginBusy||SiteWizard.busy||SiteAPI.isLoggedIn())return;
         loginBusy=true;SiteDrawers.open('account');setStatus('loggingIn');
         try{
-            const response=await SiteAPI.login(widgetCallback); // Callback unchanged.
+            let response;
+            try { response = await SiteAPI.login(widgetCallback); }
+            catch (error) {
+                if (error.status !== 503 || error.code === 'website_auth_not_configured') throw error;
+                await new Promise(resolve => setTimeout(resolve, 2500));
+                response = await SiteAPI.login(widgetCallback);
+            }
             uiEpoch++;botUrl=SiteUtils.safeBotUrl(response.bot_url);
             renderAccount();const ready=await refreshAccount();
             SiteDrawers.open('account');if(ready)SiteI18n.toast(t('accountReady'));

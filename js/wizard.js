@@ -48,7 +48,7 @@
             state.fiatOrderId = Number.isSafeInteger(saved.fiatOrderId) && saved.fiatOrderId > 0 ? saved.fiatOrderId : null;
             if (!['free','paid'].includes(state.appType)) state.appType = 'free';
             if (!['stars','crypto','paypal','bank'].includes(state.paymentMethod)) state.paymentMethod = 'stars';
-            if ((state.paymentMethod === 'paypal' && SiteConfig.PAYPAL_ENABLED === false) || state.paymentMethod === 'bank') {
+            if (state.paymentMethod === 'paypal' && SiteConfig.PAYPAL_ENABLED === false) {
                 state.paymentMethod = 'stars';
                 paypalCoerced = true;
             }
