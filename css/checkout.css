@@ -49,7 +49,8 @@
 .checkout-editor .review-option { margin:18px 0; padding:14px 0; border-block:1px solid #263244; }
 .checkout-editor .review-option .check { display:flex; align-items:center; flex-wrap:wrap; margin:0; gap:8px; }
 .review-option strong { font-size:.98rem; font-weight:650; }
-.review-option .review-total { margin-inline-start:auto; font-size:.86rem; color:#cad6e7; }
+.review-option .review-total { margin-inline-start:auto; font-size:.86rem; color:#cad6e7; font-weight:650; }
+.review-was { margin-inline-start:6px; color:#8ea0b8; font-size:.78rem; font-weight:500; text-decoration:line-through; }
 .review-option p { margin:6px 0 0; color:#acbbcf; line-height:1.5; font-size:.9rem; }
 .review-option a, .coordinator-help { color:#aac9ff; text-decoration:underline; text-underline-offset:3px; }
 .checkout-editor .notice { font-size:.9rem; }

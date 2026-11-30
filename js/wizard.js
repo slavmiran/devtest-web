@@ -16,8 +16,10 @@
     let commerceReady = false;
     let enabled = false;
     let prices = {crypto:23,paypal:23,bank:23};
-    let starsPrice = 1800;
-    let starsPausedForReview = false;
+    let starsPrice = 1750;
+    let reviewPrice = 65;
+    let reviewStarsPrice = 5000;
+    const reviewListPrice = 75;
     const key = () => 'dth.draft.v1.' + SiteConfig.ENV + '.' + actor;
     const errorBox = document.getElementById('wizard-error');
     const successBox = document.getElementById('wizard-success');
@@ -140,23 +142,7 @@
         document.getElementById('exchange-label').textContent = exchange.name + ' ' + exchange.label;
         document.getElementById('exchange-link').href = exchange.url;
     }
-    function applyReviewRail() {
-        const starsInput = document.querySelector('input[name="paymentMethod"][value="stars"]');
-        if (state.fullReview && state.paymentMethod === 'stars') {
-            starsPausedForReview = true;
-            state.paymentMethod = 'crypto';
-            const crypto = document.querySelector('input[name="paymentMethod"][value="crypto"]');
-            if (crypto) crypto.checked = true;
-            renderPanels();
-        } else if (!state.fullReview && starsPausedForReview) {
-            starsPausedForReview = false;
-            state.paymentMethod = 'stars';
-            if (starsInput) starsInput.checked = true;
-            renderPanels();
-        }
-    }
     function updateControls() {
-        applyReviewRail();
         const stars = state.paymentMethod === 'stars';
         const final = inline() || state.step === 3;
         const loggedIn = SiteAPI.isLoggedIn();
@@ -168,7 +154,10 @@
         document.getElementById('managed-payment').hidden = true;
         document.getElementById('stars-order').hidden = state.fullReview;
         const planMethod = state.paymentMethod === 'stars' ? 'crypto' : state.paymentMethod;
-        document.getElementById('plan-amount').textContent = state.fullReview ? '$75' : commerceReady ? '$' + prices[planMethod] : '—';
+        const liveUsd = state.fullReview ? reviewPrice : (commerceReady ? prices[planMethod] : null);
+        document.getElementById('plan-amount').textContent = liveUsd == null ? '—' : '$' + liveUsd;
+        const planWas = document.getElementById('plan-was');
+        if (planWas) planWas.hidden = !state.fullReview || reviewPrice === reviewListPrice;
         field('fullReview').disabled = busy || !!boundOrder;
         paintDue();
         requisitesButton.disabled = busy || !commerceReady || !enabled || !SiteAPI.isLoggedIn() || !!boundOrder;
@@ -186,8 +175,6 @@
             else if (input) input.disabled = busy || !!boundOrder;
         });
         applyPaypal();
-        const starsInput = document.querySelector('input[name="paymentMethod"][value="stars"]');
-        if (starsInput && state.fullReview) starsInput.disabled = true;
         document.getElementById('project-picker').disabled = busy || !!boundOrder;
         document.getElementById('receipt').disabled = busy;
         const exchangeField = field('exchange');
@@ -407,6 +394,10 @@
         enabled = commerceReady && service.enabled === true;
         const quotedStars = Number(data?.stars_price);
         if (Number.isInteger(quotedStars) && quotedStars > 0) starsPrice = quotedStars;
+        const quotedReview = Number(data?.review_price_usd);
+        const quotedReviewStars = Number(data?.review_stars_price);
+        if (quotedReview > 0) reviewPrice = quotedReview;
+        if (Number.isInteger(quotedReviewStars) && quotedReviewStars > 0) reviewStarsPrice = quotedReviewStars;
         if (commerceReady) {
             prices = {...service.prices};
             renderPrices();
@@ -419,16 +410,27 @@
         updateControls();
     }
     function dueAmount(method) {
-        return state.fullReview ? 75 : prices[method];
+        return state.fullReview ? reviewPrice : prices[method];
     }
     function paintDue() {
-        const quoted = state.fullReview ? {crypto:75, paypal:75, bank:75, paypalFee:0} : {...prices, paypalFee:Math.max(0, prices.paypal - prices.crypto)};
+        const activeStars = state.fullReview ? reviewStarsPrice : starsPrice;
+        const quoted = state.fullReview ? {crypto:reviewPrice, paypal:reviewPrice, bank:reviewPrice, paypalFee:0} : {...prices, paypalFee:Math.max(0, prices.paypal - prices.crypto)};
         document.querySelectorAll('[data-fiat-only]').forEach(el => { el.hidden = state.paymentMethod === 'stars'; });
         const starsNode = document.getElementById('stars-choice-amount');
         const starsDue = document.getElementById('stars-due-amount');
-        if (starsNode) starsNode.textContent = String(starsPrice);
-        if (starsDue) starsDue.textContent = String(starsPrice);
-        document.querySelectorAll('[data-i18n="starsPayHelp"]').forEach(el => { el.textContent = t('starsPayHelp', {stars: starsPrice}); });
+        const starsUsd = document.getElementById('stars-due-usd');
+        if (starsNode) starsNode.textContent = String(activeStars);
+        if (starsDue) starsDue.textContent = String(activeStars);
+        if (starsUsd) starsUsd.textContent = '$' + (state.fullReview ? reviewPrice : prices.crypto);
+        const reviewWas = document.getElementById('review-was');
+        if (reviewWas) reviewWas.hidden = reviewPrice === reviewListPrice;
+        ['plan-was', 'stars-was'].forEach(id => {
+            const node = document.getElementById(id);
+            if (node) node.hidden = !state.fullReview || reviewPrice === reviewListPrice;
+        });
+        const reviewNow = document.getElementById('review-now');
+        if (reviewNow) reviewNow.textContent = '$' + reviewPrice;
+        document.querySelectorAll('[data-i18n="starsPayHelp"]').forEach(el => { el.textContent = t('starsPayHelp', {stars: activeStars}); });
         document.querySelectorAll('#order-form [data-price]').forEach(el => {
             el.textContent = String(quoted[el.dataset.price] ?? prices[el.dataset.price]);
         });
@@ -583,7 +585,7 @@
     async function payWithStars() {
         sync();
         clearMessages();
-        if (state.fullReview || state.paymentMethod !== 'stars') return;
+        if (state.paymentMethod !== 'stars') return;
         const issue = validate(2);
         if (issue) {
             setStep(issue === 'invalidLink' ? 2 : 1, true);
@@ -593,7 +595,8 @@
         const body = {
             app_name: state.appName.trim(),
             app_type: state.appType,
-            testing_link: SiteUtils.normalizeLink(state.testingLink)
+            testing_link: SiteUtils.normalizeLink(state.testingLink),
+            plan: state.fullReview ? 'full_review' : 'basic'
         };
         const button = document.getElementById('stars-pay');
         if (button) button.disabled = true;
@@ -606,7 +609,9 @@
                 url = 'https://t.me/' + SiteConfig.BOT_USERNAME + '/app?startapp=gt_pay_' + id;
                 try { localStorage.removeItem(key()); } catch (_) {}
             } else {
-                const result = await SiteAPI.call('/web/gt-prefill', {method:'POST', body, auth:false});
+                const result = await SiteAPI.call('/web/gt-prefill', {method:'POST', body: {
+                    app_name: body.app_name, app_type: body.app_type, testing_link: body.testing_link, plan: body.plan
+                }, auth:false});
                 if (!result.prefill_token) throw new SiteAPI.ApiError('invalid_response');
                 url = 'https://t.me/' + SiteConfig.BOT_USERNAME + '/app?startapp=gt_prefill_' + result.prefill_token;
             }
@@ -625,7 +630,7 @@
     if (starsPayButton) starsPayButton.addEventListener('click', () => { if (!busy) payWithStars(); });
     document.getElementById('stars-order').addEventListener('click', event => {
         event.preventDefault();
-        if (busy || state.fullReview) return;
+        if (busy) return;
         const starsInput = document.querySelector('input[name="paymentMethod"][value="stars"]');
         if (starsInput) starsInput.checked = true;
         sync();

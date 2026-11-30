@@ -32,12 +32,14 @@ for ($petalIndex = 0; $petalIndex -lt 4; $petalIndex++) {
     $petal.Dispose(); $petalBrush.Dispose(); $graphics.Restore($drawingState)
 }
 $tile.Dispose(); $tileBrush.Dispose(); $tilePen.Dispose()
+$fmt = [System.Drawing.StringFormat]::GenericTypographic
 foreach ($label in $svg.svg.text) {
     $fontStyle = if ($label.'font-weight' -eq '700') {[System.Drawing.FontStyle]::Bold} else {[System.Drawing.FontStyle]::Regular}
     $font = [System.Drawing.Font]::new('Arial',[float]$label.'font-size',$fontStyle,[System.Drawing.GraphicsUnit]::Pixel)
     $brush = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml($label.fill))
-    $graphics.DrawString($label.InnerText,$font,$brush,[float]$label.x,([float]$label.y - [float]$label.'font-size'))
+    $graphics.DrawString($label.InnerText,$font,$brush,[float]$label.x,([float]$label.y - [float]$label.'font-size'),$fmt)
     $brush.Dispose(); $font.Dispose()
 }
+$fmt.Dispose()
 $bitmap.Save((Join-Path $repoPath 'assets/social-card.png'),[System.Drawing.Imaging.ImageFormat]::Png)
 $graphics.Dispose(); $bitmap.Dispose()
