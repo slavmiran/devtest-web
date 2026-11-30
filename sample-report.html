@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#040814">
-  <title>Fieldnote · Sample app testing report | DevTestHub</title>
-  <meta name="description" content="Explore a sample DevTestHub app review, including device coverage, reproducible bugs and a release plan.">
+  <title>Sample app testing report | DevTestHub</title>
+  <meta name="description" content="Sample DevTestHub PDF report: crashes and logs, UI/UX review, accessibility, Google Play policy, and store listing ASO.">
   <link rel="canonical" href="https://devtesthub.app/sample-report.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/report.css?v=10">
-  <script src="js/report.js?v=7" defer></script>
+  <link rel="stylesheet" href="css/report.css?v=12">
+  <script src="js/report.js?v=8" defer></script>
 </head>
 <body>
 <a class="skip" href="#report"><span lang="en">Skip to the report</span><span lang="ru">Перейти к отчёту</span></a>
@@ -19,175 +19,101 @@
 </div></header>
 <main id="report" class="report">
 <a class="back" href="index.html#services/testing"><span lang="en">Back to private testing</span><span lang="ru">К приватному тестированию</span></a>
+<p class="pdf-note"><span lang="en">Sample report · The real PDF is written for your app.</span><span lang="ru">Пример отчёта · Реальный PDF составляется по вашему приложению.</span></p>
 <header class="cover">
-<div class="cover-copy"><p class="eyebrow">DevTestHub · <span lang="en">Full review</span><span lang="ru">Полный разбор</span></p>
+<div class="cover-copy"><p class="eyebrow">DevTestHub · <span lang="en">Full app review</span><span lang="ru">Полный разбор</span></p>
 <h1><span lang="en">App testing report</span><span lang="ru">Отчёт о тестировании</span></h1>
-<p class="subtitle"><span lang="en">Closed testing on real devices: crashes, a logcat dump, usability, accessibility, security, and the Google Play listing.</span><span lang="ru">Закрытый тест на живых устройствах: сбои, выгрузка logcat, удобство, доступность, безопасность и карточка в Google Play.</span></p></div>
+<p class="subtitle"><span lang="en">A sample of the PDF a client receives after closed testing. The subject is a fictional study app, US Citizenship Test Pro.</span><span lang="ru">Образец PDF, который получает клиент после закрытого теста. Пример собран на вымышленном учебном приложении US Citizenship Test Pro.</span></p></div>
 <dl class="cover-meta"><div><dt><span lang="en">Format</span><span lang="ru">Формат</span></dt><dd>PDF</dd></div><div><dt><span lang="en">App</span><span lang="ru">Приложение</span></dt><dd>US Citizenship Test Pro</dd></div></dl>
 </header>
-<div class="report-layout"><nav class="contents" aria-label="Contents / Содержание"><details open id="contents-menu"><summary><span lang="en">Contents</span><span lang="ru">Содержание</span></summary><div class="contents-links"><a href="#glance">01 <span lang="en">At a glance</span><span lang="ru">Коротко</span></a><a href="#crash">02 <span lang="en">Crashes and bugs</span><span lang="ru">Сбои и ошибки</span></a><a href="#usability">03 <span lang="en">Usability</span><span lang="ru">Удобство</span></a><a href="#access">04 <span lang="en">Accessibility</span><span lang="ru">Доступность</span></a><a href="#security">05 <span lang="en">Security and compliance</span><span lang="ru">Безопасность</span></a><a href="#aso">06 <span lang="en">Play listing</span><span lang="ru">Карточка в Play</span></a><a href="#mock">07 <span lang="en">Screens to redraw</span><span lang="ru">Экраны к правке</span></a><a href="#feedback">08 <span lang="en">What testers said</span><span lang="ru">Что сказали тестировщики</span></a><a href="#seo">09 <span lang="en">How people find the app</span><span lang="ru">Как находят приложение</span></a><a href="#contact">10 <span lang="en">Contact</span><span lang="ru">Контакт</span></a></div></details></nav><div class="sheet">
-<section class="report-section" aria-labelledby="glance"><p class="section-no">01</p><h2 id="glance"><span lang="en">At a glance</span><span lang="ru">Коротко</span></h2>
-<p><span lang="en">The build was checked on phones: crashes, screens, accessibility, Play policy, and the store listing.</span><span lang="ru">Сборку проверили на телефонах: сбои, экраны, доступность, правила Play и карточку в магазине.</span></p>
-<p class="judgment"><span lang="en">Fix the Achievements crash before you apply for production. The other items can go into the next build.</span><span lang="ru">Сбой на кнопке «Достижения» исправьте до заявки в production. Остальное можно перенести в следующую сборку.</span></p>
-<div class="shot-pair" aria-hidden="true"><img src="assets/report/p06-04.png" alt=""><img src="assets/report/p07-06.png" alt=""><img src="assets/report/p12-15.png" alt=""><img src="assets/report/p16-20.png" alt=""></div></section>
-<section class="report-section" aria-labelledby="crash"><p class="section-no">02</p><h2 id="crash"><span lang="en">Crashes and bugs</span><span lang="ru">Сбои и ошибки</span></h2>
-<p><span lang="en">If the app closes while someone is using it, they leave a low rating or uninstall it.</span><span lang="ru">Если приложение закрывается во время работы, люди ставят низкую оценку или удаляют его.</span></p>
-<article class="finding shot-row"><img src="assets/report/p09-12.png" alt=""><div><h3><span lang="en">Achievement screen closes the app</span><span lang="ru">Экран достижений закрывает приложение</span></h3>
-<p><span lang="en">What we saw. One tap on Achievements closes the app. Other buttons and rotating the screen do not.</span><span lang="ru">Что увидели. Одно нажатие на «Достижения» закрывает приложение. Другие кнопки и поворот экрана сбоя не дают.</span></p>
-<p><span lang="en">What to change. Load the data for this screen first. If it fails, show an error on the screen instead of closing the app.</span><span lang="ru">Что изменить. Сначала загрузите данные для этого экрана. Если загрузка не удалась, покажите ошибку на экране, а не закрывайте приложение.</span></p></div></article>
-<h3><span lang="en">What was tried</span><span lang="ru">Что пробовали</span></h3>
-<ul class="fix-plan"><li><span lang="en">Many taps in a row and fast switches between screens did not close the app. The Achievements button did.</span><span lang="ru">Много нажатий подряд и быстрые переходы между экранами приложение не закрыли. Кнопка «Достижения» — закрыла.</span></li><li><span lang="en">Rotating the phone. The app stays in portrait. No crash.</span><span lang="ru">Поворот телефона. Приложение остаётся вертикальным. Сбоя нет.</span></li><li><span lang="en">The app was sent to the background and opened again. No crash.</span><span lang="ru">Приложение свернули и открыли снова. Сбоя нет.</span></li></ul>
-<h3>Logcat</h3>
+<div class="report-layout"><nav class="contents" aria-label="Contents / Содержание"><details open id="contents-menu"><summary><span lang="en">Contents</span><span lang="ru">Содержание</span></summary><div class="contents-links"><a href="#crash">01 <span lang="en">Crash &amp; Bug Report</span><span lang="ru">Краши и стресс-тест</span></a><a href="#usability">02 <span lang="en">Usability &amp; UI Review</span><span lang="ru">Юзабилити и UI</span></a><a href="#access">03 <span lang="en">Accessibility</span><span lang="ru">Доступность</span></a><a href="#security">04 <span lang="en">Security &amp; Compliance</span><span lang="ru">Безопасность и политика</span></a><a href="#aso">05 <span lang="en">Play Store ASO</span><span lang="ru">Оптимизация в Google Play</span></a></div></details></nav><div class="sheet">
+
+<section class="report-section" id="crash" aria-labelledby="crash-title"><p class="section-no">01</p><h2 id="crash-title"><span lang="en">Crash &amp; Bug Report</span><span lang="ru">Краши и стресс-тест</span></h2>
+<p><span lang="en">A crash closes the app while someone is using it. That leads to a low rating or an uninstall, and it hurts the Play listing.</span><span lang="ru">Краш закрывает приложение во время использования. Пользователь ставит низкую оценку или удаляет приложение, и это бьёт по карточке в Play.</span></p>
+<h3><span lang="en">What was stressed</span><span lang="ru">Что проверяли</span></h3>
+<ul class="fix-plan"><li><span lang="en">Rapid repeated taps and fast jumps between screens. No crash, except the Achievements button.</span><span lang="ru">Быстрые повторные нажатия и быстрые переходы между экранами. Сбоя нет, кроме кнопки «Достижения».</span></li><li><span lang="en">Orientation changes. The app stays in portrait. No crash.</span><span lang="ru">Смена ориентации. Приложение остаётся вертикальным. Сбоя нет.</span></li><li><span lang="en">Send to the background, wait, then resume. No crash.</span><span lang="ru">Сворачивание в фон, пауза и возврат. Сбоя нет.</span></li></ul>
+<article class="finding shot-row"><img src="assets/report/p09-12.png" alt=""><div><h3><span lang="en">Achievements closes the app</span><span lang="ru">Экран достижений закрывает приложение</span></h3>
+<p><span lang="en">What we saw. One tap on Achievements closes the app. The other buttons do not.</span><span lang="ru">Что заметили. Одно нажатие на «Достижения» закрывает приложение. Остальные кнопки его не закрывают.</span></p>
+<p><span lang="en">Recommendation. The screen reads achievements outside their provider. Load that data first, and if it fails show an error on the screen instead of closing the app.</span><span lang="ru">Рекомендация. Экран читает достижения вне своего провайдера. Сначала загрузите данные, а если загрузка не удалась — покажите ошибку на экране, а не закрывайте приложение.</span></p></div></article>
+<details class="crash-log"><summary>Crash Log (stack trace)</summary>
 <pre class="logcat">FATAL EXCEPTION: mqt_v_native
-Process: space.manus.citizenship.test.app.t20260122035145, PID: 18999
+Process: app.sample.citizenship.test, PID: 18999
 com.facebook.react.common.JavascriptException: Error: useAchievements must be used within an AchievementsProvider
 This error is located at:
-at AchievementsScreen (address at index.android.bundle:1:2549537)
-at Suspense (&lt;anonymous&gt;)
-at Route (address at index.android.bundle:1:1400307)
-at BaseRoute (address at index.android.bundle:1:1407201)
-at StaticContainer (address at index.android.bundle:1:1372007)
-at EnsureSingleNavigator (address at index.android.bundle:1:1316952)
-at SceneView (address at index.android.bundle:1:1369796)
-at RNSScreenContentWrapper (&lt;anonymous&gt;)
-at ScreenContentWrapper (&lt;anonymous&gt;)
-at DebugContainer (&lt;anonymous&gt;)
-at RNSScreen (&lt;anonymous&gt;)
-at Animated(Anonymous) (address at index.android.bundle:1:636086)
-at Suspender (address at index.android.bundle:1:1477961)
-at Suspense (&lt;anonymous&gt;)
-at Freeze (address at index.android.bundle:1:1478022)
-at DelayedFreeze (address at index.android.bundle:1:1477603)
-at InnerScreen (address at index.android.bundle:1:1475319)
-at ScreenStackItem (address at index.android.bundle:1:1487172)
-at ScreenStack (address at index.android.bundle:1:1485438)
-at SafeAreaProviderCompat (address at index.android.bundle:1:1460129)
-at NativeStackView (address at index.android.bundle:1:1509046)
-at NativeStackNavigator (address at index.android.bundle:1:1505403)
-at TutorialProvider (address at index.android.bundle:1:2196059)
-at OfflineProvider (address at index.android.bundle:1:2184149)
-at BookmarksProvider (address at index.android.bundle:1:2373987)
-at NotificationsProvider (address at index.android.bundle:1:2095585)
-at PurchasesProvider (address at index.android.bundle:1:1724588)
-at ProgressProvider (address at index.android.bundle:1:1694111)
-at LanguageProvider (address at index.android.bundle:1:1641721)
-at SecurityProvider (address at index.android.bundle:1:2376974)
-at QueryClientProvider (address at index.android.bundle:1:2287046)
-at TRPCProvider (address at index.android.bundle:1:2461282)
-at GestureHandlerRootView (address at index.android.bundle:1:2309009)
-at SafeAreaProvider (address at index.android.bundle:1:1182200)
-at ThemeProvider (address at index.android.bundle:1:1635373)
-at RootLayout (address at index.android.bundle:1:2198918)
-at NavigationContainerInner (address at index.android.bundle:1:1609252)
-at ExpoRoot (address at index.android.bundle:1:1606160)
-at AppContainer (address at index.android.bundle:1:546011)
+    at AchievementsScreen (index.android.bundle:1:2549537)
+    at Suspense
+    at Route (index.android.bundle:1:1400307)
+    at SceneView (index.android.bundle:1:1369796)
+    at NativeStackNavigator (index.android.bundle:1:1505403)
 Caused by: com.facebook.react.modules.core.ExceptionsManagerModule.reportException
 useAchievements must be used within an AchievementsProvider
-useAchievements@1:2558152
-AchievementsScreen@1:2549594</pre></section>
-<section class="report-section" aria-labelledby="usability"><p class="section-no">03</p><h2 id="usability"><span lang="en">Usability</span><span lang="ru">Удобство</span></h2>
-<p><span lang="en">These are places where the screen is hard to use or does not match the rest of the app.</span><span lang="ru">Здесь места, где экраном трудно пользоваться или он не похож на остальные экраны приложения.</span></p>
-<div class="pair-grid">
-<article class="finding shot-row"><img src="assets/report/p06-04.png" alt=""><div><h3>1. <span lang="en">Corners do not match</span><span lang="ru">Скругления не совпадают</span></h3>
-<p><span lang="en">What we saw. The first card has square corners. The other cards are rounded.</span><span lang="ru">Что увидели. У первой карточки острые углы. У остальных углы скруглены.</span></p>
-<p><span lang="en">What to change. Use the same corner radius on all cards and buttons.</span><span lang="ru">Что изменить. Сделайте одинаковое скругление у всех карточек и кнопок.</span></p></div></article>
-<article class="finding shot-row"><img src="assets/report/p06-05.png" alt=""><div><h3>2. <span lang="en">The payment button is a different shape</span><span lang="ru">Кнопка оплаты другой формы</span></h3>
-<p><span lang="en">What we saw. The Continue button on the payment screen has square corners.</span><span lang="ru">Что увидели. У кнопки «Продолжить» на экране оплаты острые углы.</span></p>
-<p><span lang="en">What to change. Round it the same way as the other buttons.</span><span lang="ru">Что изменить. Скруглите её так же, как остальные кнопки.</span></p></div></article>
-<article class="finding shot-row"><img src="assets/report/p07-06.png" alt=""><div><h3>3. <span lang="en">No way to the next question</span><span lang="ru">Нет перехода к следующему вопросу</span></h3>
-<p><span lang="en">What we saw. After the first question there is no Next button. To open the next question you have to go back to the list.</span><span lang="ru">Что увидели. После первого вопроса нет кнопки «Дальше». Чтобы открыть следующий, нужно вернуться к списку.</span></p>
-<p><span lang="en">What to change. Add a Next button on the question screen.</span><span lang="ru">Что изменить. Добавьте кнопку «Дальше» на экране вопроса.</span></p></div></article>
-<article class="finding shot-row"><img src="assets/report/p07-07.png" alt=""><div><h3>4. <span lang="en">A second tap kills the audio</span><span lang="ru">Второе нажатие глушит звук</span></h3>
-<p><span lang="en">What we saw. If two answers are tapped one after another, the audio does not play.</span><span lang="ru">Что увидели. Если нажать два варианта ответа подряд, звук не воспроизводится.</span></p>
-<p><span lang="en">What to change. The second tap should not cancel the audio of the first.</span><span lang="ru">Что изменить. Второе нажатие не должно отменять звук первого.</span></p></div></article>
-<article class="finding shot-row"><img src="assets/report/p08-08.png" alt=""><div><h3>5. <span lang="en">The back icon changes</span><span lang="ru">Иконка «назад» меняется</span></h3>
-<p><span lang="en">What we saw. The back arrow is a different icon on some screens.</span><span lang="ru">Что увидели. На части экранов стрелка «назад» выглядит иначе.</span></p>
-<p><span lang="en">What to change. Use the same icon on every screen.</span><span lang="ru">Что изменить. Поставьте одну и ту же иконку на всех экранах.</span></p></div></article>
-<article class="finding shot-row"><img src="assets/report/p08-09.png" alt=""><div><h3>6. <span lang="en">A card sits under the system bar</span><span lang="ru">Карточка уходит под системную панель</span></h3>
-<p><span lang="en">What we saw. The last card is partly hidden behind the system navigation bar.</span><span lang="ru">Что увидели. Последняя карточка наполовину скрыта системной панелью навигации.</span></p>
-<p><span lang="en">What to change. Add space at the bottom so the card stays above the bar.</span><span lang="ru">Что изменить. Добавьте отступ снизу, чтобы карточка оставалась над панелью.</span></p></div></article>
-<article class="finding shot-row"><img src="assets/report/p08-10.png" alt=""><div><h3>7. <span lang="en">An empty circle instead of a bookmark</span><span lang="ru">Пустой круг вместо закладки</span></h3>
-<p><span lang="en">What we saw. The bookmarks screen shows a grey circle that cannot be tapped.</span><span lang="ru">Что увидели. На экране закладок серый круг, который не нажимается.</span></p>
-<p><span lang="en">What to change. Replace it with a bookmark icon.</span><span lang="ru">Что изменить. Замените его на иконку закладки.</span></p></div></article>
-<article class="finding shot-row"><img src="assets/report/p11-14.png" alt=""><div><h3>8. <span lang="en">Footer links do not open</span><span lang="ru">Ссылки внизу оплаты не нажимаются</span></h3>
-<p><span lang="en">What we saw. EULA, Terms, and Privacy at the bottom of the payment screen do not open.</span><span lang="ru">Что увидели. EULA, условия и политика внизу экрана оплаты не открываются.</span></p>
-<p><span lang="en">What to change. Make these three links open the documents.</span><span lang="ru">Что изменить. Сделайте так, чтобы эти три ссылки открывали документы.</span></p></div></article>
-<article class="finding shot-row"><img src="assets/report/p11-13.png" alt=""><div><h3>9. <span lang="en">A button leaves the screen</span><span lang="ru">Кнопка вылезает за экран</span></h3>
-<p><span lang="en">What we saw. The button at the top right of the home screen is cut off by the edge of the screen.</span><span lang="ru">Что увидели. Кнопка справа сверху на главной обрезана краем экрана.</span></p>
-<p><span lang="en">What to change. Move it so the whole button is visible.</span><span lang="ru">Что изменить. Сдвиньте её, чтобы кнопка была видна целиком.</span></p></div></article>
-<article class="finding shot-row"><img src="assets/report/p12-15.png" alt=""><div><h3>10. <span lang="en">Dark mode leaves a white card</span><span lang="ru">В тёмной теме остаётся белая карточка</span></h3>
-<p><span lang="en">What we saw. With dark mode on, the cards on the Settings screen stay white.</span><span lang="ru">Что увидели. При включённой тёмной теме карточки на экране настроек остаются белыми.</span></p>
-<p><span lang="en">What to change. Make those cards dark, like the cards on the other screens.</span><span lang="ru">Что изменить. Сделайте эти карточки тёмными, как на остальных экранах.</span></p></div></article>
-<article class="finding shot-row"><img src="assets/report/p12-16.png" alt=""><div><h3>11. <span lang="en">Two dark-mode switches</span><span lang="ru">Два переключателя тёмной темы</span></h3>
-<p><span lang="en">What we saw. Dark mode can be turned on in Settings and again inside Theme. The two switches change the theme in different ways.</span><span lang="ru">Что увидели. Тёмную тему можно включить в настройках и ещё раз в разделе «Тема». Два переключателя меняют тему по-разному.</span></p>
-<p><span lang="en">What to change. Leave one switch. The whole app should follow it.</span><span lang="ru">Что изменить. Оставьте один переключатель. Всё приложение должно следовать ему.</span></p></div></article>
-<article class="finding shot-row"><img src="assets/report/p13-17.png" alt=""><div><h3>12. <span lang="en">A system dialog instead of the app’s</span><span lang="ru">Системное окно вместо окна приложения</span></h3>
-<p><span lang="en">What we saw. Some confirmations use the standard Android dialog instead of the app’s own window.</span><span lang="ru">Что увидели. Часть подтверждений показывается стандартным окном Android, а не окном приложения.</span></p>
-<p><span lang="en">What to change. Replace them with the app’s dialog, in the app’s colors.</span><span lang="ru">Что изменить. Замените их на окно приложения, в цветах приложения.</span></p></div></article>
-<article class="finding shot-row"><img src="assets/report/p13-18.png" alt=""><div><h3>13. <span lang="en">The back control is a code icon</span><span lang="ru">Вместо «назад» иконка кода</span></h3>
-<p><span lang="en">What we saw. On the font-size screen the back button looks like a code mark, &lt;&gt;.</span><span lang="ru">Что увидели. На экране размера шрифта кнопка «назад» выглядит как значок кода &lt;&gt;.</span></p>
-<p><span lang="en">What to change. Use the same back arrow as on the other screens.</span><span lang="ru">Что изменить. Поставьте такую же стрелку «назад», как на остальных экранах.</span></p></div></article>
-<article class="finding shot-row"><img src="assets/report/p14-19.png" alt=""><div><h3>14. <span lang="en">Share opens many times</span><span lang="ru">«Поделиться» открывается несколько раз</span></h3>
-<p><span lang="en">What we saw. Five quick taps open five Share windows.</span><span lang="ru">Что увидели. Пять быстрых нажатий открывают пять окон «Поделиться».</span></p>
-<p><span lang="en">What to change. After the first tap, ignore further taps for one or two seconds.</span><span lang="ru">Что изменить. После первого нажатия не принимайте следующие одну-две секунды.</span></p></div></article>
-</div></section>
-<section class="report-section" aria-labelledby="access"><p class="section-no">04</p><h2 id="access"><span lang="en">Accessibility</span><span lang="ru">Доступность</span></h2>
-<p><span lang="en">The app should stay understandable with TalkBack and with a large system font.</span><span lang="ru">Приложение должно оставаться понятным с TalkBack и с крупным системным шрифтом.</span></p>
-<p><span lang="en">Icons, buttons, and images have no label, so TalkBack skips them. A profile icon can be labeled “Profile”. Check the screen with TalkBack turned on.</span><span lang="ru">У иконок, кнопок и картинок нет подписи, поэтому TalkBack их пропускает. Иконку профиля можно подписать «Профиль». Проверьте экран с включённым TalkBack.</span></p>
-<p><span lang="en">A button looks large, but only its center responds to a tap. The empty space around it does not. Google recommends a tap area of at least 48×48 dp. Use inner padding instead of an outer margin.</span><span lang="ru">Кнопка выглядит большой, но нажимается только её центр. Пустое поле вокруг не реагирует. Google рекомендует область нажатия не меньше 48×48 dp. Используйте внутренний отступ вместо внешнего.</span></p>
-<div class="pair-grid"><article class="finding shot-row"><img src="assets/report/p16-20.png" alt=""><div><h3><span lang="en">Icons without a name</span><span lang="ru">Иконки без имени</span></h3>
-<p><span lang="en">What we saw. TalkBack skips the profile icon and several buttons.</span><span lang="ru">Что увидели. TalkBack пропускает иконку профиля и несколько кнопок.</span></p>
-<p><span lang="en">What to change. Add a short label to every icon and button, then check the screen with TalkBack on.</span><span lang="ru">Что изменить. Добавьте короткую подпись каждой иконке и кнопке, затем проверьте экран с включённым TalkBack.</span></p></div></article>
-<article class="finding shot-row"><img src="assets/report/p16-24.png" alt=""><div><h3><span lang="en">The tap area is smaller than it looks</span><span lang="ru">Область нажатия меньше, чем кажется</span></h3>
-<p><span lang="en">What we saw. The space around a button looks tappable, but only the center responds. Google recommends at least 48×48 dp.</span><span lang="ru">Что увидели. Поле вокруг кнопки выглядит нажимаемым, но срабатывает только центр. Google рекомендует не меньше 48×48 dp.</span></p>
-<p><span lang="en">What to change. Put the spacing inside the button, not outside it.</span><span lang="ru">Что изменить. Сделайте отступ внутри кнопки, а не снаружи.</span></p></div></article></div>
-<div class="shot-pair"><img src="assets/report/p17-26.png" alt=""><img src="assets/report/p17-28.png" alt=""><img src="assets/report/p18-32.png" alt=""><img src="assets/report/p18-35.png" alt=""></div></section>
-<section class="report-section" aria-labelledby="security"><p class="section-no">05</p><h2 id="security"><span lang="en">Security and compliance</span><span lang="ru">Безопасность и правила</span></h2>
-<p><span lang="en">These items can lead to a Play policy warning or to a complaint from a user.</span><span lang="ru">Эти пункты могут привести к предупреждению Play или к жалобе пользователя.</span></p>
-<table><thead><tr><th scope="col"><span lang="en">Issue</span><span lang="ru">Вопрос</span></th><th scope="col"><span lang="en">What we saw</span><span lang="ru">Что увидели</span></th><th scope="col"><span lang="en">What to change</span><span lang="ru">Что изменить</span></th></tr></thead><tbody>
-<tr><td><span lang="en">Microphone and storage, with no explanation</span><span lang="ru">Микрофон и память без объяснения</span></td><td><span lang="en">The app asks for the microphone and storage, but the screen does not say why. Play does not allow that.</span><span lang="ru">Приложение запрашивает микрофон и доступ к памяти, но на экране не написано зачем. Так нельзя по правилам Play.</span></td><td><span lang="en">Before the system dialog, show your own text: why the permission is needed and what it is used for.</span><span lang="ru">Перед системным окном покажите свой текст: зачем нужно разрешение и для чего оно используется.</span></td></tr>
-<tr><td><span lang="en">Data safety form</span><span lang="ru">Анкета Data safety</span></td><td><span lang="en">The Data safety form matches the app. Nothing to correct now.</span><span lang="ru">Анкета Data safety совпадает с приложением. Сейчас править нечего.</span></td><td><span lang="en">Check the form again after the next build.</span><span lang="ru">После следующей сборки проверьте анкету ещё раз.</span></td></tr>
-<tr><td><span lang="en">Cleartext traffic</span><span lang="ru">Открытый трафик</span></td><td><span lang="en">usesCleartextTraffic is on, so the app can send data over plain HTTP. From API 28 this is off by default.</span><span lang="ru">usesCleartextTraffic включён, поэтому приложение может отправлять данные по обычному HTTP. С API 28 это по умолчанию выключено.</span></td><td><span lang="en">Set it to false and use HTTPS. If one address still needs HTTP, allow only that address.</span><span lang="ru">Поставьте false и используйте HTTPS. Если одному адресу всё ещё нужен HTTP, разрешите только его.</span></td></tr>
-<tr><td><span lang="en">Logs in the release build</span><span lang="ru">Логи в релизной сборке</span></td><td><span lang="en">A user of the release build can see debug text, errors, or server responses.</span><span lang="ru">Пользователь релизной сборки может увидеть отладочный текст, ошибки или ответы сервера.</span></td><td><span lang="en">Remove logs from the release build and do not show them on screen.</span><span lang="ru">Уберите логи из релизной сборки и не показывайте их на экране.</span></td></tr>
-<tr><td><span lang="en">Privacy contact</span><span lang="ru">Контакт в политике</span></td><td><span lang="en">The privacy page has no email.</span><span lang="ru">На странице политики нет почты.</span></td><td><span lang="en">Add a contact address.</span><span lang="ru">Добавьте адрес для связи.</span></td></tr>
-</tbody></table></section>
-<section class="report-section" aria-labelledby="aso"><p class="section-no">06</p><h2 id="aso"><span lang="en">Play listing</span><span lang="ru">Карточка в Play</span></h2>
-<p><span lang="en">The store listing is what people read before they install the app. The short text is one line. The long text is easier to read with headings.</span><span lang="ru">Карточку в магазине читают перед установкой. Короткое описание — одна строка. Длинное проще читать, если в нём есть заголовки.</span></p>
-<p><span lang="en">Short description</span><span lang="ru">Короткое описание</span></p>
-<p class="store-copy">US Citizenship Test 2026 prep with 128 USCIS questions &amp; mock exams</p>
-<div class="store-copy"><p><span lang="en">Full description. To keep a heading bold in Play Console, write it as &lt;b&gt;Heading&lt;/b&gt;.</span><span lang="ru">Полное описание. Чтобы заголовок в Play Console остался жирным, запишите его так: &lt;b&gt;Заголовок&lt;/b&gt;.</span></p>
-<p>Prepare for your US Citizenship Test 2026 with one of the most complete and easy-to-use study apps available.</p>
-<p>Complete USCIS study materials: all 128 official civics questions, both the 2008 and 2025 versions, a short explanation on each question, audio pronunciation, seven languages.</p>
-<p>Practice and exam: practice with an immediate answer, a mock test of 20 questions, a timed test, review of weak questions, flashcards, spaced repetition.</p>
-<p>Interview: an N-400 simulation, reading and writing practice on the official word list, pronunciation with speech recognition.</p>
-<p>A 65+ mode with 20 questions, all 50 states, progress, a daily streak, themes, a larger font, offline use.</p></div>
+    useAchievements@1:2558152
+    AchievementsScreen@1:2549594</pre></details>
 </section>
-<section class="report-section" aria-labelledby="mock"><p class="section-no">07</p><h2 id="mock"><span lang="en">Screens to redraw</span><span lang="ru">Экраны к правке</span></h2>
-<p><span lang="en">These screens need a layout fix: a control is cut off, a card sits under the system bar, or dark mode does not match the other screens.</span><span lang="ru">На этих экранах нужно поправить вёрстку: элемент обрезан, карточка уходит под системную панель или тёмная тема не совпадает с другими экранами.</span></p>
-<div class="frame-grid"><img src="assets/report/p16-20.png" alt=""><img src="assets/report/p16-21.png" alt=""><img src="assets/report/p16-22.png" alt=""><img src="assets/report/p16-23.png" alt=""><img src="assets/report/p16-25.png" alt=""><img src="assets/report/p17-26.png" alt=""><img src="assets/report/p17-27.png" alt=""><img src="assets/report/p17-29.png" alt=""><img src="assets/report/p17-30.png" alt=""><img src="assets/report/p18-33.png" alt=""><img src="assets/report/p18-34.png" alt=""><img src="assets/report/p18-36.png" alt=""></div></section>
-<section class="report-section" aria-labelledby="feedback"><p class="section-no">08</p><h2 id="feedback"><span lang="en">What testers said</span><span lang="ru">Что сказали тестировщики</span></h2>
-<p><span lang="en">Testers went through the main screens and wrote down what blocked them.</span><span lang="ru">Тестировщики прошли основные экраны и записали, что мешает работать с приложением.</span></p>
-<div class="pair-grid">
-<article class="finding shot-row"><img src="assets/report/p07-06.png" alt=""><div><h3><span lang="en">Practice has no Next</span><span lang="ru">В практике нет «Дальше»</span></h3>
-<p><span lang="en">After the first question there is no Next button, so the next question has to be opened from the list.</span><span lang="ru">После первого вопроса нет кнопки «Дальше», поэтому следующий вопрос приходится открывать из списка.</span></p></div></article>
-<article class="finding shot-row"><img src="assets/report/p09-12.png" alt=""><div><h3><span lang="en">Achievements closes the app</span><span lang="ru">«Достижения» закрывают приложение</span></h3>
-<p><span lang="en">One tap on Achievements closes the app. The other buttons do not.</span><span lang="ru">Одно нажатие на «Достижения» закрывает приложение. Остальные кнопки его не закрывают.</span></p></div></article>
-<article class="finding shot-row"><img src="assets/report/p11-14.png" alt=""><div><h3><span lang="en">The legal links do nothing</span><span lang="ru">Юридические ссылки не открываются</span></h3>
-<p><span lang="en">EULA, Terms, and Privacy are on the payment screen, and none of them open.</span><span lang="ru">EULA, условия и политика есть на экране оплаты, но ни одна ссылка не открывается.</span></p></div></article>
-<article class="finding shot-row"><img src="assets/report/p14-19.png" alt=""><div><h3><span lang="en">Share opens again and again</span><span lang="ru">«Поделиться» открывается снова и снова</span></h3>
-<p><span lang="en">Five quick taps open five Share windows.</span><span lang="ru">Пять быстрых нажатий открывают пять окон «Поделиться».</span></p></div></article>
+
+<section class="report-section" id="usability" aria-labelledby="usability-title"><p class="section-no">02</p><h2 id="usability-title"><span lang="en">Usability &amp; UI Review</span><span lang="ru">Юзабилити и UI-разбор</span></h2>
+<p><span lang="en">Each note is a screen a tester actually used: what we saw, then what to change.</span><span lang="ru">Каждый пункт — экран, которым пользовался тестировщик: что заметили и что изменить.</span></p>
+<article class="finding shot-row"><img src="assets/report/p06-04.png" alt=""><div><h3>1. <span lang="en">Square corners on the card and the pay button</span><span lang="ru">Нет скругления у карточки и кнопки оплаты</span></h3>
+<p><span lang="en">What we saw. The Start Testing card and the Continue button on the payment screen have square corners. The rest of the cards and buttons are rounded.</span><span lang="ru">Что заметили. У карточки «Начать тест» и у кнопки «Продолжить» на экране оплаты острые углы. Остальные карточки и кнопки скруглены.</span></p>
+<p><span lang="en">Recommendation. Use one corner radius for cards and buttons.</span><span lang="ru">Рекомендация. Задайте одно скругление для карточек и кнопок.</span></p></div></article>
+<article class="finding shot-row"><img src="assets/report/p07-06.png" alt=""><div><h3>2. <span lang="en">Practice has no Next question</span><span lang="ru">На экране практики нет «Следующего вопроса»</span></h3>
+<p><span lang="en">What we saw. After the first question there is no Next control. The next question has to be opened from the list.</span><span lang="ru">Что заметили. После первого вопроса нет кнопки «Следующий вопрос». Чтобы открыть следующий, нужно вернуться к списку.</span></p>
+<p><span lang="en">Recommendation. Add a Next question button on the question screen.</span><span lang="ru">Рекомендация. Добавьте кнопку «Следующий вопрос» на экране вопроса.</span></p></div></article>
+<article class="finding shot-row"><img src="assets/report/p08-09.png" alt=""><div><h3>3. <span lang="en">The bottom card sits under the system bar</span><span lang="ru">Нижняя карточка уходит под системную панель</span></h3>
+<p><span lang="en">What we saw. On scroll, the info card at the bottom is partly covered by the system navigation bar.</span><span lang="ru">Что заметили. При прокрутке нижняя инфо-карточка частично перекрывается системной панелью навигации.</span></p>
+<p><span lang="en">Recommendation. Respect safe area insets and add bottom padding so the card stays above the bar.</span><span lang="ru">Рекомендация. Учтите safe area insets и добавьте нижний отступ, чтобы карточка оставалась над панелью.</span></p></div></article>
+<article class="finding shot-row"><img src="assets/report/p11-14.png" alt=""><div><h3>4. <span lang="en">EULA, Terms and Privacy do nothing</span><span lang="ru">EULA, Terms и Privacy не нажимаются</span></h3>
+<p><span lang="en">What we saw. The three links in the payment-screen footer are visible and do not open.</span><span lang="ru">Что заметили. Три ссылки в футере экрана оплаты видны, но не открываются.</span></p>
+<p><span lang="en">Recommendation. Make EULA, Terms and Privacy open the documents.</span><span lang="ru">Рекомендация. Сделайте так, чтобы EULA, Terms и Privacy открывали документы.</span></p></div></article>
+<article class="finding shot-row"><img src="assets/report/p12-16.png" alt=""><div><h3>5. <span lang="en">Dark theme is inconsistent, and Dark Mode is listed twice</span><span lang="ru">Тёмная тема несогласована, переключатель Dark Mode продублирован</span></h3>
+<p><span lang="en">What we saw. With dark mode on, Settings cards stay white. Dark Mode can also be switched again inside Theme, and the two switches do not match.</span><span lang="ru">Что заметили. При включённой тёмной теме карточки настроек остаются белыми. Dark Mode можно включить ещё раз в разделе «Тема», и два переключателя ведут себя по-разному.</span></p>
+<p><span lang="en">Recommendation. Paint those cards with the dark theme and keep a single switch for the whole app.</span><span lang="ru">Рекомендация. Покрасьте эти карточки в тёмную тему и оставьте один переключатель на всё приложение.</span></p></div></article>
+<article class="finding shot-row"><img src="assets/report/p14-19.png" alt=""><div><h3>6. <span lang="en">Share opens once per tap</span><span lang="ru">Share открывается на каждое нажатие</span></h3>
+<p><span lang="en">What we saw. Five quick taps open five system Share windows.</span><span lang="ru">Что заметили. Пять быстрых нажатий открывают пять системных окон Share.</span></p>
+<p><span lang="en">Recommendation. Debounce the button: ignore further taps for one or two seconds after the first.</span><span lang="ru">Рекомендация. Добавьте debounce: после первого нажатия не принимайте следующие одну-две секунды.</span></p></div></article>
+</section>
+
+<section class="report-section" id="access" aria-labelledby="access-title"><p class="section-no">03</p><h2 id="access-title"><span lang="en">Accessibility</span><span lang="ru">Доступность</span></h2>
+<p><span lang="en">Checked with Google Accessibility Scanner. The scanner flags touch size, text contrast and missing descriptions for TalkBack.</span><span lang="ru">Проверено через Google Accessibility Scanner. Сканер отмечает размер нажатия, контраст текста и отсутствие описаний для TalkBack.</span></p>
+<article class="finding"><h3><span lang="en">Touch target</span><span lang="ru">Зоны нажатия</span></h3>
+<p><span lang="en">What we saw. One control measures 24dp × 25dp, another 42dp. The button looks larger because of margin, but only the inner view receives the tap. Google recommends 48dp × 48dp.</span><span lang="ru">Что заметили. Один элемент 24dp × 25dp, другой 42dp. Кнопка выглядит больше из-за margin, но нажатие принимает только внутренняя область. Google рекомендует 48dp × 48dp.</span></p>
+<p><span lang="en">Recommendation. Replace <code>android:layout_margin</code> with <code>android:padding</code>, and set <code>android:minWidth="48dp"</code> and <code>android:minHeight="48dp"</code>.</span><span lang="ru">Рекомендация. Замените <code>android:layout_margin</code> на <code>android:padding</code> и задайте <code>android:minWidth="48dp"</code> и <code>android:minHeight="48dp"</code>.</span></p></article>
+<article class="finding"><h3><span lang="en">Text contrast</span><span lang="ru">Контрастность текста</span></h3>
+<div class="metric"><p><span lang="en">Current 1.66:1 → Suggested 4.50:1</span><span lang="ru">Сейчас 1.66:1 → нужно 4.50:1</span></p>
+<p><span lang="en">Text <code>#C1C1C1</code> on background <code>#F4F6F8</code>. Use text <code>#717171</code> on the same background.</span><span lang="ru">Текст <code>#C1C1C1</code> на фоне <code>#F4F6F8</code>. Поставьте текст <code>#717171</code> на том же фоне.</span></p></div></article>
+<article class="finding"><h3><span lang="en">Item descriptions / TalkBack</span><span lang="ru">Описания элементов / TalkBack</span></h3>
+<p><span lang="en">What we saw. Icons and repeated controls have no label, so TalkBack skips them.</span><span lang="ru">Что заметили. У иконок и повторяющихся элементов нет подписи, поэтому TalkBack их пропускает.</span></p>
+<p><span lang="en">Recommendation. Add <code>android:contentDescription</code>. A profile icon can be <code>android:contentDescription="User profile"</code>. Then walk the screen with TalkBack on.</span><span lang="ru">Рекомендация. Добавьте <code>android:contentDescription</code>. Для иконки профиля: <code>android:contentDescription="User profile"</code>. Затем пройдите экран с включённым TalkBack.</span></p></article>
+</section>
+
+<section class="report-section" id="security" aria-labelledby="security-title"><p class="section-no">04</p><h2 id="security-title"><span lang="en">Security &amp; Compliance</span><span lang="ru">Безопасность и политика Google Play</span></h2>
+<p><span lang="en">These checks are what can trigger a Play policy warning or a complaint from a user.</span><span lang="ru">Эти проверки — то, из-за чего Play может прислать предупреждение или на что пожалуется пользователь.</span></p>
+<div class="check-table" role="table">
+<div class="check-row check-head" role="row"><div role="columnheader"><span lang="en">Check / permission</span><span lang="ru">Проверка / разрешение</span></div><div role="columnheader"><span lang="en">What we found</span><span lang="ru">Что обнаружено</span></div><div role="columnheader"><span lang="en">What to fix</span><span lang="ru">Что нужно исправить</span></div></div>
+<div class="check-row" role="row"><div role="cell"><strong><span lang="en">Microphone and storage</span><span lang="ru">Микрофон и память</span></strong></div><div role="cell"><span lang="en">The app asks for these permissions with no explanation before the system dialog.</span><span lang="ru">Приложение запрашивает разрешения без объяснения до системного окна.</span></div><div role="cell"><span lang="en">Show an in-app rationale dialog before the system prompt: why the permission is needed.</span><span lang="ru">Покажите диалог-обоснование до системного запроса: зачем нужно разрешение.</span></div></div>
+<div class="check-row" role="row"><div role="cell"><strong>Data Safety</strong></div><div role="cell"><span lang="en">The Data safety form matches the app. No violations.</span><span lang="ru">Декларация безопасности данных совпадает с приложением. Нарушений нет.</span></div><div role="cell"><span lang="en">Nothing to change now. Recheck it after the next build.</span><span lang="ru">Сейчас менять нечего. Проверьте форму ещё раз после следующей сборки.</span></div></div>
+<div class="check-row" role="row"><div role="cell"><strong><code>usesCleartextTraffic="true"</code></strong></div><div role="cell"><span lang="en">Unencrypted HTTP is allowed for the whole app.</span><span lang="ru">Незашифрованный HTTP разрешён для всего приложения.</span></div><div role="cell"><span lang="en">Set <code>android:usesCleartextTraffic="false"</code> and send traffic over HTTPS.</span><span lang="ru">Поставьте <code>android:usesCleartextTraffic="false"</code> и переведите трафик на HTTPS.</span></div></div>
+<div class="check-row" role="row"><div role="cell"><strong><span lang="en">Logs in the release build</span><span lang="ru">Логи в релизной сборке</span></strong></div><div role="cell"><span lang="en">A release user can see debug logs and API responses.</span><span lang="ru">В релизной сборке видны debug-логи и ответы API.</span></div><div role="cell"><span lang="en">Turn off debug logs and API response dumps in production.</span><span lang="ru">Отключите вывод debug-логов и API-ответов в production.</span></div></div>
+<div class="check-row" role="row"><div role="cell"><strong><span lang="en">Privacy Policy email</span><span lang="ru">Email в Privacy Policy</span></strong></div><div role="cell"><span lang="en">The privacy page has no contact email.</span><span lang="ru">На странице политики нет контактного email.</span></div><div role="cell"><span lang="en">Add a working support email.</span><span lang="ru">Добавьте рабочий email поддержки.</span></div></div>
 </div>
-<p><span lang="en">Fix these first: the Achievements crash, a Next button between questions, and the three links on the payment screen.</span><span lang="ru">Сначала исправьте сбой на «Достижениях», добавьте «Дальше» между вопросами и сделайте рабочими три ссылки на экране оплаты.</span></p></section>
-<section class="report-section" aria-labelledby="seo"><p class="section-no">09</p><h2 id="seo"><span lang="en">How people find the app</span><span lang="ru">Как находят приложение</span></h2>
-<p><span lang="en">The short description, the full text, and up to five tags decide which searches show the app and which other apps Play compares it with.</span><span lang="ru">Короткое описание, полный текст и до пяти тегов определяют, по каким запросам Play показывает приложение и с какими приложениями его сравнивает.</span></p>
-<h3><span lang="en">Short line</span><span lang="ru">Короткая строка</span></h3>
+</section>
+
+<section class="report-section" id="aso" aria-labelledby="aso-title"><p class="section-no">05</p><h2 id="aso-title"><span lang="en">Play Store ASO</span><span lang="ru">Оптимизация страницы в Google Play</span></h2>
+<p><span lang="en">The short line, the full text and up to five tags decide which searches show the app and which other apps Play compares it with.</span><span lang="ru">Короткая строка, полный текст и до пяти тегов определяют, по каким запросам Play показывает приложение и с какими приложениями его сравнивает.</span></p>
+<h3><span lang="en">Short description · 67 / 80</span><span lang="ru">Short Description · 67 / 80</span></h3>
 <p class="store-copy">US Citizenship Test 2026 prep with 128 USCIS questions &amp; mock exams</p>
-<h3><span lang="en">Five tags</span><span lang="ru">Пять тегов</span></h3>
-<ul class="fix-plan"><li><span lang="en">Test preparation — exam practice.</span><span lang="ru">Test preparation — подготовка к экзамену.</span></li><li><span lang="en">Education — the learning category.</span><span lang="ru">Education — категория «обучение».</span></li><li><span lang="en">Study guide — lessons and practice.</span><span lang="ru">Study guide — учебные материалы и практика.</span></li><li><span lang="en">Language education — reading, writing, and the interview.</span><span lang="ru">Language education — чтение, письмо и устное собеседование.</span></li><li><span lang="en">Pronunciation — audio and speech recognition.</span><span lang="ru">Pronunciation — произношение и распознавание речи.</span></li></ul>
-<img src="assets/report/p22-38.png" alt="Теги в Play Console">
-<p><span lang="en">To make a heading bold in the long description, write it in Play Console as &lt;b&gt;Heading&lt;/b&gt;.</span><span lang="ru">Чтобы заголовок в длинном описании был жирным, в Play Console запишите его так: &lt;b&gt;Заголовок&lt;/b&gt;.</span></p></section>
-<section class="report-section" aria-labelledby="contact"><p class="section-no">10</p><h2 id="contact"><span lang="en">Contact</span><span lang="ru">Контакт</span></h2>
-<p>DevTestHub · devtesthub.app</p>
-<p><span lang="en">Questions about the order: </span><span lang="ru">Вопросы по заказу: </span><a href="https://t.me/garantXchange">@garantXchange</a>.</p></section>
+<h3><span lang="en">Full description</span><span lang="ru">Full Description</span></h3>
+<div class="store-copy"><p><span lang="en">In Play Console, a heading stays bold when it is written as <code>&lt;b&gt;Heading&lt;/b&gt;</code>.</span><span lang="ru">В Play Console заголовок остаётся жирным, если записать его как <code>&lt;b&gt;Заголовок&lt;/b&gt;</code>.</span></p>
+<p><span lang="en">Prepare for the US Citizenship Test 2026 with official questions, practice and a mock exam.</span><span lang="ru">Готовьтесь к тесту на гражданство США 2026: официальные вопросы, практика и пробный экзамен.</span></p>
+<p><b><span lang="en">Complete USCIS study materials</span><span lang="ru">Полные материалы USCIS</span></b><br><span lang="en">All 128 official civics questions, both the 2008 and 2025 versions, a short explanation, audio pronunciation, and seven languages.</span><span lang="ru">Все 128 официальных вопросов, версии 2008 и 2025, короткое пояснение, аудио произношения и семь языков.</span></p>
+<p><b><span lang="en">Practice and exam</span><span lang="ru">Практика и экзамен</span></b><br><span lang="en">Practice with an immediate answer, a 20-question mock test, a timed test, review of weak questions, flashcards and spaced repetition.</span><span lang="ru">Практика с мгновенным ответом, пробный тест из 20 вопросов, тест на время, разбор слабых вопросов, карточки и интервальное повторение.</span></p>
+<p><b><span lang="en">Interview</span><span lang="ru">Собеседование</span></b><br><span lang="en">An N-400 simulation, reading and writing on the official word list, and pronunciation with speech recognition.</span><span lang="ru">Симуляция N-400, чтение и письмо по официальному списку слов и произношение с распознаванием речи.</span></p>
+<p><b><span lang="en">Study tools</span><span lang="ru">Инструменты</span></b><br><span lang="en">A 65+ mode with 20 questions, all 50 states, progress, a daily streak, themes, a larger font and offline use.</span><span lang="ru">Режим 65+ из 20 вопросов, все 50 штатов, прогресс, серия дней, темы, крупный шрифт и работа без сети.</span></p></div>
+<h3><span lang="en">Play Console tags · Manage tags</span><span lang="ru">Теги в Play Console · Manage tags</span></h3>
+<p><span lang="en">Add up to five tags. They affect where the app is shown and which apps Play compares it with.</span><span lang="ru">Добавьте до пяти тегов. От них зависит, где Play показывает приложение и с какими приложениями его сравнивает.</span></p>
+<ul class="fix-plan"><li><b>Test preparation</b> — <span lang="en">matches exam practice.</span><span lang="ru">совпадает с подготовкой к экзамену.</span></li><li><b>Education</b> — <span lang="en">the learning category, so the app is easier to find.</span><span lang="ru">категория обучения, так приложение проще найти.</span></li><li><b>Study guide</b> — <span lang="en">lessons and practice, not only a question bank.</span><span lang="ru">уроки и практика, а не только банк вопросов.</span></li><li><b>Language education</b> — <span lang="en">covers reading, writing and the interview.</span><span lang="ru">покрывает чтение, письмо и устное собеседование.</span></li><li><b>Pronunciation</b> — <span lang="en">matches the audio and speech-recognition practice.</span><span lang="ru">совпадает с аудио и практикой распознавания речи.</span></li></ul>
+</section>
+
 </div></div></main>
-</body></html>
+</body>
+</html>
