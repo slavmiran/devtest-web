@@ -54,6 +54,16 @@
 .review-option a, .coordinator-help { color:#aac9ff; text-decoration:underline; text-underline-offset:3px; }
 .checkout-editor .notice { font-size:.9rem; }
 .checkout-editor #managed-payment p { margin:0 0 12px; }
+.wizard-card.checkout-editor .currency-tiles { margin:0 0 16px; padding:0; border:0; min-width:0; }
+.wizard-card.checkout-editor .currency-tiles legend { margin-bottom:8px; }
+.currency-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.exchange-grid { grid-template-columns:repeat(auto-fit,minmax(6.4rem,1fr)); }
+.wizard-card.checkout-editor label.currency-tile { position:relative; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:2px; min-height:58px; margin:0; padding:10px 12px; border:1px solid #425065; border-radius:9px; background:#141a23; color:inherit; font-size:.95rem; font-weight:450; cursor:pointer; }
+.currency-tile input { position:absolute; opacity:0; }
+.currency-tile strong { font-size:.95rem; font-weight:680; letter-spacing:.03em; line-height:1.1; }
+.currency-tile small { color:#9aabc2; font-size:.74rem; line-height:1.25; }
+.currency-tile:has(input:checked) { border-color:#3d6ed4; background:#1d3044; }
+.currency-tile:focus-within { outline:2px solid #8cb5ff; outline-offset:2px; }
 .checkout-editor .payment-methods { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .checkout-editor .payment-methods .choice { position:relative; display:flex; align-items:stretch; height:auto; min-height:4.6rem; padding:12px; text-align:start; overflow:visible; }
 .checkout-editor .payment-methods input { position:absolute; opacity:0; }
@@ -149,6 +159,7 @@
   .growth-process div { display:block; padding:16px 0; }
   .growth-process dd { margin-top:5px; }
   .checkout-editor .payment-methods { grid-template-columns:minmax(0,1fr); }
+  .currency-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .plan-box { padding:20px; }
 }
 

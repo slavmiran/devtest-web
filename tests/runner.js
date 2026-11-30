@@ -13,7 +13,7 @@
    ok(d.documentElement.scrollWidth<=d.documentElement.clientWidth && panes.every(pane=>pane.scrollWidth<=pane.clientWidth+1),'no overflow: '+label);
   }
   const wait=async predicate=>{for(let i=0;i<100;i++){if(predicate())return;await new Promise(resolve=>setTimeout(resolve,20));}throw new Error('Timed out waiting for app state');};
-  function change(name,value){const input=d.querySelector('[name="'+name+'"]');if(input.type==='checkbox')input.checked=value;else input.value=value;input.dispatchEvent(new w.Event('input',{bubbles:true}));input.dispatchEvent(new w.Event('change',{bubbles:true}));}
+  function change(name,value){const input=d.querySelector('[name="'+name+'"]');if(input.type==='radio'){radio(name,value);return;}if(input.type==='checkbox')input.checked=value;else input.value=value;input.dispatchEvent(new w.Event('input',{bubbles:true}));input.dispatchEvent(new w.Event('change',{bubbles:true}));}
   function radio(name,value){d.querySelector('[name="'+name+'"][value="'+value+'"]').click();}
   function next(){d.getElementById('order-form').requestSubmit();}
   function receipt(){const file=new w.File([new Uint8Array([137,80,78,71,13,10,26,10,1])],'qa.png',{type:'image/png'});const dt=new w.DataTransfer();dt.items.add(file);d.getElementById('receipt').files=dt.files;d.getElementById('receipt').dispatchEvent(new w.Event('change',{bubbles:true}));}

@@ -53,6 +53,7 @@
                 paypalCoerced = true;
             }
             if (!SiteUtils.exchanges.some(ex => ex.id === state.exchange)) state.exchange = 'binance';
+            if (!['TRY','BYN','KZT','KGS','VND','RUB','UZS','AMD'].includes(state.currency)) state.currency = 'TRY';
         }
         document.getElementById('resume-banner').hidden = !state.appName && !state.testingLink;
         renderFields();
@@ -174,6 +175,10 @@
         document.getElementById('wizard-back').disabled = busy;
         document.getElementById('clear-draft').disabled = busy;
         document.getElementById('login-reminder').hidden = SiteAPI.isLoggedIn() || stars;
+        if (SiteAPI.isLoggedIn() && lastErrorKey === 'needLogin') {
+            lastErrorKey = '';
+            errorBox.hidden = true;
+        }
         const names = ['appName','appType','testingLink','paymentMethod','currency','bankName','personalAccount'];
         names.forEach(name => {
             const input = field(name);
@@ -185,7 +190,9 @@
         if (starsInput && state.fullReview) starsInput.disabled = true;
         document.getElementById('project-picker').disabled = busy || !!boundOrder;
         document.getElementById('receipt').disabled = busy;
-        field('exchange').disabled = busy;
+        const exchangeField = field('exchange');
+        if (exchangeField instanceof RadioNodeList) Array.from(exchangeField).forEach(el => { el.disabled = busy; });
+        else if (exchangeField) exchangeField.disabled = busy;
         document.querySelectorAll('[data-payment] a').forEach(a => {
             if (a.id === 'stars-handoff-link') return;
             const blocked = !commerceReady || !enabled || !SiteAPI.isLoggedIn();
