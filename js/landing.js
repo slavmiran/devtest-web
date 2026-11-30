@@ -36,6 +36,20 @@
         }
         window.scrollTo({top: 0, behavior: 'instant'});
     }
+    function openFaqItem(id) {
+        const item = document.querySelector('#faq [data-faq-id="' + id + '"]');
+        if (!item) return;
+        if (location.hash !== '#faq') location.hash = '#faq';
+        else navigate();
+        item.open = true;
+        item.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+    document.addEventListener('click', event => {
+        const trigger = event.target.closest('[data-faq-target]');
+        if (!trigger) return;
+        event.preventDefault();
+        openFaqItem(trigger.dataset.faqTarget);
+    });
     navigate();
     window.addEventListener('hashchange', navigate);
     window.addEventListener('language-changed', title);

@@ -20,7 +20,17 @@ window.FaqCopy = {
     "seoFaq9q": "Can I join with an app that is already published?",
     "seoFaq9a": "Yes. List the app in the Mini App and choose a task for other developers to try. They can assess clarity, ease of use and stability, document a bug or suggest a change. Public store reviews are always voluntary.",
     "seoFaq10q": "What does a growth coordinator take on?",
-    "seoFaq10a": "A Managing Coordinator is meant to run mutual commitments, team discipline and report quality on a published app. You keep the project and judge the result in Play Console or the bot. Choosing coordinators and connecting projects are still in development. Until then, grow the app with other developers."
+    "seoFaq10a": "A Managing Coordinator is meant to run mutual commitments, team discipline and report quality on a published app. You keep the project and judge the result in Play Console or the bot. Choosing coordinators and connecting projects are still in development. Until then, grow the app with other developers.",
+    "faqPlatformH": "Platform & formats",
+    "faqPracticeH": "Google Play practice",
+    "faqTeamQ": "How many testers should I recruit and how much daily time is needed?",
+    "faqTeamA": "For a mutual closed test, recruit about 20 testers—a buffer above the minimum of 12. If each person spends a focused 1.5–2 minutes, the team together reaches about 30 minutes of real activity a day. That is the team’s shared total, not one person’s quota.",
+    "faqReviewsQ": "How do closed-test reviews differ from public Google Play reviews?",
+    "faqReviewsA": "Reviews left on Google Play during closed testing go privately to the developer. They do not become public after release. To publish a public review later, open the app in Google Play, scroll to “You’re a beta tester,” and tap “Leave.” After that, you can leave a public review.",
+    "faqConsoleQ": "How do I set up a closed track and Google Group in Play Console?",
+    "faqConsoleA": "Add google-play-dev-test@googlegroups.com as a Google Group on the closed track, enable all countries, and send the changes for review. For a paid app, add the same group under License testing and keep RESPOND_NORMALLY.",
+    "faqConsoleOpen": "Open Play Console setup guide →",
+    "faqGuides": "FAQ & guides"
   },
   "ru": {
     "googleRequirementsLink": "Требования Google Play к тестированию",
@@ -43,6 +53,16 @@ window.FaqCopy = {
     "seoFaq9q": "Можно присоединиться с уже опубликованным приложением?",
     "seoFaq9a": "Да. Добавьте приложение в Mini App и предложите участникам задачу. Они смогут оценить понятность, удобство и стабильность, описать баг или предложить улучшение. Публичный отзыв в магазине каждый оставляет по своему желанию.",
     "seoFaq10q": "Что берёт на себя координатор роста?",
-    "seoFaq10a": "Управляющий Координатор должен вести взаимные обязательства, дисциплину команды и качество отчётов по опубликованному приложению. Проект остаётся вашим, результат виден в Play Console или в боте. Выбор координаторов и подключение проектов ещё в разработке. Пока приложение можно развивать с другими участниками."
+    "seoFaq10a": "Управляющий Координатор должен вести взаимные обязательства, дисциплину команды и качество отчётов по опубликованному приложению. Проект остаётся вашим, результат виден в Play Console или в боте. Выбор координаторов и подключение проектов ещё в разработке. Пока приложение можно развивать с другими участниками.",
+    "faqPlatformH": "О платформе и форматах",
+    "faqPracticeH": "Практика Google Play",
+    "faqTeamQ": "Сколько тестеров набирать во взаимке и сколько времени тестировать?",
+    "faqTeamA": "Для взаимного закрытого теста набирайте около 20 тестировщиков — с запасом над минимумом 12. Если каждый заходит осмысленно на 1,5–2 минуты, команда суммарно набирает около 30 минут активности в день. Это общий вклад команды, а не личная норма одного участника.",
+    "faqReviewsQ": "Чем отзывы во время закрытого теста отличаются от публичных в Google Play?",
+    "faqReviewsA": "Отзывы в Google Play во время закрытого теста уходят лично разработчику и не становятся публичными после релиза. Чтобы потом оставить публичный отзыв, откройте страницу приложения, прокрутите до блока «Вы являетесь тестировщиком» и нажмите «Выйти». После этого можете оставить публичный отзыв.",
+    "faqConsoleQ": "Как настроить закрытый трек и Google Group в Play Console?",
+    "faqConsoleA": "Добавьте google-play-dev-test@googlegroups.com как Google Group в закрытый трек, включите все страны и отправьте изменения на проверку. Для платного приложения ту же группу добавьте в License testing и оставьте RESPOND_NORMALLY.",
+    "faqConsoleOpen": "Открыть пошаговый гайд Play Console →",
+    "faqGuides": "Вопросы и советы"
   }
 };

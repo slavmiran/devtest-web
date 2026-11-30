@@ -63,7 +63,7 @@ node --test tests/core.test.cjs
 Произвольный override API URL запрещён.
 
 Прочие константы в `SiteConfig`: `SUPPORT_URL` (`@garantXchange`),
-`GROUP_EMAIL` (`google-play-dev-test@googlegroups.com`), `PAYPAL_ENABLED` (сейчас `false`: пункт PayPal виден, но неактивен, черновик с `paypal` переключается на `crypto`), PayPal URL/email.
+`GROUP_EMAIL` (`google-play-dev-test@googlegroups.com`), `PAYPAL_ENABLED` (сейчас `false`: пункт PayPal виден, но неактивен), PayPal URL/email. Способ оплаты по умолчанию — `stars` (Google Pay / карта через Telegram Stars). Цена в звёздах берётся из `stars_price` в `GET /api/web/commerce`. Авторизованный заказ открывает Mini App `startapp=gt_pay_{id}`, гость — `startapp=gt_prefill_{token}`.
 
 ---
 
@@ -96,7 +96,7 @@ node --test tests/core.test.cjs
 
 - `#top` — два входа, участие и делегирование. У каждого есть путь до и после релиза.
 - `#community` → `#community/mutual` или `#community/growth`. `#community/mission` — философия платформы, без повтора Кодекса и закрытого теста. Кнопки бота и «Добавить приложение» на `#community/rules` видны сразу и становятся активными после согласия с кодексом (`dth.community.ack.v5`).
-- `#services` → `#services/testing` для оформления теста. `#services/growth` описывает масштабирование через Управляющего Координатора и помечено «В разработке»: без заявки в личку, кнопки ведут в `#community/growth` и Mini App (`data-bot-link="app"`). Страница оформления теста и панель кабинета используют один DOM формы. Инструкции открываются в панели `#guide` («Руководства»): вкладки `play-console`, `play-reviews`, `team-size`. Кнопка на странице теста открывает `play-console`. На `#community/mutual` ссылка «Сколько тестеров набирать» открывает `team-size` (раскрываемый ориентир по времени со страницы убран). В пункте 03 кодекса ссылка открывает `play-reviews`. Внизу `#community` пункт «Руководства» открывает панель. Атрибут точки входа: `data-guide-tab`.
+- `#services` → `#services/testing` для оформления теста. `#services/growth` описывает масштабирование через Управляющего Координатора и помечено «В разработке»: без заявки в личку, кнопки ведут в `#community/growth` и Mini App (`data-bot-link="app"`). Страница оформления теста и панель кабинета используют один DOM формы. Панель `#guide` — только пошаговый гайд Play Console. Советы про отзывы и размер команды живут в `#faq` (`data-faq-id="play-reviews|team-size|play-console"`). Ссылки `data-faq-target` открывают `#faq` и раскрывают нужный вопрос.
 - `sample-report.html` — иллюстративный отчёт расширенного пакета с EN/RU и стилем для печати.
 - `#trust` — сетка «2 hero + 3 опоры»: фидбэк авторам с разбивкой и выпуски в Google Play сверху, ниже медиа, тесты за 30 дней и конфигурации устройств. География (`all_countries`), профиль и `last_completed_sprint` сохраняются. Старый снимок без новых полей не рисует нули: фидбэк складывается из багов и рекомендаций, медиа берёт `screenshots_count` или `screenshot_reports`, отсутствующие подпункты скрываются. Лента `#top` показывает те же пять метрик.
 - `#build` — участие в развитии: три живых входа (продукт и промт-ТЗ, опыт и чаты, партнёрства) и четыре будущих направления без витрины. Контакт основателя `@garantXchange` остаётся внизу. `#faq` — справка. Старые ссылки `#private` и `#community/published` ведут в `#services` и `#community/growth`.

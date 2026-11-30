@@ -76,3 +76,4 @@
     .editorial .entry-actions {grid-template-columns: 1fr;}
     .editorial-related {gap: 5px 16px;}
 }
+.faq-group { margin: 22px 0 8px; color: #9aabc2; font-size: .92rem; font-weight: 560; }
