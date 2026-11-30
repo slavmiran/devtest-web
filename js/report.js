@@ -5,8 +5,8 @@
         const selected = language === 'ru' ? 'ru' : 'en';
         document.documentElement.lang = selected;
         document.title = selected === 'ru'
-            ? 'Пример полного разбора | DevTestHub'
-            : 'Sample full review | DevTestHub';
+            ? 'Отчёт по тестированию приложения — пример | DevTestHub'
+            : 'App Testing Report — Sample | DevTestHub';
         for (const control of controls) {
             control.setAttribute('aria-pressed', String(control.dataset.language === selected));
         }
@@ -22,10 +22,14 @@
     }
     const contents = document.getElementById('contents-menu');
     const narrowScreen = window.matchMedia('(max-width: 700px)');
-    function setContents() { contents.open = !narrowScreen.matches; }
+    const crashLog = document.querySelector('.crash-log');
+    function setContents() {
+        if (contents) contents.open = !narrowScreen.matches;
+        if (crashLog) crashLog.open = !narrowScreen.matches;
+    }
     setContents();
     narrowScreen.addEventListener('change', setContents);
-    contents.addEventListener('click', event => {
+    if (contents) contents.addEventListener('click', event => {
         if (narrowScreen.matches && event.target.closest('a')) contents.open = false;
     });
     document.getElementById('print').addEventListener('click', () => window.print());
