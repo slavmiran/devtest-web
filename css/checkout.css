@@ -91,10 +91,10 @@
 .plan-box ul { margin:0; padding:1rem 0 0 1rem; border-top:1px solid #324059; }
 .plan-box li { margin:0 0 .65rem; padding-inline-start:3px; font-size:.94rem; line-height:1.4; }
 .plan-box li::marker { color:#7f99bc; }
-.plan-promise { display:flex; align-items:flex-start; gap:12px; margin-top:16px; padding:14px; border:1px solid #2f6b45; border-radius:12px; background:#12261c; }
-.plan-promise svg { flex:0 0 22px; width:22px; height:22px; margin-top:1px; color:#3ddc84; }
+.plan-promise { display:flex; align-items:flex-start; gap:12px; margin-top:16px; padding:14px; border:1px solid #2b4266; border-radius:12px; background:rgba(59,130,246,.08); }
+.plan-promise svg { flex:0 0 22px; width:22px; height:22px; margin-top:1px; color:#6aa8ff; }
 .plan-promise .plan-guarantee { margin:0 0 4px; color:#f4f7fc; font-weight:650; font-size:.98rem; line-height:1.35; }
-.plan-promise .plan-estimate { display:block; margin:0; color:#c9ddcf; font-size:.86rem; line-height:1.45; }
+.plan-promise .plan-estimate { display:block; margin:0; color:#b6c5da; font-size:.86rem; line-height:1.45; }
 .plan-other { margin:20px 0 12px; border-top:1px solid #324059; padding-top:18px; }
 .plan-other summary { font-size:.83rem; cursor:pointer; color:#b6c5da; margin-top:10px; }
 .plan-other p { font-size:.9rem; color:#d5dfeb; }
