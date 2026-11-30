@@ -26,12 +26,13 @@
             headers.set('Content-Type', 'application/json'); body = JSON.stringify(body);
         }
         const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 45000);
+        const timeoutMs = Number.isFinite(options.timeoutMs) && options.timeoutMs > 0 ? options.timeoutMs : 45000;
+        const timeout = setTimeout(() => controller.abort(), timeoutMs);
         const startedGeneration = generation;
         try {
             const response = await fetch(SiteConfig.API_BASE + path, {
                 method: options.method || 'GET', headers, body,
-                credentials: 'omit', cache: 'no-store', signal: controller.signal
+                credentials: 'omit', cache: options.cache || 'no-store', signal: controller.signal
             });
             if (authenticated && startedGeneration !== generation) throw new ApiError('session_expired', {}, 401);
             if (response.status === 401 && authenticated) {

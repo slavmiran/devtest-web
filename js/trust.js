@@ -13,6 +13,8 @@
     const requiredCounts = ['production_releases', 'checkins_30d', 'bug_reports', 'ideas',
         'countries', 'active_testers', 'total_testers'];
     const maxAge = 10 * 60 * 1000;
+    const staleLimit = 24 * 60 * 60 * 1000;
+    const cacheKey = 'dth.trust.v1.' + (window.SiteConfig?.ENV || 'prod');
     const isCount = value => Number.isSafeInteger(value) && value >= 0;
 
     function isCountryRow(row) {
@@ -61,12 +63,39 @@
     const retry = chapter.querySelector('[data-stats-retry]');
     const geoToggle = chapter.querySelector('[data-stats-geo-toggle]');
     const sprintBlock = document.getElementById('stats-sprint');
-    let snapshot;
+    let snapshot = null;
     let lastAttempt = 0;
     let loading = false;
     let failed = false;
     let timer;
+    let phaseTimer;
+    let phaseIndex = 0;
     let geoExpanded = false;
+
+    function readCache() {
+        try {
+            const raw = localStorage.getItem(cacheKey);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            if (!parsed || !Number.isFinite(parsed.savedAt) || Date.now() - parsed.savedAt > staleLimit) return null;
+            if (!isSnapshot(parsed.payload)) return null;
+            return parsed;
+        } catch (_) {
+            return null;
+        }
+    }
+
+    function writeCache(payload) {
+        try {
+            localStorage.setItem(cacheKey, JSON.stringify({ savedAt: Date.now(), payload }));
+        } catch (_) {}
+    }
+
+    const cached = readCache();
+    if (cached) {
+        snapshot = cached.payload;
+        lastAttempt = cached.savedAt;
+    }
 
     function node(tag, value, className) {
         const el = document.createElement(tag);
@@ -221,10 +250,40 @@
         sprintBlock.hidden = false;
     }
 
+    function syncTelemetryStage() {
+        const phaseEl = chapter.querySelector('[data-telemetry-phase]');
+        const countEl = chapter.querySelector('[data-telemetry-step]');
+        const stepNodes = chapter.querySelectorAll('[data-telemetry-node]');
+        const current = (phaseIndex % 4) + 1;
+        if (phaseEl) phaseEl.textContent = t('statsPhase' + current);
+        if (countEl) countEl.textContent = '0' + current + ' / 04';
+        stepNodes.forEach((el, idx) => {
+            el.classList.toggle('is-active', idx === (current - 1));
+            el.classList.toggle('is-done', idx < (current - 1));
+        });
+    }
+
+    function updateTelemetryTicker(pulling) {
+        if (pulling) {
+            syncTelemetryStage();
+            if (!phaseTimer) {
+                phaseTimer = setInterval(() => {
+                    phaseIndex = (phaseIndex + 1) % 4;
+                    syncTelemetryStage();
+                }, 1450);
+            }
+        } else if (phaseTimer) {
+            clearInterval(phaseTimer);
+            phaseTimer = null;
+            phaseIndex = 0;
+        }
+    }
+
     function render() {
         const visible = Boolean(snapshot);
         const pulling = loading && !visible;
         document.querySelectorAll('[data-stats-pull]').forEach(el => { el.hidden = !pulling; });
+        updateTelemetryTicker(pulling);
         const ribbon = find('[data-stats-ribbon]');
         if (ribbon) {
             ribbon.classList.toggle('is-pulling', pulling);
@@ -278,17 +337,26 @@
     async function refresh(force = false) {
         if (loading || (!force && Date.now() - lastAttempt < (failed ? 5000 : maxAge))) return;
         loading = true;
+        if (force) failed = false;
         lastAttempt = Date.now();
         retry.disabled = true;
         clearTimeout(timer);
+        render();
         try {
-            const payload = await SiteAPI.call('/web/trust-stats', {auth:false});
+            const payload = await SiteAPI.call('/web/trust-stats', {
+                auth: false,
+                cache: force ? 'no-store' : 'default',
+                timeoutMs: 25000
+            });
             if (!isSnapshot(payload)) throw new Error('invalid_trust_snapshot');
             snapshot = payload;
             failed = false;
+            writeCache(payload);
         } catch (_) {
-            snapshot = null;
-            failed = true;
+            if (!snapshot || force) {
+                snapshot = null;
+                failed = true;
+            }
         } finally {
             loading = false;
             render();
@@ -309,5 +377,6 @@
     window.addEventListener('hashchange', onReturn);
     document.addEventListener('visibilitychange', onReturn);
     window.addEventListener('language-changed', render);
+    if (snapshot) render();
     refresh();
 })();

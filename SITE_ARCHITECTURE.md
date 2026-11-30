@@ -300,6 +300,7 @@ FAQ JSON-LD.
 | `dth.language` | localStorage | UI language |
 | `dth.community.ack.v5` | localStorage | rules accepted |
 | `dth.draft.v1.<env>.<actor>` | localStorage | wizard draft |
+| `dth.trust.v1.<env>` | localStorage | SWR cache публичных агрегатов доверия (`≤24h` fallback, тихое обновление каждые 10 мин) |
 | `dth_accounts_v1` | — | **удаляется** при загрузке; не использовать |
 | Bearer | RAM only | ≤1h |
 
