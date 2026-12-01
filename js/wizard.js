@@ -15,8 +15,10 @@
     let busy = false;
     let commerceReady = false;
     let enabled = false;
-    let prices = {crypto:23,paypal:23,bank:23};
-    let starsPrice = 1750;
+    let prices = {crypto:20,paypal:20,bank:20};
+    let starsPrice = 1500;
+    const basicListUsd = 23;
+    const basicListStars = 1750;
     let reviewPrice = 65;
     let reviewStarsPrice = 5000;
     const reviewListPrice = 75;
@@ -429,6 +431,10 @@
             const node = document.getElementById(id);
             if (node) node.hidden = !state.fullReview || reviewPrice === reviewListPrice;
         });
+        const usdOnSale = !state.fullReview && Number(prices.crypto) > 0 && Number(prices.crypto) < basicListUsd;
+        const starsOnSale = !state.fullReview && starsPrice > 0 && starsPrice < basicListStars;
+        document.querySelectorAll('.price-was-usd').forEach(el => { el.hidden = !usdOnSale; });
+        document.querySelectorAll('.price-was-stars').forEach(el => { el.hidden = !starsOnSale; });
         const reviewNow = document.getElementById('review-now');
         if (reviewNow) reviewNow.textContent = '$' + reviewPrice;
         document.querySelectorAll('[data-i18n="starsPayHelp"]').forEach(el => { el.textContent = t('starsPayHelp', {stars: activeStars}); });
