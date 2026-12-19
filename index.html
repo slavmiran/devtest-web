@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="css/chapters.css?v=11">
   <link rel="stylesheet" href="css/trust.css?v=18">
   <link rel="stylesheet" href="css/checkout.css?v=25">
+  <link rel="stylesheet" href="css/knowledge.css?v=1">
   <script src="js/config.js?v=9"></script>
   <script src="js/utils.js?v=8" defer></script>
   <script src="js/languages.js?v=8" defer></script>
@@ -37,24 +38,27 @@
   <script src="js/faq-copy.js?v=18" defer></script>
   <script src="js/service-copy.js?v=26" defer></script>
   <script src="js/trust-copy.js?v=11" defer></script>
+  <script src="js/knowledge-copy.js?v=1" defer></script>
   <script src="js/i18n.js?v=10" defer></script>
   <script src="js/drawers.js?v=11" defer></script>
   <script src="js/api.js?v=9" defer></script>
   <script src="js/wizard.js?v=24" defer></script>
   <script src="js/app.js?v=10" defer></script>
-  <script src="js/landing.js?v=10" defer></script>
+  <script src="js/landing.js?v=11" defer></script>
   <script src="js/trust.js?v=12" defer></script>
+  <script src="js/knowledge.js?v=1" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Service","name":"DevTestHub Private Google Play Testing","serviceType":"Google Play closed testing","url":"https://devtesthub.app/","provider":{"@type":"Organization","name":"DevTestHub","url":"https://devtesthub.app/"},"description":"A developer community for mutual Google Play testing and for growing published apps. The same community runs a managed 15-day private test with 12+ real testers. A written app review is available in the extended package.","offers":[{"@type":"Offer","name":"Private test, crypto","price":"20","priceCurrency":"USD","url":"https://devtesthub.app/#services/testing"},{"@type":"Offer","name":"Private test, PayPal or bank","price":"20","priceCurrency":"USD","url":"https://devtesthub.app/#services/testing"},{"@type":"Offer","name":"Detailed app review","price":"65","priceCurrency":"USD","url":"https://devtesthub.app/#services/testing"}]}
   </script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who needs 12 testers for 14 days?","acceptedAnswer":{"@type":"Answer","text":"For personal Google Play developer accounts created after November 13, 2023, at least 12 testers must stay opted in continuously for the 14 days before you apply. Once that condition is met, you can request production access in Play Console. Google reviews the application."}},{"@type":"Question","name":"How does mutual testing differ from private testing?","acceptedAnswer":{"@type":"Answer","text":"In a free exchange, developers use each other’s builds and check in daily. With private testing, DevTestHub coordinates 12 or more testers on real Android devices. You follow the work without taking on partner apps."}},{"@type":"Question","name":"Why plan for 14+ days?","acceptedAnswer":{"@type":"Answer","text":"The minimum opt-in period is continuous. We usually schedule a full 15 days for a managed test, allowing a buffer for time-zone boundaries and Play Console updates. In an exchange, keep each partner’s agreed end date."}},{"@type":"Question","name":"What does the $65 detailed review add to the basic test?","acceptedAnswer":{"@type":"Answer","text":"The basic test is the team and help with the production-access questionnaire. It costs $20. For $65 total you also get a combined technical and UX audit: we check stability, interface usability, security and Google Play policy compliance, and prepare recommendations for product optimization and ASO. The result is a structured report with a clear plan for the fixes."}},{"@type":"Question","name":"How do I connect testers to my build?","acceptedAnswer":{"@type":"Answer","text":"Add google-play-dev-test@googlegroups.com to the tester groups for your closed track. Make the build available in the required regions, send the changes for review and share the Android testing link. You keep sole control of your Play Console."}},{"@type":"Question","name":"Can the team test a paid app?","acceptedAnswer":{"@type":"Answer","text":"Add the tester group in Play Console’s License testing settings as well as in the closed track. Keep the license response at RESPOND_NORMALLY. The setup guide shows both places."}},{"@type":"Question","name":"What if Google asks for more testing?","acceptedAnswer":{"@type":"Answer","text":"Send us the review response. We continue testing until you receive production access or refund the service fee. You handle any code or policy changes Google requests."}},{"@type":"Question","name":"Why does the bot use Telegram Stars?","acceptedAnswer":{"@type":"Answer","text":"Telegram requires Stars for digital services sold inside bots and Mini Apps. Choose Stars there, or use crypto, PayPal or bank transfer on this website. You can attach a receipt and follow the order in your account."}},{"@type":"Question","name":"Can I join with an app that is already published?","acceptedAnswer":{"@type":"Answer","text":"Yes. List the app in the Mini App and choose a task for other developers to try. They can assess clarity, ease of use and stability, document a bug or suggest a change. Public store reviews are always voluntary."}},{"@type":"Question","name":"What does a growth coordinator take on?","acceptedAnswer":{"@type":"Answer","text":"A Managing Coordinator is meant to run mutual commitments, team discipline and report quality on a published app. You keep the project and judge the result in Play Console or the bot. Choosing coordinators and connecting projects are still in development. Until then, grow the app with other developers."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Architecture and algorithms of Google Play Market","inLanguage":["en","ru"],"dateModified":"2026-12-19","url":"https://devtesthub.app/#knowledge/play-market","isPartOf":{"@type":"WebSite","name":"DevTestHub","url":"https://devtesthub.app/"},"about":["Google Play","ASO","Android Vitals","app ranking"],"description":"Evidence-graded knowledge base on Google Play discovery surfaces, ranking signals, Android Vitals, ASO, fees and closed-testing requirements."}</script>
 </head>
 <body>
 <div id="page-shell">
 <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 <header class="site-header"><div class="container header-inner">
 <a class="brand notranslate" translate="no" href="#top" aria-label="DevTestHub home"><svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="14" fill="#071436" stroke="#1e4fd6" stroke-width="1.2"/><g fill="#FFFFFF"><path d="M29 29H20A9 9 0 1 1 29 20Z"/><path d="M29 29H20A9 9 0 1 1 29 20Z" transform="rotate(90 32 32)"/><path d="M29 29H20A9 9 0 1 1 29 20Z" transform="rotate(180 32 32)"/></g><path d="M29 29H20A9 9 0 1 1 29 20Z" transform="rotate(270 32 32)" fill="#4ea8ff"/></svg><span class="wordmark">DevTest<span>Hub</span></span></a>
-<nav class="desktop-nav" aria-label="Main navigation"><a href="#community" data-i18n="navCommunity">Community</a><a href="#services" data-i18n="homeNavServices">Services</a><a href="#trust" data-i18n="homeNavTrust">Numbers</a></nav>
+<nav class="desktop-nav" aria-label="Main navigation"><a href="#community" data-i18n="navCommunity">Community</a><a href="#services" data-i18n="homeNavServices">Services</a><a href="#knowledge" data-i18n="navKnowledge">Knowledge</a><a href="#trust" data-i18n="homeNavTrust">Numbers</a></nav>
 <div class="header-actions"><a class="dev-badge notranslate" translate="no" href="?env=prod" title="DEV environment · click to return to production">DEV</a>
 <button type="button" id="language-trigger" aria-label="Find a language" data-i18n-aria="languageSearch" class="language-trigger notranslate" translate="no" data-open-drawer="language" aria-controls="language" aria-expanded="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span id="current-language">EN</span></button>
 <button type="button" class="profile-chip" id="account-trigger" data-open-drawer="account" aria-controls="account" aria-expanded="false"><span id="header-avatar" class="avatar avatar-small" hidden><img id="header-avatar-image" alt="" hidden><span id="header-avatar-fallback"></span></span><span id="header-profile-name" data-i18n="accountChip">Sign in</span><span id="header-balance" class="notranslate" translate="no" hidden></span></button></div>
@@ -81,7 +85,7 @@
     </article>
   </div>
   <a href="#trust" class="stats-ribbon is-pulling" data-stats-ribbon aria-busy="true"><span data-stats-link data-i18n="statsRibbonFallback">Explore community statistics</span><span class="stats-signal" data-stats-signal hidden aria-hidden="true"><span class="stats-signal-row stats-signal-desktop"><span class="stats-shimmer-text" data-i18n="statsActualizing">Updating community statistics…</span><span class="stats-signal-date" data-stats-signal-date></span></span><span class="stats-signal-row stats-signal-mobile"><span class="stats-signal-mobile-left"><span class="stats-mobile-pulse" aria-hidden="true"></span><span class="stats-shimmer-text" data-i18n="statsActualizingShort">Updating figures…</span></span><span class="stats-signal-date" data-stats-signal-date></span></span><span class="stats-signal-line" aria-hidden="true"><span class="stats-signal-node"></span><span class="stats-signal-beam-track"><span class="stats-signal-beam"></span></span></span></span><span data-stats-strip hidden></span><span class="stats-pull" data-stats-pull aria-hidden="true"><span class="stats-pull-beacon"><i></i></span><span class="stats-pull-title" data-i18n="statsSyncing">Updating community statistics…</span><span class="stats-pull-action" data-i18n="statsRibbonFallback">Explore community statistics</span></span></a>
-  <nav class="gateway-links" aria-label="Resources"><a href="#faq"><span translate="yes" data-i18n="homeQuestions">Questions & answers</span></a><a href="#build"><span translate="yes" data-i18n="homeTeam">Build with us</span></a></nav>
+  <nav class="gateway-links" aria-label="Resources"><a href="#knowledge"><span translate="yes" data-i18n="homeKnowledge">Knowledge base</span></a><a href="#faq"><span translate="yes" data-i18n="homeQuestions">Questions & answers</span></a><a href="#build"><span translate="yes" data-i18n="homeTeam">Build with us</span></a></nav>
 </section>
 <section data-view id="community" class="chapter editorial community-index">
 <nav class="trail" aria-label="Breadcrumb"><a href="#top" data-i18n="directoryHome">Home</a></nav><h1 data-i18n="ed_community">Developers who take apps to the finish line together.</h1><p class="chapter-lead" data-i18n="ed_communityLead">Bringing app builders together to clear Google Play closed testing and grow products after launch—from your first 12 testers to a stronger live app.</p>
@@ -246,6 +250,234 @@
 </section>
 </div>
 </section>
+
+<section data-view id="knowledge" class="chapter editorial knowledge-chapter">
+<nav class="trail" aria-label="Breadcrumb"><a href="#top" data-i18n="directoryHome">Home</a> <i aria-hidden="true">/</i> <span class="trail-current" aria-current="page" data-i18n="trailKnowledge">Knowledge</span></nav>
+<p class="knowledge-kicker" data-i18n="kbEdition">Edition 2026</p>
+<h1 data-i18n="knowledgeTitle">Knowledge base for Google Play growth</h1>
+<p class="chapter-lead" data-i18n="knowledgeLead">Research, definitions, sources and working models—kept separate by evidence level so you can trust what you use.</p>
+<div class="knowledge-grid">
+  <a class="knowledge-card" href="#knowledge/play-market">
+    <span class="knowledge-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8M8 11h6"/></svg></span>
+    <span><strong data-i18n="kbPlayTitle">Google Play Knowledge Base</strong><small data-i18n="kbPlayDesc">Research, definitions, sources, versions</small></span>
+    <span class="knowledge-card-tag is-live" data-i18n="kbTagLive">Open</span>
+  </a>
+  <div class="knowledge-card is-soon" aria-disabled="true">
+    <span class="knowledge-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+    <span><strong data-i18n="kbAcademyTitle">DevTestHub Academy</strong><small data-i18n="kbAcademyDesc">Educational section of the site</small></span>
+    <span class="knowledge-card-tag" data-i18n="kbTagSoon">Soon</span>
+  </div>
+  <div class="knowledge-card is-soon" aria-disabled="true">
+    <span class="knowledge-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14v4M12 9v9M17 5v13"/></svg></span>
+    <span><strong data-i18n="kbAnalyticsTitle">App Growth Analytics</strong><small data-i18n="kbAnalyticsDesc">Metric definitions and evidence-based benchmarks</small></span>
+    <span class="knowledge-card-tag" data-i18n="kbTagSoon">Soon</span>
+  </div>
+  <div class="knowledge-card is-soon" aria-disabled="true">
+    <span class="knowledge-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg></span>
+    <span><strong data-i18n="kbIntelTitle">DevTestHub Intelligence</strong><small data-i18n="kbIntelDesc">Contextual recommendations for app development</small></span>
+    <span class="knowledge-card-tag" data-i18n="kbTagSoon">Soon</span>
+  </div>
+</div>
+<aside class="knowledge-legend">
+  <h2 data-i18n="kbLevelsTitle">Evidence levels we keep on purpose</h2>
+  <ul class="knowledge-levels">
+    <li><span class="knowledge-dot a" aria-hidden="true"></span><span><strong data-i18n="kbLevelATitle">Confirmed</strong> — <span data-i18n="kbLevelADesc">Official sources and documented Google requirements.</span></span></li>
+    <li><span class="knowledge-dot b" aria-hidden="true"></span><span><strong data-i18n="kbLevelBTitle">Empirical</strong> — <span data-i18n="kbLevelBDesc">Research, measurements and observed patterns with limits.</span></span></li>
+    <li><span class="knowledge-dot c" aria-hidden="true"></span><span><strong data-i18n="kbLevelCTitle">Uncertainty</strong> — <span data-i18n="kbLevelCDesc">Hypotheses, unknown algorithm weights and weakly confirmed claims.</span></span></li>
+  </ul>
+</aside>
+</section>
+
+<section data-view id="knowledge/play-market" class="chapter editorial knowledge-chapter">
+<nav class="trail" aria-label="Breadcrumb"><a href="#top" data-i18n="directoryHome">Home</a> <i aria-hidden="true">/</i> <a href="#knowledge" data-i18n="trailKnowledge">Knowledge</a> <i aria-hidden="true">/</i> <span class="trail-current" aria-current="page" data-i18n="trailPlayMarket">Google Play Market</span></nav>
+<p class="knowledge-kicker" data-i18n="kbEdition">Edition 2026</p>
+<h1 data-i18n="kbGuideTitle">Architecture and algorithms of Google Play Market</h1>
+<p class="chapter-lead" data-i18n="kbGuideLead">Interactive research of ranking, Android Vitals, ASO, unit economics and anti-fraud—ported into DevTestHub from the NotebookLM deep research pack (2026 edition).</p>
+
+<div class="kb-toolbar" role="toolbar" aria-label="Evidence filter">
+  <button type="button" class="kb-filter" data-level="all" aria-pressed="true" data-i18n="kbFilterAll">All levels</button>
+  <button type="button" class="kb-filter" data-level="a" aria-pressed="false" data-i18n="kbFilterA">Level A: Confirmed</button>
+  <button type="button" class="kb-filter" data-level="b" aria-pressed="false" data-i18n="kbFilterB">Level B: Empirical</button>
+  <button type="button" class="kb-filter" data-level="c" aria-pressed="false" data-i18n="kbFilterC">Level C: Uncertainty</button>
+</div>
+
+<nav class="kb-toc" aria-label="Guide sections">
+  <a href="#kb-s1" data-i18n="kbToc1">Surfaces &amp; ML</a>
+  <a href="#kb-s2" data-i18n="kbToc2">Formula &amp; simulator</a>
+  <a href="#kb-s3" data-i18n="kbToc3">Android Vitals 2026</a>
+  <a href="#kb-s4" data-i18n="kbToc4">ASO, CRO &amp; listings</a>
+  <a href="#kb-s5" data-i18n="kbToc5">Economics &amp; access</a>
+  <a href="#kb-s6" data-i18n="kbToc6">Framework &amp; sources</a>
+</nav>
+
+<div class="kb-stats" data-evidence="ab">
+  <div class="kb-stat"><b>&gt;10M/s · 14 ms</b><span>ML scoring · Wide &amp; Deep [A]</span></div>
+  <div class="kb-stat"><b>1.09% / 0.47%</b><span>Crash / ANR on DAU + wake locks [A]</span></div>
+  <div class="kb-stat"><b>96% ≥ 4.0 ★</b><span>Featuring distribution peak 4.2–4.6 [B]</span></div>
+  <div class="kb-stat"><b>10% + 5%</b><span>Service + Billing from 30.06.2026 [A]</span></div>
+</div>
+
+<article class="kb-section" id="kb-s1" data-evidence="ab">
+  <p class="kb-level ab"><i></i>Уровень A / B</p>
+  <h2>Поверхности обнаружения и ML-конвейер</h2>
+  <p class="kb-lead">Google Play обслуживает 190+ стран не как единый список, а как систему четырёх специализированных поверхностей. Перед ML срабатывает жёсткая фильтрация: страна, возрастной рейтинг, совместимость устройства и персональный граф активности.</p>
+  <div class="kb-cards">
+    <div class="kb-card"><h3>1. Search</h3><p>Explicit intent: брендовые и широкие функциональные запросы. При узком запросе 55–70% веса — точное совпадение метаданных; при широком — CVR, retention и свежесть отзывов.</p></div>
+    <div class="kb-card"><h3>2. Explore / Browse</h3><p>Implicit intent: «Для вас», похожие приложения, подборки и Editors' Choice. Здесь сильнее удержание и вовлечённость.</p></div>
+    <div class="kb-card"><h3>3. Top Charts</h3><p>Velocity &amp; Grossing: топ бесплатных/платных и бестселлеры. Чувствителен к скорости установок и выручке.</p></div>
+    <div class="kb-card"><h3>4. Promotional Content</h3><p>LiveOps и re-engagement: события, акции, крупные обновления и системные виджеты.</p></div>
+  </div>
+  <div class="kb-note" data-evidence="ab"><strong>Cross-surface amplification:</strong> трафик из Explore, кампаний или deep links усиливает поведенческие сигналы и через 1–3 недели может поднять органический поиск.</div>
+  <h3>Трёхступенчатый ML-конвейер (10–20 мс)</h3>
+  <div class="kb-pipeline">
+    <div class="kb-pipe"><div><strong>Retrieval</strong><span>&gt;2M → ~500</span></div><p>Two-Tower + Mixed Negative Sampling: быстрый отбор кандидатов по близости эмбеддингов пользователя и приложения.</p></div>
+    <div class="kb-pipe"><div><strong>Scoring</strong><span>~14 мс</span></div><p>Wide &amp; Deep + multi-task learning: memorization линейных кроссов и generalization плотных эмбеддингов, с прогнозом удержания, а не только установки.</p></div>
+    <div class="kb-pipe"><div><strong>Re-ranking</strong><span>Бизнес-правила</span></div><p>Штрафы Android Vitals, политика, диверсификация разработчиков/жанров и рекламные слоты.</p></div>
+  </div>
+</article>
+
+<article class="kb-section" id="kb-s2" data-evidence="bc">
+  <p class="kb-level b"><i></i>Уровень B / C · погрешность ±10–20%</p>
+  <h2>Аппроксимация ранжирования и симулятор</h2>
+  <p class="kb-lead">Google не публикует единую статическую формулу. Ниже — инженерная аппроксимация: мультипликативные фильтры Vitals и Trust могут обнулить усилия по ASO и закупке.</p>
+  <div class="kb-formula">S(a,q,u) = (w<sub>R</sub>·R<sub>rel</sub> + w<sub>V</sub>·V<sub>vel</sub> + w<sub>E</sub>·E<sub>eng</sub> + w<sub>F</sub>·F<sub>feed</sub> + w<sub>M</sub>·M<sub>fresh</sub>) × Φ<sub>vitals</sub>(a) × Ψ<sub>trust</sub>(a)</div>
+  <div class="kb-note">72-часовой искусственный всплеск без поддержки откатывается за 5–10 дней (Velocity Decay). 7-дневный uninstall rate — сильнейший негативный сигнал относительно peer-group.</div>
+  <div class="kb-tool">
+    <h3>Симулятор индекса видимости</h3>
+    <p>Ориентировочная модель для обучения, не официальный score Google.</p>
+    <form id="kb-sim-form" class="kb-fields">
+      <div class="kb-field"><label for="kb-sim-mode">Поверхность</label><select id="kb-sim-mode" name="mode"><option value="narrow">Search: узкий</option><option value="broad" selected>Search: широкий</option><option value="explore">Explore</option></select></div>
+      <div class="kb-field"><label for="kb-sim-rel">Релевантность %</label><input id="kb-sim-rel" name="rel" type="number" min="0" max="100" value="80"></div>
+      <div class="kb-field"><label for="kb-sim-vel">Velocity / CVR %</label><input id="kb-sim-vel" name="vel" type="number" min="0" max="100" value="65"></div>
+      <div class="kb-field"><label for="kb-sim-eng">Retention %</label><input id="kb-sim-eng" name="eng" type="number" min="0" max="100" value="70"></div>
+      <div class="kb-field"><label for="kb-sim-rating">Рейтинг ★</label><input id="kb-sim-rating" name="rating" type="number" min="1" max="5" step="0.1" value="4.4"></div>
+      <div class="kb-field"><label for="kb-sim-fresh">Свежесть релизов %</label><input id="kb-sim-fresh" name="fresh" type="number" min="0" max="100" value="60"></div>
+      <div class="kb-field"><label><input type="checkbox" name="vitals" checked> Vitals в норме</label></div>
+      <div class="kb-field"><label><input type="checkbox" name="trust" checked> Без накруток</label></div>
+    </form>
+    <div id="kb-sim-out" class="kb-result" aria-live="polite"></div>
+  </div>
+</article>
+
+<article class="kb-section" id="kb-s3" data-evidence="a">
+  <p class="kb-level a"><i></i>Официальные пороги 2026 · Уровень A</p>
+  <h2>Android Vitals: пороги и аудит</h2>
+  <p class="kb-lead">Vitals считает метрики на DAU за скользящие 28 дней, а не на сессии. С 1 марта 2026 добавлены excessive partial wake locks с влиянием на видимость.</p>
+  <div class="kb-table-wrap">
+    <table class="kb-table">
+      <thead><tr><th>Метрика</th><th>Общий порог</th><th>По устройству</th><th>Комментарий</th></tr></thead>
+      <tbody>
+        <tr><td>User-perceived crash</td><td>≥ 1.09% DAU</td><td>≥ 8% phone / ≥ 4% watch</td><td>Жёлтый ориентир &lt;0.70%</td></tr>
+        <tr><td>User-perceived ANR</td><td>≥ 0.47% DAU</td><td>≥ 8% phone / ≥ 5% watch</td><td>Цель &lt;0.30%</td></tr>
+        <tr><td>Excessive partial wake locks</td><td>≥ 5% sessions</td><td>P90/P99 &gt; 60 min</td><td>&gt;2 ч неисключённых wake locks / 24 ч</td></tr>
+        <tr><td>Memory (Anon RSS + Swap)</td><td>Apps 1.0/1.25/1.5 GB</td><td>Games 2.25/2.75/3.5 GB</td><td>Для 4 / 6 / 8 GB RAM</td></tr>
+        <tr><td>DEX shrink</td><td>≥ 25%</td><td>R8 / ProGuard</td><td>Обязательно при крупном DEX</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="kb-tool">
+    <h3>Калькулятор аудита Vitals</h3>
+    <p>Сверьте фактические значения из Play Console с жёсткими и «жёлтыми» порогами.</p>
+    <form id="kb-vitals-form" class="kb-fields">
+      <div class="kb-field"><label for="kb-crash">Crash % DAU</label><input id="kb-crash" name="crash" type="number" step="0.01" value="0.62"></div>
+      <div class="kb-field"><label for="kb-anr">ANR % DAU</label><input id="kb-anr" name="anr" type="number" step="0.01" value="0.28"></div>
+      <div class="kb-field"><label for="kb-wake">Wake locks % sessions</label><input id="kb-wake" name="wake" type="number" step="0.1" value="2.4"></div>
+      <div class="kb-field"><label for="kb-ram">Peak RAM @6GB (GB)</label><input id="kb-ram" name="ram" type="number" step="0.01" value="1.05"></div>
+      <div class="kb-field"><label for="kb-dex">DEX shrink %</label><input id="kb-dex" name="dex" type="number" step="1" value="32"></div>
+      <div class="kb-field"><label for="kb-kind">Тип</label><select id="kb-kind" name="kind"><option value="app">App</option><option value="game">Game</option></select></div>
+    </form>
+    <div id="kb-vitals-out" class="kb-result" aria-live="polite"></div>
+  </div>
+  <div class="kb-note">Emerging Issues: если сбой/ANR держится &gt;7 дней, у команды есть ~21 день буфера до заполнения 28-дневного окна. Редкие проблемные модели можно изолировать Device Exclusion Rules.</div>
+</article>
+
+<article class="kb-section" id="kb-s4" data-evidence="ab">
+  <p class="kb-level ab"><i></i>Уровень A / B</p>
+  <h2>ASO-метаданные, политики и CRO</h2>
+  <p class="kb-lead">Скрытого поля Keywords нет: индекс строится по открытым метаданным, тегам и отзывам. Short Description переиндексируется за 24–48 часов, полная стабилизация позиций — 2–3 недели.</p>
+  <div class="kb-cards">
+    <div class="kb-card"><h3>App Title · 30</h3><p>Главный ключ после бренда. Без эмодзи, ALL CAPS (если не бренд), «#1», «Лучшее», «Бесплатно».</p></div>
+    <div class="kb-card"><h3>Short Description · 80</h3><p>Видно до раскрытия карточки; влияет на CTR/CVR. Не дублируйте Title.</p></div>
+    <div class="kb-card"><h3>Full Description · 4000</h3><p>NLP-анализ сущностей. Keyword stuffing ведёт к пессимизации.</p></div>
+    <div class="kb-card"><h3>Package, tags, reviews</h3><p>Package неизменяем. До 5 тегов задают peer-group. Из отзывов извлекаются фразы и тональность.</p></div>
+  </div>
+  <div class="kb-tool">
+    <h3>ASO-линтер метаданных</h3>
+    <p>Базовая проверка лимитов и стоп-слов Metadata Policy.</p>
+    <form id="kb-aso-form" class="kb-fields">
+      <div class="kb-field" style="grid-column:1/-1"><label for="kb-aso-title">App Title <span data-count="title">0 / 30</span></label><input id="kb-aso-title" name="title" maxlength="60" value="NovaAI Photo Studio"></div>
+      <div class="kb-field" style="grid-column:1/-1"><label for="kb-aso-short">Short Description <span data-count="short">0 / 80</span></label><input id="kb-aso-short" name="short" maxlength="120" value="Enhance photos and video with on-device neural tools."></div>
+      <div class="kb-field" style="grid-column:1/-1"><label for="kb-aso-full">Full Description sample <span data-count="full">0 / 4000</span></label><textarea id="kb-aso-full" name="full">NovaAI helps process photos and video with neural networks on the phone. Sharpen portraits, remove objects and export high-resolution results.</textarea></div>
+    </form>
+    <div id="kb-aso-out" class="kb-result" aria-live="polite"></div>
+  </div>
+  <div class="kb-note"><strong>Store Listing Experiments:</strong> 1 графический ИЛИ до 5 локализованных параллельно; минимум ~7 дней, автостоп через 6 месяцев. Custom Store Listings — до 50. Promotional Content — LiveOps и re-engagement.</div>
+</article>
+
+<article class="kb-section" id="kb-s5" data-evidence="ab">
+  <p class="kb-level ab"><i></i>Уровень A / B</p>
+  <h2>Комиссии 2026, Epic v. Google, 12/14 и Integrity</h2>
+  <p class="kb-lead">С 30 июня 2026 на рынках США/UK/EU: 10% Service Fee + 5% Google Play Billing Fee. Внешний эквайринг экономит комиссию только если не теряется конверсия 1-клик оплаты.</p>
+  <div class="kb-tool">
+    <h3>Калькулятор комиссий</h3>
+    <form id="kb-fees-form" class="kb-fields">
+      <div class="kb-field"><label for="kb-gross">Валовая выручка $/мес</label><input id="kb-gross" name="gross" type="number" value="50000"></div>
+      <div class="kb-field"><label for="kb-model">Модель</label><select id="kb-model" name="model"><option value="sub">Подписки (10%+5%)</option><option value="iap_low">IAP ≤ $1M (10%+5%)</option><option value="iap_high">IAP &gt; $1M (20%+5%)</option></select></div>
+      <div class="kb-field"><label for="kb-drop">Падение CVR внешнего чекаута %</label><input id="kb-drop" name="drop" type="number" value="8"></div>
+    </form>
+    <div id="kb-fees-out" class="kb-result" aria-live="polite"></div>
+  </div>
+  <div class="kb-cards">
+    <div class="kb-card" data-evidence="a"><h3>Epic Games v. Google</h3><p>Вердикт и апелляция вскрыли RSA/OEM-схемы. Для AI-инди в США допустимо информировать о внешних ценах; часто оптимальна гибридная модель Billing + web Pro/B2B.</p></div>
+    <div class="kb-card" data-evidence="ab"><h3>Правило 12/14</h3><p>Личные аккаунты после 13.11.2023: минимум 12 тестировщиков непрерывно 14 дней. Организация с D-U-N-S освобождена. Фермы и накрутки дают associated account termination.</p></div>
+    <div class="kb-card" data-evidence="a"><h3>Play Integrity API</h3><p>MEETS_DEVICE_INTEGRITY / STRONG_INTEGRITY / GET_LICENSED. deviceRecall (beta) помнит абуз триалов даже после wipe устройства.</p></div>
+  </div>
+</article>
+
+<article class="kb-section" id="kb-s6" data-evidence="abc">
+  <p class="kb-level a"><i></i>Практикум и библиография</p>
+  <h2>Пирамида этичного роста и источники</h2>
+  <p class="kb-lead">Верхние слои масштабирования работают только при надёжном фундаменте. Отмечайте шаги чек-листа и сверяйтесь с первоисточниками.</p>
+  <p class="kb-progress">Прогресс готовности: <strong id="kb-checklist-progress">0 / 12</strong></p>
+  <ul class="kb-checklist" id="kb-checklist">
+    <li><label><input type="checkbox"> Подключён Play Developer Reporting API с жёлтыми порогами -30%</label></li>
+    <li><label><input type="checkbox"> R8/ProGuard: DEX shrink ≥ 25%</label></li>
+    <li><label><input type="checkbox"> Play Integrity + deviceRecall для защиты квот</label></li>
+    <li><label><input type="checkbox"> Онбординг первых 3 минут снижает 7-day uninstall</label></li>
+    <li><label><input type="checkbox"> In-App Review на 3–5 сессии после момента ценности</label></li>
+    <li><label><input type="checkbox"> Ответы на негативные отзывы за 24–48 часов</label></li>
+    <li><label><input type="checkbox"> Title/Short без переспама и дублей ключей</label></li>
+    <li><label><input type="checkbox"> Full Description 2500–3500 знаков, естественный NLP</label></li>
+    <li><label><input type="checkbox"> Store Listing Experiments + CSL для топ-стран</label></li>
+    <li><label><input type="checkbox"> Ровный целевой трафик вместо резких бустов</label></li>
+    <li><label><input type="checkbox"> Содержательные релизы каждые 4–6 недель</label></li>
+    <li><label><input type="checkbox"> При рейтинге ≥4.3 и чистых Vitals — featuring / promo</label></li>
+  </ul>
+
+  <div class="kb-table-wrap" data-evidence="c" style="margin-top:18px">
+    <table class="kb-table">
+      <thead><tr><th>Открытый вопрос [C]</th><th>Суть неопределённости</th><th>Как проверять</th></tr></thead>
+      <tbody>
+        <tr><td>Точные веса по категориям</td><td>Веса нелинейны и переобучаются</td><td>Регрессии на портфеле через Reporting API</td></tr>
+        <tr><td>Прямое влияние ARPU на органику</td><td>Google не подтверждает прямой буст поиска</td><td>Корреляция IAP с Explore при стабильном D7</td></tr>
+        <tr><td>Вес веб-бэклинков в Play</td><td>Помогают Web Search, эффект в Store спорен</td><td>PR-тесты без правки метаданных</td></tr>
+        <tr><td>Порог keyword stuffing</td><td>Точная плотность NLP-пессимизации скрыта</td><td>2–3 вхождения фразы на 2500–3500 знаков</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 data-i18n="kbSourcesTitle">Bibliography and verified primary sources</h3>
+  <div class="kb-sources">
+    <article class="kb-source" data-evidence="a"><a href="https://support.google.com/googleplay/android-developer/answer/9958766?hl=en" target="_blank" rel="noopener">App Discovery and Ranking — Play Console Help</a><p>Official relevance, intent, quality and personalization principles.</p><p><span class="kb-level a"><i></i>Ур. A</span></p></article><article class="kb-source" data-evidence="a"><a href="https://developer.android.com/google/play/vitals" target="_blank" rel="noopener">Android Vitals — Android Developers</a><p>Core Vitals thresholds: Crash, ANR, Wake Locks, Memory, DEX.</p><p><span class="kb-level a"><i></i>Ур. A</span></p></article><article class="kb-source" data-evidence="a"><a href="https://support.google.com/googleplay/android-developer/answer/9844486?hl=en" target="_blank" rel="noopener">Monitor technical quality with Android vitals</a><p>DAU method, 28-day window, Emerging Issues and LMK.</p><p><span class="kb-level a"><i></i>Ур. A</span></p></article><article class="kb-source" data-evidence="a"><a href="https://support.google.com/googleplay/android-developer/answer/13393723?hl=en" target="_blank" rel="noopener">Raising the bar on battery performance</a><p>Excessive partial wake locks threshold from 1 Mar 2026.</p><p><span class="kb-level a"><i></i>Ур. A</span></p></article><article class="kb-source" data-evidence="a"><a href="https://support.google.com/googleplay/android-developer/answer/12053285?hl=en" target="_blank" rel="noopener">Best practices for your store listing</a><p>Metadata limits 30 / 80 / 4000 and Metadata Policy.</p><p><span class="kb-level a"><i></i>Ур. A</span></p></article><article class="kb-source" data-evidence="a"><a href="https://support.google.com/googleplay/android-developer/answer/12932124?hl=en" target="_blank" rel="noopener">Run A/B tests on your store listing</a><p>Store Listing Experiments and 6-month auto-stop.</p><p><span class="kb-level a"><i></i>Ур. A</span></p></article><article class="kb-source" data-evidence="a"><a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en" target="_blank" rel="noopener">Evaluate promotional content performance</a><p>Featuring uplift at 95% confidence.</p><p><span class="kb-level a"><i></i>Ур. A</span></p></article><article class="kb-source" data-evidence="a"><a href="https://support.google.com/googleplay/android-developer/answer/1415171" target="_blank" rel="noopener">App testing requirements for personal accounts</a><p>Official 12 testers / 14 continuous days rule.</p><p><span class="kb-level a"><i></i>Ур. A</span></p></article><article class="kb-source" data-evidence="a"><a href="https://developer.android.com/blog/posts/stronger-threat-detection-simpler-integration-protect-your-growth-with-the-play-integrity-api" target="_blank" rel="noopener">Protect growth with Play Integrity API</a><p>Device integrity, deviceRecall and recovery dialogs.</p><p><span class="kb-level a"><i></i>Ур. A</span></p></article><article class="kb-source" data-evidence="a"><a href="https://arxiv.org/abs/1606.07792" target="_blank" rel="noopener">Cheng et al. — Wide & Deep Learning</a><p>Production ranking architecture (>10M scores/s ≈14 ms).</p><p><span class="kb-level a"><i></i>Ур. A</span></p></article><article class="kb-source" data-evidence="a"><a href="https://cdn.ca9.uscourts.gov/datastore/opinions/2025/07/31/24-6256.pdf" target="_blank" rel="noopener">US 9th Circuit — Epic Games v. Google (2025)</a><p>Appeals ruling affirming ecosystem remedies.</p><p><span class="kb-level a"><i></i>Ур. A</span></p></article><article class="kb-source" data-evidence="b"><a href="https://www.apptweak.com/en/aso-blog/google-play-ranking-factors" target="_blank" rel="noopener">AppTweak — Google Play ranking factors</a><p>Featuring benchmarks and ranking-factor field studies.</p><p><span class="kb-level b"><i></i>Ур. B</span></p></article><article class="kb-source" data-evidence="b"><a href="https://vmobify.com/blog/google-play-algorithm-2026" target="_blank" rel="noopener">Vmobify — Google Play Algorithm 2026</a><p>Velocity decay, uninstall rate, update cadence, in-app review.</p><p><span class="kb-level b"><i></i>Ур. B</span></p></article><article class="kb-source" data-evidence="b"><a href="https://asomobile.net/en/blog/google-play-promotional-content-2026/" target="_blank" rel="noopener">ASOMobile — Promotional Content 2026</a><p>Premium growth tools and promo creative rules.</p><p><span class="kb-level b"><i></i>Ур. B</span></p></article><article class="kb-source" data-evidence="b"><a href="https://bluethrone.io/blog/google-play-fees-2026" target="_blank" rel="noopener">BlueThrone — Google Play fees 2026</a><p>10% service + 5% billing fee analysis.</p><p><span class="kb-level b"><i></i>Ур. B</span></p></article><article class="kb-source" data-evidence="b"><a href="https://www.mobileaction.co/blog/google-play-store-listing-experiments/" target="_blank" rel="noopener">MobileAction — Store Listing Experiments</a><p>A/B methodology for creatives and copy.</p><p><span class="kb-level b"><i></i>Ур. B</span></p></article><article class="kb-source" data-evidence="b"><a href="https://splitmetrics.com/blog/how-to-run-app-store-optimization-on-the-app-store-and-google-play-main-differences-and-tips/" target="_blank" rel="noopener">SplitMetrics — ASO differences</a><p>Indexing lag and NLP approach to full description.</p><p><span class="kb-level b"><i></i>Ур. B</span></p></article><article class="kb-source" data-evidence="b"><a href="https://appinstitute.com/google-play-closed-testing-12-testers/" target="_blank" rel="noopener">AppInstitute — Closed testing 12/14</a><p>Closed-testing rule walkthrough.</p><p><span class="kb-level b"><i></i>Ур. B</span></p></article>
+  </div>
+
+  <div class="kb-cta">
+    <a class="button button-primary" href="#services/testing" data-i18n="kbCtaPrivate">Order private testing</a>
+    <a class="button button-outline" href="https://t.me/Android12TestersBot" target="_blank" rel="noopener" data-bot-link="bot" data-i18n="kbCtaBot">Open the community bot</a>
+  </div>
+</article>
+</section>
+
 </main>
 
 </div>

@@ -25,7 +25,7 @@
         current = next;
         document.querySelectorAll('.desktop-nav a').forEach(link => {
             const parent = current.id === 'build' ? 'community' : current.id.split('/')[0];
-            if (link.hash === '#' + parent) link.setAttribute('aria-current', 'location');
+            if (link.hash === '#' + parent || (parent === 'knowledge' && link.hash === '#knowledge')) link.setAttribute('aria-current', 'location');
             else link.removeAttribute('aria-current');
         });
         title();
