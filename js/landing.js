@@ -9,32 +9,68 @@
     function title() {
         document.title = current.id === 'top' ? homeTitle : current.querySelector('h1').textContent + ' · DevTestHub';
     }
+    function resolveHash(raw) {
+        let hash = raw;
+        let anchor = null;
+        if (aliases.has(hash)) hash = aliases.get(hash);
+        if (!pages.has(hash) && hash.includes('/')) {
+            const parts = hash.split('/');
+            while (parts.length > 1 && !pages.has(parts.join('/'))) {
+                anchor = parts.pop();
+            }
+            if (pages.has(parts.join('/'))) hash = parts.join('/');
+            else anchor = null;
+        }
+        if (!pages.has(hash)) {
+            const el = document.getElementById(hash);
+            const chapter = el && el.closest('#main > [data-view]');
+            if (chapter && pages.has(chapter.id)) {
+                anchor = hash;
+                hash = chapter.id;
+            }
+        }
+        return { hash, anchor };
+    }
     function navigate() {
-        let hash = location.hash.slice(1);
-        if (aliases.has(hash)) {
-            hash = aliases.get(hash);
+        const resolved = resolveHash(location.hash.slice(1));
+        let hash = resolved.hash;
+        const anchor = resolved.anchor;
+        if (aliases.has(location.hash.slice(1))) {
             history.replaceState(null, '', location.pathname + location.search + '#' + hash);
         }
         if (current && ['account', 'order', 'language', 'guide', 'main'].includes(hash)) return;
         const next = pages.get(hash) || pages.get('top');
-        if (current === next) return;
-        const wasOpen = Boolean(current);
-        current?.removeAttribute('data-current');
-        next.setAttribute('data-current', '');
-        main.setAttribute('data-ready', '');
-        current = next;
-        document.querySelectorAll('.desktop-nav a').forEach(link => {
-            const parent = current.id === 'build' ? 'community' : current.id.split('/')[0];
-            if (link.hash === '#' + parent || (parent === 'knowledge' && link.hash === '#knowledge')) link.setAttribute('aria-current', 'location');
-            else link.removeAttribute('aria-current');
-        });
-        title();
-        if (wasOpen) {
-            const heading = next.querySelector('h1');
-            heading.tabIndex = -1;
-            heading.focus({preventScroll: true});
+        const same = current === next;
+        if (!same) {
+            const wasOpen = Boolean(current);
+            current?.removeAttribute('data-current');
+            next.setAttribute('data-current', '');
+            main.setAttribute('data-ready', '');
+            current = next;
+            document.querySelectorAll('.desktop-nav a').forEach(link => {
+                const parent = current.id === 'build' ? 'community' : current.id.split('/')[0];
+                if (link.hash === '#' + parent || (parent === 'knowledge' && link.hash === '#knowledge')) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
+            });
+            title();
+            if (wasOpen && !anchor) {
+                const heading = next.querySelector('h1');
+                heading.tabIndex = -1;
+                heading.focus({preventScroll: true});
+            }
+            if (!anchor) window.scrollTo({top: 0, behavior: 'instant'});
+            if (next.id === 'knowledge/play-market' && typeof window.__initPlayMarketGuide === 'function') {
+                window.__initPlayMarketGuide();
+            }
         }
-        window.scrollTo({top: 0, behavior: 'instant'});
+        if (anchor) {
+            const target = document.getElementById(anchor);
+            if (target) {
+                requestAnimationFrame(() => {
+                    target.scrollIntoView({ behavior: same ? 'smooth' : 'instant', block: 'start' });
+                });
+            }
+        }
     }
     function openFaqItem(id) {
         const item = document.querySelector('#faq [data-faq-id="' + id + '"]');

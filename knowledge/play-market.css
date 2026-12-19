@@ -1,0 +1,107 @@
+
+/* Play Market guide — dark adaptation of NotebookLM/Gemini template (structure unchanged). */
+.kb-play-root {
+  --kb-alabaster: #0b1220;
+  --kb-sand: #121a2b;
+  --kb-ink: #e8eef8;
+  --kb-slatewarm: #9aa8bd;
+  --kb-navy: #7eb6ff;
+  --kb-copper: #f0a35a;
+  --kb-sage: #5ec8b7;
+  --kb-card: #101827;
+  --kb-border: rgba(148, 163, 184, 0.22);
+  color: var(--kb-ink);
+  background: transparent;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  /* Width/gutters come from the template's max-w-7xl + px-* inside */
+  width: 100%;
+}
+.kb-play-root .chart-container {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+  height: 290px;
+  max-height: 380px;
+}
+@media (min-width: 768px) {
+  .kb-play-root .chart-container { height: 340px; }
+}
+.kb-play-root .no-scrollbar::-webkit-scrollbar { display: none; }
+.kb-play-root .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.kb-play-root input[type="range"] { accent-color: #7eb6ff; }
+
+/* Remap light Tailwind utility colors used by the template */
+.kb-play-root .bg-alabaster { background-color: var(--kb-alabaster) !important; }
+.kb-play-root .bg-alabaster\/95 { background-color: rgba(11, 18, 32, 0.95) !important; }
+.kb-play-root .bg-sand { background-color: var(--kb-sand) !important; }
+.kb-play-root .bg-sand\/60 { background-color: rgba(18, 26, 43, 0.6) !important; }
+.kb-play-root .bg-sand\/70 { background-color: rgba(18, 26, 43, 0.7) !important; }
+.kb-play-root .bg-white { background-color: var(--kb-card) !important; }
+.kb-play-root .bg-navy { background-color: #1e3a5f !important; color: #fff !important; }
+.kb-play-root .bg-amber-50,
+.kb-play-root .bg-amber-50\/40,
+.kb-play-root .bg-amber-50\/50 { background-color: rgba(180, 83, 9, 0.12) !important; }
+.kb-play-root .bg-emerald-50 { background-color: rgba(42, 111, 104, 0.18) !important; }
+
+.kb-play-root .text-ink { color: var(--kb-ink) !important; }
+.kb-play-root .text-slatewarm { color: var(--kb-slatewarm) !important; }
+.kb-play-root .text-navy { color: var(--kb-navy) !important; }
+.kb-play-root .text-copper { color: var(--kb-copper) !important; }
+.kb-play-root .text-sage { color: var(--kb-sage) !important; }
+.kb-play-root .text-red-800 { color: #fca5a5 !important; }
+
+.kb-play-root .border-stone-100,
+.kb-play-root .border-stone-200,
+.kb-play-root .border-stone-200\/70,
+.kb-play-root .border-stone-300 { border-color: var(--kb-border) !important; }
+.kb-play-root .border-navy { border-color: #3d6aa5 !important; }
+.kb-play-root .border-amber-200 { border-color: rgba(240, 163, 90, 0.35) !important; }
+.kb-play-root .border-emerald-200 { border-color: rgba(94, 200, 183, 0.35) !important; }
+.kb-play-root .divide-stone-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--kb-border) !important; }
+
+.kb-play-root .hover\:border-navy:hover { border-color: #7eb6ff !important; }
+.kb-play-root .hover\:text-navy:hover { color: #7eb6ff !important; }
+.kb-play-root .hover\:bg-sand:hover,
+.kb-play-root .hover\:bg-sand\/40:hover { background-color: rgba(18, 26, 43, 0.85) !important; }
+.kb-play-root .hover\:bg-stone-200:hover { background-color: rgba(148, 163, 184, 0.12) !important; }
+.kb-play-root .focus\:border-navy:focus { border-color: #7eb6ff !important; }
+
+.kb-play-root > header.sticky {
+  top: 70px; /* below .site-header */
+  z-index: 25;
+  background: rgba(11, 18, 32, 0.92) !important;
+  border-bottom-color: var(--kb-border) !important;
+}
+@media (max-width: 900px) {
+  .kb-play-root > header.sticky { top: 58px; }
+}
+.kb-play-root .scroll-mt-28 { scroll-margin-top: 11rem; }
+.kb-play-root .opacity-35 { opacity: 0.35 !important; }
+.kb-play-root .ring-2 { box-shadow: 0 0 0 2px #3d6aa5 !important; }
+.kb-play-root .ring-navy { --tw-ring-color: #3d6aa5; }
+
+/* Evidence filter active state (JS toggles bg-navy text-white) */
+.kb-play-root .ev-btn.bg-navy { background-color: #1e3a5f !important; color: #fff !important; }
+.kb-play-root .nav-pill.is-active,
+.kb-play-root a.nav-pill[aria-current="true"] {
+  border-color: #7eb6ff !important;
+  color: #7eb6ff !important;
+}
+
+/* Hide duplicate top chrome when inside DevTestHub chapter (we keep trail outside) */
+.kb-play-root > header .w-9.h-9 { /* keep brand mark */ }
+
+/* Chapter shell: template max-w-7xl (80rem) + industry side gutters */
+#knowledge\/play-market.chapter.knowledge-chapter.kb-play-wide {
+  width: min(80rem, calc(100% - 48px));
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+@media (max-width: 640px) {
+  #knowledge\/play-market.chapter.knowledge-chapter.kb-play-wide {
+    width: calc(100% - 32px);
+  }
+}

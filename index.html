@@ -30,7 +30,38 @@
   <link rel="stylesheet" href="css/chapters.css?v=11">
   <link rel="stylesheet" href="css/trust.css?v=18">
   <link rel="stylesheet" href="css/checkout.css?v=25">
-  <link rel="stylesheet" href="css/knowledge.css?v=1">
+  <link rel="stylesheet" href="css/knowledge.css?v=2">
+
+  <link rel="stylesheet" href="knowledge/play-market.css?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      important: '.kb-play-root',
+      corePlugins: { preflight: false },
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            alabaster: '#FAF9F6',
+            sand: '#F3F1EC',
+            ink: '#1C1917',
+            slatewarm: '#57534E',
+            navy: '#1E3A5F',
+            copper: '#B45309',
+            sage: '#2A6F68'
+          },
+          opacity: { 35: '0.35' },
+          ringColor: { navy: '#1E3A5F' }
+        }
+      },
+      safelist: ['opacity-35', 'ring-2', 'ring-navy', 'bg-sand/60', 'border-2', 'border-navy']
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+
   <script src="js/config.js?v=9"></script>
   <script src="js/utils.js?v=8" defer></script>
   <script src="js/languages.js?v=8" defer></script>
@@ -38,15 +69,16 @@
   <script src="js/faq-copy.js?v=18" defer></script>
   <script src="js/service-copy.js?v=26" defer></script>
   <script src="js/trust-copy.js?v=11" defer></script>
-  <script src="js/knowledge-copy.js?v=1" defer></script>
+  <script src="js/knowledge-copy.js?v=2" defer></script>
   <script src="js/i18n.js?v=10" defer></script>
   <script src="js/drawers.js?v=11" defer></script>
   <script src="js/api.js?v=9" defer></script>
   <script src="js/wizard.js?v=24" defer></script>
   <script src="js/app.js?v=10" defer></script>
-  <script src="js/landing.js?v=11" defer></script>
+  <script src="js/landing.js?v=12" defer></script>
   <script src="js/trust.js?v=12" defer></script>
-  <script src="js/knowledge.js?v=1" defer></script>
+  <script src="js/knowledge.js?v=2" defer></script>
+  <script src="knowledge/play-market-app.js?v=3" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Service","name":"DevTestHub Private Google Play Testing","serviceType":"Google Play closed testing","url":"https://devtesthub.app/","provider":{"@type":"Organization","name":"DevTestHub","url":"https://devtesthub.app/"},"description":"A developer community for mutual Google Play testing and for growing published apps. The same community runs a managed 15-day private test with 12+ real testers. A written app review is available in the extended package.","offers":[{"@type":"Offer","name":"Private test, crypto","price":"20","priceCurrency":"USD","url":"https://devtesthub.app/#services/testing"},{"@type":"Offer","name":"Private test, PayPal or bank","price":"20","priceCurrency":"USD","url":"https://devtesthub.app/#services/testing"},{"@type":"Offer","name":"Detailed app review","price":"65","priceCurrency":"USD","url":"https://devtesthub.app/#services/testing"}]}
   </script>
@@ -278,205 +310,878 @@
     <span class="knowledge-card-tag" data-i18n="kbTagSoon">Soon</span>
   </div>
 </div>
-<aside class="knowledge-legend">
-  <h2 data-i18n="kbLevelsTitle">Evidence levels we keep on purpose</h2>
-  <ul class="knowledge-levels">
-    <li><span class="knowledge-dot a" aria-hidden="true"></span><span><strong data-i18n="kbLevelATitle">Confirmed</strong> — <span data-i18n="kbLevelADesc">Official sources and documented Google requirements.</span></span></li>
-    <li><span class="knowledge-dot b" aria-hidden="true"></span><span><strong data-i18n="kbLevelBTitle">Empirical</strong> — <span data-i18n="kbLevelBDesc">Research, measurements and observed patterns with limits.</span></span></li>
-    <li><span class="knowledge-dot c" aria-hidden="true"></span><span><strong data-i18n="kbLevelCTitle">Uncertainty</strong> — <span data-i18n="kbLevelCDesc">Hypotheses, unknown algorithm weights and weakly confirmed claims.</span></span></li>
-  </ul>
-</aside>
 </section>
 
-<section data-view id="knowledge/play-market" class="chapter editorial knowledge-chapter">
+<section data-view id="knowledge/play-market" class="chapter knowledge-chapter kb-play-wide">
 <nav class="trail" aria-label="Breadcrumb"><a href="#top" data-i18n="directoryHome">Home</a> <i aria-hidden="true">/</i> <a href="#knowledge" data-i18n="trailKnowledge">Knowledge</a> <i aria-hidden="true">/</i> <span class="trail-current" aria-current="page" data-i18n="trailPlayMarket">Google Play Market</span></nav>
-<p class="knowledge-kicker" data-i18n="kbEdition">Edition 2026</p>
-<h1 data-i18n="kbGuideTitle">Architecture and algorithms of Google Play Market</h1>
-<p class="chapter-lead" data-i18n="kbGuideLead">Interactive research of ranking, Android Vitals, ASO, unit economics and anti-fraud—ported into DevTestHub from the NotebookLM deep research pack (2026 edition).</p>
+<a class="kb-play-back" href="#knowledge" data-i18n="kbBackToHub">← Knowledge base</a>
+<div class="kb-play-root font-sans antialiased">
+    <header class="sticky top-0 z-40 bg-alabaster/95 backdrop-blur border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-navy text-white flex items-center justify-center font-bold text-base shrink-0">
+                        GP
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-base sm:text-lg font-bold text-ink leading-tight">
+                                Архитектура и алгоритмы Google Play Market
+                            </h1>
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-sand text-navy border border-stone-300">
+                                Редакция 2026
+                            </span>
+                        </div>
+                        <p class="text-xs text-slatewarm hidden sm:block">
+                            Интерактивное исследование ранжирования, метрик Vitals, ASO, экономики и антифрода
+                        </p>
+                    </div>
+                </div>
 
-<div class="kb-toolbar" role="toolbar" aria-label="Evidence filter">
-  <button type="button" class="kb-filter" data-level="all" aria-pressed="true" data-i18n="kbFilterAll">All levels</button>
-  <button type="button" class="kb-filter" data-level="a" aria-pressed="false" data-i18n="kbFilterA">Level A: Confirmed</button>
-  <button type="button" class="kb-filter" data-level="b" aria-pressed="false" data-i18n="kbFilterB">Level B: Empirical</button>
-  <button type="button" class="kb-filter" data-level="c" aria-pressed="false" data-i18n="kbFilterC">Level C: Uncertainty</button>
+                <div class="flex items-center gap-1.5 flex-wrap" id="evidenceFilterBar" role="group" aria-label="Фильтр уровня достоверности">
+                    <span class="text-xs font-medium text-slatewarm mr-1">Достоверность:</span>
+                    <button type="button" data-level="all" class="ev-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-navy text-white transition">
+                        Все уровни
+                    </button>
+                    <button type="button" data-level="A" class="ev-btn px-2.5 py-1 rounded-md text-xs font-medium bg-white text-ink border border-stone-300 hover:bg-sand transition">
+                        Ур. A: Подтверждено
+                    </button>
+                    <button type="button" data-level="B" class="ev-btn px-2.5 py-1 rounded-md text-xs font-medium bg-white text-ink border border-stone-300 hover:bg-sand transition">
+                        Ур. B: Эмпирика
+                    </button>
+                    <button type="button" data-level="C" class="ev-btn px-2.5 py-1 rounded-md text-xs font-medium bg-white text-ink border border-stone-300 hover:bg-sand transition">
+                        Ур. C: Неопределенность
+                    </button>
+                </div>
+            </div>
+
+            <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2.5 pt-1 border-t border-stone-200/70" aria-label="Навигация по разделам">
+                <a href="#knowledge/play-market/section-ml" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-ink border border-stone-200 hover:border-navy hover:text-navy transition">
+                    🧭 Поверхности и ML
+                </a>
+                <a href="#knowledge/play-market/section-formula" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-ink border border-stone-200 hover:border-navy hover:text-navy transition">
+                    📐 Формула и Симулятор
+                </a>
+                <a href="#knowledge/play-market/section-vitals" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-ink border border-stone-200 hover:border-navy hover:text-navy transition">
+                    🩺 Android Vitals 2026
+                </a>
+                <a href="#knowledge/play-market/section-aso" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-ink border border-stone-200 hover:border-navy hover:text-navy transition">
+                    🔍 ASO, CRO и Витрины
+                </a>
+                <a href="#knowledge/play-market/section-economy" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-ink border border-stone-200 hover:border-navy hover:text-navy transition">
+                    💰 Экономика и Допуск
+                </a>
+                <a href="#knowledge/play-market/section-framework" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-ink border border-stone-200 hover:border-navy hover:text-navy transition">
+                    🚀 Фреймворк и Источники
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="kb-play-main "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-10">
+
+        <section class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm">
+            <div class="max-w-4xl">
+                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-sand text-navy text-xs font-semibold mb-3">
+                    <span>🔬</span>
+                    <span>Методологический стандарт исследования</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-ink mb-2">
+                    Как устроен Google Play изнутри: от нейросетей до юнит-экономики
+                </h2>
+                <p class="text-sm sm:text-base text-slatewarm leading-relaxed">
+                    Эта интерактивная база знаний систематизирует подтвержденную документацию Google, научные публикации Google Research (Wide &amp; Deep, Two-Tower MNS), рассекреченные материалы дела <em>Epic Games v. Google</em> и полевые эксперименты ASO-лабораторий. Используйте верхний переключатель достоверности, чтобы отделять строгие инженерные факты от эмпирических корреляций и открытых гипотез.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-5">
+                <div data-ev="A" class="ev-card rounded-xl bg-sand/70 border border-stone-200 p-4 transition">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-bold uppercase tracking-wider text-sage">Уровень A • Подтверждено</span>
+                        <span class="text-sm">🏛️</span>
+                    </div>
+                    <p class="text-xs text-ink leading-relaxed">
+                        Официальная документация Play Console и Android Developers, рецензируемые статьи Google Research и материалы судебного раскрытия <em>Epic v. Google</em>.
+                    </p>
+                </div>
+                <div data-ev="B" class="ev-card rounded-xl bg-sand/70 border border-stone-200 p-4 transition">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-bold uppercase tracking-wider text-navy">Уровень B • Эмпирика</span>
+                        <span class="text-sm">📊</span>
+                    </div>
+                    <p class="text-xs text-ink leading-relaxed">
+                        Статистические корреляции и полевые A/B-эксперименты AppTweak, SplitMetrics, MobileAction, ASOMobile и Vmobify на выборках тысяч приложений.
+                    </p>
+                </div>
+                <div data-ev="C" class="ev-card rounded-xl bg-sand/70 border border-stone-200 p-4 transition">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-bold uppercase tracking-wider text-copper">Уровень C • Неопределенность</span>
+                        <span class="text-sm">🧭</span>
+                    </div>
+                    <p class="text-xs text-ink leading-relaxed">
+                        Динамические веса нейросетей и скрытые пороги антифрода с указанием обоснованного диапазона погрешности (±10–20%) и открытых вопросов.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mt-5 pt-5 border-t border-stone-200">
+                <div class="p-3.5 rounded-xl bg-alabaster border border-stone-200">
+                    <div class="text-xs font-medium text-slatewarm">Скорость ML-скоринга</div>
+                    <div class="text-lg sm:text-xl font-bold text-navy mt-0.5">&gt;10M/с • 14 мс</div>
+                    <div class="text-[11px] text-slatewarm mt-1">Продакшен Wide &amp; Deep [Ур. A]</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-alabaster border border-stone-200">
+                    <div class="text-xs font-medium text-slatewarm">Пороги Core Vitals</div>
+                    <div class="text-lg sm:text-xl font-bold text-copper mt-0.5">1.09% / 0.47%</div>
+                    <div class="text-[11px] text-slatewarm mt-1">Crash / ANR на DAU + 5% Wake Locks [Ур. A]</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-alabaster border border-stone-200">
+                    <div class="text-xs font-medium text-slatewarm">Порог фичеринга</div>
+                    <div class="text-lg sm:text-xl font-bold text-sage mt-0.5">96% ≥ 4.0 ★</div>
+                    <div class="text-[11px] text-slatewarm mt-1">Пик распределения 4.2–4.6 ★ [Ур. B]</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-alabaster border border-stone-200">
+                    <div class="text-xs font-medium text-slatewarm">Реформа комиссий 2026</div>
+                    <div class="text-lg sm:text-xl font-bold text-navy mt-0.5">10% + 5%</div>
+                    <div class="text-[11px] text-slatewarm mt-1">Service + Billing с 30.06.2026 [Ур. A]</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-ml" class="scroll-mt-28 space-y-5">
+            <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-navy">Раздел 1 • Архитектура дистрибуции</span>
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-emerald-50 text-sage border border-emerald-200">Уровень A / B</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-ink mb-2">
+                    Поверхности обнаружения (Discovery Surfaces) и ML-конвейер Google Play
+                </h2>
+                <p class="text-sm text-slatewarm leading-relaxed mb-6">
+                    Google Play обслуживает более 190 стран и множество форм-факторов не как единый список, а как систему четырех специализированных поверхностей. Нажмите на любую поверхность ниже, чтобы изучить ее целевую функцию, сигналы и эффект перекрестного усиления, а затем разберите трехступенчатый нейросетевой конвейер обработки запроса.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-5 flex flex-col gap-2" id="surfaceTabs">
+                        <button type="button" data-surface="search" class="surface-tab text-left p-4 rounded-xl border-2 border-navy bg-sand/60 transition">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-sm text-ink">1. Search (Поиск Google Play)</span>
+                                <span class="text-xs font-semibold text-navy">Explicit Intent</span>
+                            </div>
+                            <p class="text-xs text-slatewarm mt-1">Явное намерение: узкие брендовые и широкие функциональные запросы.</p>
+                        </button>
+                        <button type="button" data-surface="explore" class="surface-tab text-left p-4 rounded-xl border border-stone-200 bg-white hover:bg-sand/40 transition">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-sm text-ink">2. Explore / Browse (Рекомендации)</span>
+                                <span class="text-xs font-semibold text-sage">Implicit Intent</span>
+                            </div>
+                            <p class="text-xs text-slatewarm mt-1">«Для вас», «Похожие приложения», подборки категорий и Editors' Choice.</p>
+                        </button>
+                        <button type="button" data-surface="charts" class="surface-tab text-left p-4 rounded-xl border border-stone-200 bg-white hover:bg-sand/40 transition">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-sm text-ink">3. Top Charts (Алгоритмические чарты)</span>
+                                <span class="text-xs font-semibold text-copper">Velocity &amp; Grossing</span>
+                            </div>
+                            <p class="text-xs text-slatewarm mt-1">«Топ бесплатных», «Топ платных» и «Бестселлеры» (Top Grossing).</p>
+                        </button>
+                        <button type="button" data-surface="promo" class="surface-tab text-left p-4 rounded-xl border border-stone-200 bg-white hover:bg-sand/40 transition">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-sm text-ink">4. Promotional Content и Collections</span>
+                                <span class="text-xs font-semibold text-navy">LiveOps &amp; Re-engagement</span>
+                            </div>
+                            <p class="text-xs text-slatewarm mt-1">Карточки событий, акций, крупных обновлений и системные виджеты.</p>
+                        </button>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-alabaster rounded-xl border border-stone-200 p-5 flex flex-col justify-between" id="surfaceDetailPanel"><div><div class="flex flex-wrap items-center justify-between gap-2 mb-2"><h4 class="text-base font-bold text-ink">1. Search (Поиск Google Play)</h4><span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-white text-navy border border-stone-300">Explicit Intent • Уровень A/B</span></div><p class="text-xs sm:text-sm text-slatewarm leading-relaxed mb-4">Обрабатывает явный запрос пользователя. Система четко разделяет узкие брендовые запросы (точное имя приложения) и широкие категориальные/функциональные запросы («редактор фото», «AI-ассистент»).</p><ul class="space-y-2 text-xs sm:text-sm text-ink leading-relaxed"><li class="flex items-start gap-2"><span class="text-navy font-bold mt-0.5">•</span><span>При узком запросе 55–70% веса занимает точное совпадение метаданных (Title, Package Name, Developer Name).</span></li><li class="flex items-start gap-2"><span class="text-navy font-bold mt-0.5">•</span><span>При широком запросе подключается полный стек сигналов: CVR по запросу (25–30%), удержание D7/D30 (20–25%), рейтинг и свежесть отзывов (15–20%).</span></li><li class="flex items-start gap-2"><span class="text-navy font-bold mt-0.5">•</span><span>Реиндексация Short Description занимает 24–48 часов, но полная стабилизация позиций после смены семантики занимает 2–3 недели.</span></li></ul></div><div class="mt-4 pt-3 border-t border-stone-200 text-[11px] text-slatewarm">Источник: Официальная справка Google Play Console (App Discovery and Ranking) и бенчмарки AppTweak / Vmobify (2026).</div></div>
+                </div>
+
+                <div class="mt-6 p-4 rounded-xl bg-sand/70 border border-stone-200 flex flex-col sm:flex-row sm:items-center gap-3">
+                    <div class="text-xl shrink-0">🔄</div>
+                    <div class="text-xs sm:text-sm text-ink leading-relaxed">
+                        <strong>Эффект перекрестного усиления (Cross-Surface Amplification) [Ур. A/B]:</strong> Успех трафика из одного источника (внешние deep links, Google App Campaigns, витрины Explore) генерирует установки и поведенческие сигналы (запуски, удержание, оценки). Эти сигналы усиливают общий авторитет приложения в модели, что через <strong>1–3 недели</strong> поднимает позиции в органическом поиске и расширяет показы в блоках «Похожие приложения».
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-stone-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h3 class="text-base sm:text-lg font-bold text-ink">
+                            Трехступенчатый конвейер машинного обучения (10–20 мс на запрос)
+                        </h3>
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-50 text-sage border border-emerald-200">Google Research • Уровень A</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slatewarm mb-4">
+                        Перед запуском ML-конвейера срабатывает жесткий слой фильтрации: страна аккаунта, возрастной рейтинг (IARC/PEGI/ESRB), аппаратная совместимость (API, ABI, RAM, форм-фактор) и персональный граф (<em>Web &amp; App Activity</em>). Далее кандидаты проходят три каскадных этапа:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="mlStagesGrid">
+                        <div data-stage="0" class="ml-stage cursor-pointer p-4 rounded-xl border-2 border-navy bg-white shadow-sm transition">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold px-2 py-0.5 rounded bg-navy text-white">Этап 1 • Retrieval</span>
+                                <span class="text-xs text-slatewarm">&gt;2M → ~500</span>
+                            </div>
+                            <h4 class="font-bold text-sm text-ink mb-1">Two-Tower Neural Networks + MNS</h4>
+                            <p class="text-xs text-slatewarm leading-relaxed">
+                                Быстрый отбор сотен кандидатов. Одна нейросеть кодирует пользователя и контекст, вторая — приложение; близость вычисляется по скалярному произведению векторов (Mixed Negative Sampling, 2020).
+                            </p>
+                        </div>
+
+                        <div data-stage="1" class="ml-stage cursor-pointer p-4 rounded-xl border border-stone-200 bg-white hover:border-navy transition">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold px-2 py-0.5 rounded bg-sand text-navy">Этап 2 • Scoring</span>
+                                <span class="text-xs text-slatewarm">~14 мс</span>
+                            </div>
+                            <h4 class="font-bold text-sm text-ink mb-1">Wide &amp; Deep + Multi-Task Learning</h4>
+                            <p class="text-xs text-slatewarm leading-relaxed">
+                                Совмещение <em>Memorization</em> (линейные кросс-признаки) и <em>Generalization</em> (плотные эмбеддинги). Современные модели предсказывают не просто установку, а удержание и отсутствие быстрого удаления.
+                            </p>
+                        </div>
+
+                        <div data-stage="2" class="ml-stage cursor-pointer p-4 rounded-xl border border-stone-200 bg-white hover:border-navy transition">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold px-2 py-0.5 rounded bg-sand text-navy">Этап 3 • Re-ranking</span>
+                                <span class="text-xs text-slatewarm">Бизнес-правила</span>
+                            </div>
+                            <h4 class="font-bold text-sm text-ink mb-1">Фильтры Vitals и диверсификация</h4>
+                            <p class="text-xs text-slatewarm leading-relaxed">
+                                Применение штрафов за превышение порогов Android Vitals, исключение за нарушения политик, диверсификация выдачи по разработчикам/жанрам и подмешивание рекламных слотов.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="mlStageDetail" class="mt-4 p-4 rounded-xl bg-alabaster border border-stone-200 text-xs sm:text-sm text-ink leading-relaxed"><strong>Этап 1 — Retrieval (Отбор кандидатов) [Google Research, Mixed Negative Sampling, 2020]:</strong> Из каталога более 2 млн приложений за считанные миллисекунды отбираются ~500 кандидатов. В поиске сочетаются лексический индекс и семантический поиск; в Explore работают двухбашенные нейросети (Two-Tower Neural Networks), обученные с использованием смеси случайных и популярных негативных примеров (MNS) для устранения смещения в сторону супер-хитов.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-formula" class="scroll-mt-28 space-y-5">
+            <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-navy">Раздел 2 • Математическая модель видимости</span>
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-50 text-copper border border-amber-200">Уровень B / C • Погрешность ±10–20%</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-ink mb-2">
+                    Аппроксимационная формула ранжирования и симулятор веса сигналов
+                </h2>
+                <p class="text-sm text-slatewarm leading-relaxed mb-5">
+                    Google не использует единую статическую формулу: веса признаков динамически вычисляются нейросетями под конкретный запрос, нишу и страну. Ниже представлена инженерная аппроксимация, синтезированная из документации Google и полевых исследований 2024–2026 гг. Обратите внимание на мультипликативную природу фильтров <strong>Android Vitals</strong> и <strong>Trust</strong>: их провал обнуляет усилия по ASO и закупке трафика.
+                </p>
+
+                <div class="p-4 sm:p-5 rounded-xl bg-navy text-white mb-6 overflow-x-auto">
+                    <div class="text-xs uppercase tracking-wider text-amber-300 font-semibold mb-1.5">
+                        Интегральная модель ранжирующего балла S(a, q, u)
+                    </div>
+                    <div class="font-mono text-sm sm:text-base md:text-lg whitespace-nowrap">
+                        S(a, q, u) = ( w<sub>R</sub>·R<sub>rel</sub> + w<sub>V</sub>·V<sub>vel</sub> + w<sub>E</sub>·E<sub>eng</sub> + w<sub>F</sub>·F<sub>feed</sub> + w<sub>M</sub>·M<sub>fresh</sub> ) × Φ<sub>vitals</sub>(a) × Ψ<sub>trust</sub>(a)
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 pt-3 border-t border-white/15 text-xs text-stone-200">
+                        <div>
+                            <span class="font-mono text-amber-200">V<sub>vel</sub> = α₁·CVR<sub>q</sub> + α₂·log(1 + I<sub>recent</sub>) − α₃·D<sub>decay</sub></span>
+                            <p class="text-[11px] text-stone-300 mt-0.5">72-часовой искусственный всплеск без поддержки откатывается за 5–10 дней (Velocity Decay Penalty).</p>
+                        </div>
+                        <div>
+                            <span class="font-mono text-amber-200">E<sub>eng</sub> = β₁·Ret<sub>D1</sub> + β₂·Ret<sub>D7</sub> + β₃·Ret<sub>D30</sub> + β₄·Freq − β₅·U<sub>uninst7d</sub></span>
+                            <p class="text-[11px] text-stone-300 mt-0.5">Сравнивается относительно peer-group по тегам. 7-дневный Uninstall Rate — сильнейший негативный сигнал.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+                    <div class="xl:col-span-6 bg-alabaster rounded-xl border border-stone-200 p-4 sm:p-5">
+                        <h3 class="text-sm sm:text-base font-bold text-ink mb-1">
+                            Сравнение весов факторов по типам поверхностей
+                        </h3>
+                        <p class="text-xs text-slatewarm mb-4">
+                            Средние ориентировочные веса (сумма = 100%) с учетом контекста намерения пользователя. В узком поиске доминирует текстовая релевантность, в Explore — удержание и вовлеченность.
+                        </p>
+                        <div class="chart-container">
+                            <canvas id="surfaceWeightsChart" width="1120" height="595" style="display: block; box-sizing: border-box; height: 340px; width: 640px;"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="xl:col-span-6 bg-alabaster rounded-xl border border-stone-200 p-4 sm:p-5 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-sm sm:text-base font-bold text-ink">
+                                    Интерактивный симулятор скора видимости
+                                </h3>
+                                <p class="text-xs text-slatewarm">Измените параметры продукта и оцените итоговый индекс S(a,q,u)</p>
+                            </div>
+                            <select id="simSurfaceSelect" aria-label="Поверхность ранжирования" class="text-xs font-semibold bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-ink focus:outline-none focus:border-navy">
+                                <option value="narrow">Поиск: узкий (брендовый)</option>
+                                <option value="broad" selected="">Поиск: широкий (категория)</option>
+                                <option value="explore">Explore / Рекомендации</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div class="bg-white p-3 rounded-lg border border-stone-200">
+                                <div class="flex justify-between font-semibold mb-1">
+                                    <span>R<sub>rel</sub> Релевантность</span>
+                                    <span id="valRel" class="text-navy">80%</span>
+                                </div>
+                                <input type="range" id="sliderRel" min="0" max="100" value="80" class="w-full">
+                            </div>
+
+                            <div class="bg-white p-3 rounded-lg border border-stone-200">
+                                <div class="flex justify-between font-semibold mb-1">
+                                    <span>V<sub>vel</sub> Скорость и CVR</span>
+                                    <span id="valVel" class="text-navy">65%</span>
+                                </div>
+                                <input type="range" id="sliderVel" min="0" max="100" value="65" class="w-full">
+                            </div>
+
+                            <div class="bg-white p-3 rounded-lg border border-stone-200">
+                                <div class="flex justify-between font-semibold mb-1">
+                                    <span>E<sub>eng</sub> Retention / Low Uninst.</span>
+                                    <span id="valEng" class="text-navy">70%</span>
+                                </div>
+                                <input type="range" id="sliderEng" min="0" max="100" value="70" class="w-full">
+                            </div>
+
+                            <div class="bg-white p-3 rounded-lg border border-stone-200">
+                                <div class="flex justify-between font-semibold mb-1">
+                                    <span>F<sub>feed</sub> Рейтинг (звезды)</span>
+                                    <span id="valFeed" class="text-navy">4.4 ★</span>
+                                </div>
+                                <input type="range" id="sliderFeed" min="25" max="50" value="44" class="w-full">
+                            </div>
+
+                            <div class="bg-white p-3 rounded-lg border border-stone-200">
+                                <div class="flex justify-between font-semibold mb-1">
+                                    <span>M<sub>fresh</sub> Частота релизов</span>
+                                    <span id="valFresh" class="text-navy">Раз в 4 нед.</span>
+                                </div>
+                                <input type="range" id="sliderFresh" min="1" max="5" value="5" class="w-full">
+                            </div>
+
+                            <div class="bg-white p-3 rounded-lg border border-stone-200 flex flex-col justify-center gap-2">
+                                <label class="flex items-center justify-between cursor-pointer">
+                                    <span class="font-semibold">Φ<sub>vitals</sub> Vitals в норме</span>
+                                    <input type="checkbox" id="checkVitals" checked="" class="w-4 h-4 accent-navy">
+                                </label>
+                                <label class="flex items-center justify-between cursor-pointer">
+                                    <span class="font-semibold">Ψ<sub>trust</sub> Без накруток</span>
+                                    <input type="checkbox" id="checkTrust" checked="" class="w-4 h-4 accent-navy">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl border border-stone-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <div class="text-xs text-slatewarm">Итоговый индекс видимости S(a,q,u)</div>
+                                <div class="flex items-baseline gap-2">
+                                    <span id="simTotalScore" class="text-2xl sm:text-3xl font-bold text-navy">74.8</span>
+                                    <span class="text-xs text-slatewarm">/ 100 (погрешность ±12%)</span>
+                                </div>
+                            </div>
+                            <div id="simDiagnosticBadge" class="text-xs font-medium px-3 py-2 rounded-lg bg-emerald-50 text-sage border border-emerald-200 max-w-xs">Сильный профиль: высокий потенциал роста в поиске и рекомендациях Explore.</div>
+                        </div>
+
+                        <div class="chart-container" style="height: 210px; max-height: 240px;">
+                            <canvas id="simulatorBreakdownChart" width="1120" height="367" style="display: block; box-sizing: border-box; height: 210px; width: 640px;"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-vitals" class="scroll-mt-28 space-y-5">
+            <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-navy">Раздел 3 • Техническое здоровье (Core Vitals)</span>
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-emerald-50 text-sage border border-emerald-200">Официальные пороги 2026 • Уровень A</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-ink mb-2">
+                    Android Vitals: официальные пороги плохого поведения и аудит здоровья
+                </h2>
+                <p class="text-sm text-slatewarm leading-relaxed mb-5">
+                    Критическая особенность методологии Google: <strong>Android Vitals считает метрики на дневного активного пользователя (DAU) за скользящее окно 28 дней</strong>, а не на сессии. Если пользователь открыл приложение 3 раза за день и получил 1 сбой, Crashlytics покажет 33%, а Android Vitals зафиксирует <strong>100% DAU</strong>. С <strong>1 марта 2026 года</strong> к основным порогам добавились <em>Excessive partial wake locks</em> с прямым влиянием на видимость.
+                </p>
+
+                <div class="overflow-x-auto rounded-xl border border-stone-200 mb-6">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-sand text-ink border-b border-stone-200">
+                                <th class="p-3 font-bold">Метрика Core Vitals</th>
+                                <th class="p-3 font-bold">Общий порог (Overall)</th>
+                                <th class="p-3 font-bold">По модели устройства</th>
+                                <th class="p-3 font-bold">Методика и условия</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-200 bg-white">
+                            <tr>
+                                <td class="p-3 font-semibold text-ink">User-perceived crash rate</td>
+                                <td class="p-3 font-mono font-bold text-copper">≥ 1.09% DAU</td>
+                                <td class="p-3 font-mono">≥ 8% (смартфон) / ≥ 4% (часы)</td>
+                                <td class="p-3 text-slatewarm">Видимые сбои (foreground activity/service). Внутренний желтый порог: &lt;0.70%.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-ink">User-perceived ANR rate</td>
+                                <td class="p-3 font-mono font-bold text-copper">≥ 0.47% DAU</td>
+                                <td class="p-3 font-mono">≥ 8% (смартфон) / ≥ 5% (часы)</td>
+                                <td class="p-3 text-slatewarm">Зависания (Application Not Responding) в активном режиме. Цель: &lt;0.30%.</td>
+                            </tr>
+                            <tr class="bg-amber-50/40">
+                                <td class="p-3 font-semibold text-ink">Excessive partial wake locks <span class="text-[11px] font-bold text-copper">(с 01.03.2026)</span></td>
+                                <td class="p-3 font-mono font-bold text-copper">≥ 5% сессий (28 дн.)</td>
+                                <td class="p-3 font-mono">Диагностика P90/P99 &gt; 60 мин</td>
+                                <td class="p-3 text-slatewarm">&gt;2 суммарных часов неисключенных wake locks за 24 ч. Вызывает баннер о разряде батареи.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-ink">Excessive battery usage (Watch Face)</td>
+                                <td class="p-3 font-mono font-bold text-copper">≥ 1%</td>
+                                <td class="p-3 font-mono">≥ 1% (часы)</td>
+                                <td class="p-3 text-slatewarm">Специфично для циферблатов Wear OS.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-ink">Memory usage (Anon RSS + Swap)</td>
+                                <td class="p-3 font-mono">Прил: 1.0 / 1.25 / 1.5 GB<br>Игры: 2.25 / 2.75 / 3.5 GB</td>
+                                <td class="p-3 font-mono">Для 4 GB / 6 GB / 8 GB RAM</td>
+                                <td class="p-3 text-slatewarm">Также контролируется Bitmap memory usage и LMK rate (Low Memory Kills).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-ink">DEX Optimization &amp; Shrinking</td>
+                                <td class="p-3 font-mono font-bold text-sage">≥ 25% сжатия</td>
+                                <td class="p-3 font-mono">R8 / ProGuard</td>
+                                <td class="p-3 text-slatewarm">Обязательно для приложений с &gt;10 MB DEX и игр с &gt;50 MB DEX.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-6 bg-alabaster rounded-xl border border-stone-200 p-4 sm:p-5">
+                        <h3 class="text-sm sm:text-base font-bold text-ink mb-1">
+                            Лимиты потребления памяти (Anon RSS + Swap) по объему ОЗУ
+                        </h3>
+                        <p class="text-xs text-slatewarm mb-4">
+                            Официальные пороги плохого поведения по классам устройств (4 GB, 6 GB и 8 GB RAM) для приложений и игр. Превышение провоцирует Low Memory Kills (LMK) и падение удержания.
+                        </p>
+                        <div class="chart-container">
+                            <canvas id="vitalsMemoryChart" width="1120" height="595" style="display: block; box-sizing: border-box; height: 340px; width: 640px;"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 bg-alabaster rounded-xl border border-stone-200 p-4 sm:p-5 space-y-4">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-ink">
+                                Калькулятор аудита Android Vitals (2026)
+                            </h3>
+                            <p class="text-xs text-slatewarm">
+                                Введите фактические показатели вашего приложения из Play Console, чтобы проверить прохождение официальных и внутренних «желтых» (-30%) порогов.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 text-xs">
+                            <div>
+                                <label for="vitCrash" class="block font-semibold text-ink mb-1">Crash rate (% DAU)</label>
+                                <input type="number" id="vitCrash" step="0.01" min="0" max="20" value="0.62" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-1.5 font-mono text-ink">
+                            </div>
+                            <div>
+                                <label for="vitAnr" class="block font-semibold text-ink mb-1">ANR rate (% DAU)</label>
+                                <input type="number" id="vitAnr" step="0.01" min="0" max="20" value="0.28" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-1.5 font-mono text-ink">
+                            </div>
+                            <div>
+                                <label for="vitWake" class="block font-semibold text-ink mb-1">Wake Locks (% сессий)</label>
+                                <input type="number" id="vitWake" step="0.1" min="0" max="50" value="2.4" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-1.5 font-mono text-ink">
+                            </div>
+                            <div>
+                                <label for="vitDex" class="block font-semibold text-ink mb-1">Сжатие DEX R8 (%)</label>
+                                <input type="number" id="vitDex" step="1" min="0" max="80" value="32" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-1.5 font-mono text-ink">
+                            </div>
+                            <div>
+                                <label for="vitType" class="block font-semibold text-ink mb-1">Тип продукта</label>
+                                <select id="vitType" class="w-full rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-ink">
+                                    <option value="app" selected="">Приложение (App)</option>
+                                    <option value="game">Игра (Game)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="vitRam" class="block font-semibold text-ink mb-1">Пик RAM на 6 GB устр. (GB)</label>
+                                <input type="number" id="vitRam" step="0.05" min="0.1" max="6" value="1.05" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-1.5 font-mono text-ink">
+                            </div>
+                        </div>
+
+                        <div id="vitalsAuditResult" class="space-y-2 bg-white p-4 rounded-xl border border-stone-200 text-xs"><div class="flex justify-between items-center py-1 border-b border-stone-100"><span>Crash rate (0.62% / порог 1.09%):</span><span class="font-bold text-sage">✅ Норма</span></div><div class="flex justify-between items-center py-1 border-b border-stone-100"><span>ANR rate (0.28% / порог 0.47%):</span><span class="font-bold text-sage">✅ Норма</span></div><div class="flex justify-between items-center py-1 border-b border-stone-100"><span>Wake Locks (2.4% / порог 5.0%):</span><span class="font-bold text-sage">✅ Норма</span></div><div class="flex justify-between items-center py-1 border-b border-stone-100"><span>Память 6 GB RAM (1.05 GB / порог 1.25 GB):</span><span class="font-bold text-sage">✅ Норма</span></div><div class="flex justify-between items-center pt-1"><span>Сжатие DEX R8 (32% / мин. 25%):</span><span class="font-bold text-sage">✅ Норма (≥25%)</span></div></div>
+
+                        <div class="p-3 rounded-lg bg-sand/70 border border-stone-200 text-xs text-slatewarm">
+                            <strong>Механика Emerging Issues [Ур. A]:</strong> Если сбой или ANR затрагивает устройства более 7 дней подряд, Play Console выдает предупреждение — у команды есть <strong>21 день буфера</strong> на выпуск фикса до полного заполнения 28-дневного окна оценки. Проблемные редкие модели (&gt;8% per-device) можно изолировать через <em>Device Exclusion Rules</em>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-aso" class="scroll-mt-28 space-y-5">
+            <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-navy">Раздел 4 • Индексация, конверсия (CRO) и LiveOps</span>
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-emerald-50 text-sage border border-emerald-200">Уровень A / B</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-ink mb-2">
+                    ASO-метаданные, инспектор политик Google Play и инструменты CRO
+                </h2>
+                <p class="text-sm text-slatewarm leading-relaxed mb-6">
+                    В Google Play нет скрытого поля Keywords: поисковый индекс строится на открытых метаданных, тегах и отзывах. Первичная переиндексация Short Description занимает <strong>24–48 часов</strong> (без нового билда), но полная перестройка поисковых позиций требует <strong>2–3 недели</strong>. Проверьте свои метаданные в интерактивном ASO-линтере ниже.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
+                    <div class="lg:col-span-6 space-y-3">
+                        <h3 class="text-sm sm:text-base font-bold text-ink">Иерархия индексируемых полей и лимиты</h3>
+                        <div class="space-y-2.5 text-xs">
+                            <div class="p-3.5 rounded-xl bg-alabaster border border-stone-200">
+                                <div class="flex justify-between font-bold text-ink">
+                                    <span>1. App Title (Название)</span>
+                                    <span class="font-mono text-navy">30 символов • Вес: Макс.</span>
+                                </div>
+                                <p class="text-slatewarm mt-1">Главный ключ сразу после бренда. Запрещены эмодзи, ALL CAPS (если не бренд), знаки «#1», «Лучшее», «Бесплатно».</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-alabaster border border-stone-200">
+                                <div class="flex justify-between font-bold text-ink">
+                                    <span>2. Short Description</span>
+                                    <span class="font-mono text-navy">80 символов • Вес: Высокий</span>
+                                </div>
+                                <p class="text-slatewarm mt-1">Видно до раскрытия карточки; влияет на CTR и CVR. Не дублируйте ключи из Title; выносите главную ценность в начало.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-alabaster border border-stone-200">
+                                <div class="flex justify-between font-bold text-ink">
+                                    <span>3. Full Description</span>
+                                    <span class="font-mono text-navy">4 000 символов • NLP-анализ</span>
+                                </div>
+                                <p class="text-slatewarm mt-1">Анализируется NLP-моделями (близкими к Cloud Natural Language API) для определения сущностей. Keyword stuffing ведет к пессимизации.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-alabaster border border-stone-200">
+                                <div class="flex justify-between font-bold text-ink">
+                                    <span>4. Package Name, Tags &amp; Reviews</span>
+                                    <span class="font-mono text-navy">До 5 тегов • Кластеризация</span>
+                                </div>
+                                <p class="text-slatewarm mt-1"><code>com.brand.keyword</code> неизменяем после релиза. До 5 тегов определяют peer-group для сравнения Vitals и Retention. Из отзывов извлекаются ключевые фразы и тональность.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 bg-alabaster rounded-xl border border-stone-200 p-4 sm:p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm sm:text-base font-bold text-ink">Живой ASO-линтер и проверка политик</h3>
+                            <span class="text-xs font-semibold text-sage">Metadata Policy</span>
+                        </div>
+                        <div class="space-y-3 text-xs">
+                            <div>
+                                <div class="flex justify-between font-semibold mb-1">
+                                    <label for="asoTitleInput">App Title (макс. 30)</label>
+                                    <span id="asoTitleCount" class="font-mono text-sage">29 / 30</span>
+                                </div>
+                                <input type="text" id="asoTitleInput" value="NovaAI: Редактор фото и видео" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-ink">
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-semibold mb-1">
+                                    <label for="asoShortInput">Short Description (макс. 80)</label>
+                                    <span id="asoShortCount" class="font-mono text-sage">71 / 80</span>
+                                </div>
+                                <input type="text" id="asoShortInput" value="Улучшайте качество снимков, удаляйте фон и создавайте аватары за 1 клик" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-ink">
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-semibold mb-1">
+                                    <label for="asoFullInput">Фрагмент Full Description (макс. 4 000)</label>
+                                    <span id="asoFullCount" class="font-mono text-sage">216 / 4000</span>
+                                </div>
+                                <textarea id="asoFullInput" rows="3" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-ink">NovaAI помогает обрабатывать фотографии и видео с помощью нейросетей прямо на смартфоне. Повышайте резкость портретов, убирайте лишние объекты с фона и экспортируйте результат в высоком разрешении без потери деталей.</textarea>
+                            </div>
+                        </div>
+                        <div id="asoLintOutput" class="bg-white rounded-xl border border-stone-200 p-3.5 text-xs space-y-1.5"><div class="font-bold text-red-800 mb-1">Требуется корректировка метаданных:</div><div class="text-red-800">⚠️ Обнаружены запрещенные стоп-слова («#1», «лучшее», «бесплатно», «скидка») — нарушение Metadata Policy.</div></div>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-stone-200">
+                    <div class="flex flex-wrap gap-2 mb-4" id="croSubTabs">
+                        <button type="button" data-cro="experiments" class="cro-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-navy text-white transition">
+                            🧪 Store Listing Experiments (A/B)
+                        </button>
+                        <button type="button" data-cro="csl" class="cro-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sand text-ink hover:bg-stone-200 transition">
+                            🎯 Custom Store Listings (до 50 CSL)
+                        </button>
+                        <button type="button" data-cro="liveops" class="cro-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sand text-ink hover:bg-stone-200 transition">
+                            📣 Promotional Content (LiveOps)
+                        </button>
+                        <button type="button" data-cro="indie" class="cro-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sand text-ink hover:bg-stone-200 transition">
+                            🌟 Фичеринг для инди и AI-стартапов
+                        </button>
+                    </div>
+                    <div id="croPanel" class="bg-alabaster rounded-xl border border-stone-200 p-4 sm:p-5 text-xs sm:text-sm text-ink leading-relaxed"><h4 class="font-bold text-ink mb-2">🧪 Store Listing Experiments (Бесплатные A/B-тесты в Play Console) [Уровень A]</h4><p class="text-slatewarm mb-2">Позволяют тестировать иконку, скриншоты, feature graphic, видео, короткое и полное описания на реальном трафике стора.</p><ul class="space-y-1.5 text-xs"><li><strong>Лимит параллельности:</strong> 1 дефолтный графический эксперимент ИЛИ до 5 локализованных экспериментов одновременно.</li><li><strong>Сроки:</strong> минимальный рекомендуемый срок — <strong>7 дней</strong> (учет будней и выходных); жесткий лимит автоостановки — <strong>6 месяцев</strong>.</li><li><strong>Метрики цели:</strong> уникальные клики на установку, на открытие или на предрегистрацию при заданном доверительном интервале и MDE.</li></ul></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-economy" class="scroll-mt-28 space-y-5">
+            <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-navy">Раздел 5 • Экономика, реформа 2026 и защита экосистемы</span>
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-emerald-50 text-sage border border-emerald-200">Уровень A / B</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-ink mb-2">
+                    Реформа комиссий (июнь 2026), уроки Epic v. Google, правило 12/14 и Play Integrity
+                </h2>
+                <p class="text-sm text-slatewarm leading-relaxed mb-6">
+                    С <strong>30 июня 2026 года</strong> на рынках США, Великобритании и ЕС действует разделенная структура комиссий: <strong>10% Service Fee + 5% Google Play Billing Fee</strong>. Смоделируйте чистую выручку при разных сценариях оплаты и изучите регуляторные правила допуска в стор.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-8">
+                    <div class="lg:col-span-5 bg-alabaster rounded-xl border border-stone-200 p-4 sm:p-5 space-y-3.5 text-xs">
+                        <h3 class="text-sm sm:text-base font-bold text-ink">Калькулятор комиссий Google Play (2026)</h3>
+                        <div>
+                            <label for="feeGrossInput" class="block font-semibold text-ink mb-1">Валовая выручка в месяц ($ USD)</label>
+                            <input type="number" id="feeGrossInput" min="100" max="5000000" step="500" value="25000" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 font-mono text-ink">
+                        </div>
+                        <div>
+                            <label for="feeProductType" class="block font-semibold text-ink mb-1">Модель монетизации</label>
+                            <select id="feeProductType" class="w-full rounded-lg border border-stone-300 bg-white px-2.5 py-2 text-ink">
+                                <option value="sub" selected="">Автопродлеваемые подписки (10% service + 5% billing)</option>
+                                <option value="iap_small">Разовые IAP (выручка ≤ $1M/год: 10% + 5% льгота)</option>
+                                <option value="iap_large">Разовые IAP (выручка &gt; $1M/год: 20% service + 5% billing)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-semibold mb-1">
+                                <label for="feeConvDrop">Падение конверсии на внешнем чекауте</label>
+                                <span id="feeConvDropVal" class="font-mono text-copper">-8%</span>
+                            </div>
+                            <input type="range" id="feeConvDrop" min="0" max="35" value="8" class="w-full">
+                            <p class="text-[11px] text-slatewarm mt-1">Переход на внешний эквайринг (~3.2%) экономит ~1.8% комиссии, но окупается только если падение конверсии чекаута меньше экономии.</p>
+                        </div>
+                        <div id="feeVerdictBox" class="p-3.5 rounded-xl bg-white border border-stone-200 text-xs leading-relaxed"><div class="font-bold text-sage mb-1">Выгоднее Google Play Billing (+$1&nbsp;286/мес)</div><p class="text-slatewarm">При падении конверсии на 8% экономия ~1.8% на эквайринге не перекрывает потерю покупателей вне 1-клик оплаты. Оптимально оставить Google Play Billing.</p></div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-alabaster rounded-xl border border-stone-200 p-4 sm:p-5">
+                        <h3 class="text-sm sm:text-base font-bold text-ink mb-1">
+                            Сравнение чистой выручки разработчика по платежным сценариям
+                        </h3>
+                        <p class="text-xs text-slatewarm mb-4">
+                            Учитывает комиссию за сервисы платформы (Service Fee), биллинг/эквайринг (5% в Google Billing или ~3.2% во внешнем эквайринге) и потери от снижения конверсии вне 1-клик оплаты Google.
+                        </p>
+                        <div class="chart-container">
+                            <canvas id="feeComparisonChart" width="1093" height="595" style="display: block; box-sizing: border-box; height: 340px; width: 624px;"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-6 border-t border-stone-200 text-xs">
+                    <div class="p-4 rounded-xl bg-alabaster border border-stone-200 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-sm text-ink">⚖️ Epic Games v. Google</span>
+                            <span class="text-[11px] font-semibold text-sage">Ур. A</span>
+                        </div>
+                        <p class="text-slatewarm leading-relaxed">
+                            Вердикт присяжных (дек. 2023), предписание от 07.10.2024 и подтверждение 9-м апелляционным судом (31.07.2025) вскрыли соглашения RSA с OEM (Samsung), <em>Project Banyan</em> и <em>Project Hug</em>.
+                        </p>
+                        <p class="text-ink leading-relaxed">
+                            <strong>Вывод для AI-инди:</strong> в США снят запрет на информирование о внешних ценах. Оптимальна гибридная модель: Google Billing для массовых мобильных подписок + Web-подписки для Pro/B2B-тарифов.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-alabaster border border-stone-200 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-sm text-ink">🧪 Правило 12/14 и антифрод</span>
+                            <span class="text-[11px] font-semibold text-sage">Ур. A / B</span>
+                        </div>
+                        <p class="text-slatewarm leading-relaxed">
+                            Личные аккаунты (созданные после 13.11.2023) обязаны провести закрытое тестирование: минимум <strong>12 тестировщиков</strong> непрерывно <strong>14 дней подряд</strong> (обновлено с 20 чел. 11.12.2024). Аккаунт организации (D-U-N-S) освобожден от 12/14.
+                        </p>
+                        <p class="text-ink leading-relaxed">
+                            <strong>Риск «серых» схем:</strong> фермы тестировщиков, мотивированные установки и накрутка отзывов вызывают каскадный бан связанных аккаунтов (Associated Account Termination).
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-alabaster border border-stone-200 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-sm text-ink">🛡️ Play Integrity API (2026)</span>
+                            <span class="text-[11px] font-semibold text-sage">Ур. A</span>
+                        </div>
+                        <p class="text-slatewarm leading-relaxed">
+                            Защита AI-бэкенда от ботов, эмуляторов и абуза бесплатных LLM-токенов: <code>MEETS_DEVICE_INTEGRITY</code>, аппаратный <code>MEETS_STRONG_INTEGRITY</code> и <code>GET_LICENSED</code>.
+                        </p>
+                        <p class="text-ink leading-relaxed">
+                            <strong>Новинка deviceRecall (beta):</strong> фиксирует злоупотребления (абуз триалов) на уровне устройства <strong>даже после переустановки приложения или сброса до заводских настроек</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-framework" class="scroll-mt-28 space-y-5">
+            <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-navy">Раздел 6 • Операционный план, открытые вопросы и источники</span>
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sand text-navy border border-stone-300">Практикум &amp; Библиография</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-ink mb-2">
+                    Четырехуровневая пирамида этичного роста и верифицированные первоисточники
+                </h2>
+                <p class="text-sm text-slatewarm leading-relaxed mb-6">
+                    Каждый верхний слой масштабирования в Google Play дает устойчивую отдачу только при надежности нижних слоев. Отмечайте выполненные шаги в интерактивном чек-листе готовности продукта, изучите честный реестр открытых вопросов и воспользуйтесь поиском по 20 первоисточникам.
+                </p>
+
+                <div class="mb-8">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h3 class="text-base font-bold text-ink">Чек-лист готовности продукта (4 уровня пирамиды)</h3>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-slatewarm">Прогресс готовности:</span>
+                            <span id="checklistProgress" class="text-xs font-bold px-2.5 py-1 rounded-full bg-navy text-white">0 / 12</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs" id="growthChecklist">
+                        <div class="p-4 rounded-xl bg-alabaster border border-stone-200 space-y-2.5">
+                            <div class="font-bold text-sm text-navy">Уровень 1 • Инженерный фундамент</div>
+                            <label class="flex items-start gap-2.5 cursor-pointer">
+                                <input type="checkbox" class="growth-chk mt-0.5 accent-navy">
+                                <span>Подключен <strong>Play Developer Reporting API</strong> с внутренними желтыми порогами -30% (Crash &lt;0.70%, ANR &lt;0.30%, Wake Locks &lt;3.0%).</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 cursor-pointer">
+                                <input type="checkbox" class="growth-chk mt-0.5 accent-navy">
+                                <span>Включен <strong>R8 / ProGuard</strong>: подтверждено сжатие DEX ≥ 25% и минимизирован размер AAB.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 cursor-pointer">
+                                <input type="checkbox" class="growth-chk mt-0.5 accent-navy">
+                                <span>Интегрирован <strong>Play Integrity API + deviceRecall</strong> для защиты AI-квот от мультиаккаунтинга.</span>
+                            </label>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-alabaster border border-stone-200 space-y-2.5">
+                            <div class="font-bold text-sm text-navy">Уровень 2 • Удержание и петля оценок</div>
+                            <label class="flex items-start gap-2.5 cursor-pointer">
+                                <input type="checkbox" class="growth-chk mt-0.5 accent-navy">
+                                <span>Оптимизированы первые 3 минуты онбординга (Time-to-Value) для снижения <strong>7-дневного Uninstall Rate</strong>.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 cursor-pointer">
+                                <input type="checkbox" class="growth-chk mt-0.5 accent-navy">
+                                <span><strong>In-App Review API</strong> перенесен с 1-й на <strong>3–5-ю сессию</strong> строго после успешного момента ценности.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 cursor-pointer">
+                                <input type="checkbox" class="growth-chk mt-0.5 accent-navy">
+                                <span>Настроен мониторинг тональности отзывов и ответы на негатив в течение 24–48 часов.</span>
+                            </label>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-alabaster border border-stone-200 space-y-2.5">
+                            <div class="font-bold text-sm text-navy">Уровень 3 • Семантика, локализация и CRO</div>
+                            <label class="flex items-start gap-2.5 cursor-pointer">
+                                <input type="checkbox" class="growth-chk mt-0.5 accent-navy">
+                                <span>Title (30 симв.) и Short Description (80 симв.) заполнены без переспама и дублирования ключей.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 cursor-pointer">
+                                <input type="checkbox" class="growth-chk mt-0.5 accent-navy">
+                                <span>Full Description (2 500–3 500 симв.) проверен через <strong>Google Cloud Natural Language API</strong> на чистоту сущностей.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 cursor-pointer">
+                                <input type="checkbox" class="growth-chk mt-0.5 accent-navy">
+                                <span>Запущены <strong>Store Listing Experiments</strong> (от 7–14 дней) и созданы <strong>Custom Store Listings</strong> для топ-5 стран.</span>
+                            </label>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-alabaster border border-stone-200 space-y-2.5">
+                            <div class="font-bold text-sm text-navy">Уровень 4 • Sustained Velocity и ритм релизов</div>
+                            <label class="flex items-start gap-2.5 cursor-pointer">
+                                <input type="checkbox" class="growth-chk mt-0.5 accent-navy">
+                                <span>Исключены резкие «бусты»; настроен ровный приток целевых пользователей (UAC на ценность, SEO, контент).</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 cursor-pointer">
+                                <input type="checkbox" class="growth-chk mt-0.5 accent-navy">
+                                <span>Поддерживается ритм содержательных обновлений каждые <strong>4–6 недель</strong> (+8–15% к позициям).</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 cursor-pointer">
+                                <input type="checkbox" class="growth-chk mt-0.5 accent-navy">
+                                <span>При рейтинге ≥ 4.3 и чистых Vitals подана заявка в <strong>Apps Innovation Corner / Indie Games Corner</strong> или запущен Promotional Content.</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-ev="C" class="ev-card mb-8 p-4 sm:p-5 rounded-xl bg-amber-50/50 border border-amber-200">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-sm sm:text-base font-bold text-ink">
+                            Реестр открытых вопросов и зон неопределенности [Уровень C]
+                        </h3>
+                        <span class="text-xs font-semibold text-copper">Честный научный аудит</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="border-b border-amber-200 text-ink">
+                                    <th class="py-2 pr-3 font-bold">Область вопроса</th>
+                                    <th class="py-2 pr-3 font-bold">Суть неопределенности</th>
+                                    <th class="py-2 font-bold">Как проверять на практике</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-amber-200/60 text-ink">
+                                <tr>
+                                    <td class="py-2 pr-3 font-semibold">Точные веса нейросети по категориям</td>
+                                    <td class="py-2 pr-3 text-slatewarm">Веса нелинейны и переобучаются; в играх вес удержания и выручки выше, чем в утилитах.</td>
+                                    <td class="py-2">Регрессионный анализ на портфеле из 20+ приложений через Play Reporting API.</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 pr-3 font-semibold">Прямое влияние ARPU/LTV на органику</td>
+                                    <td class="py-2 pr-3 text-slatewarm">Google не подтверждает прямой буст поиска за комиссии, но в Multi-Task моделях платящие пользователи коррелируют с качеством.</td>
+                                    <td class="py-2">Замерять корреляцию роста IAP/подписок с долей Explore при неизменном D7 retention.</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 pr-3 font-semibold">Влияние веб-ссылок (Backlinks)</td>
+                                    <td class="py-2 pr-3 text-slatewarm">Ссылки поднимают страницу в Google Web Search, но их прямой вес внутри мобильного Play Store спорен.</td>
+                                    <td class="py-2">Изолированные тесты PR-кампаний с замером позиций в Search без правки метаданных.</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 pr-3 font-semibold">Порог keyword stuffing в Full Description</td>
+                                    <td class="py-2 pr-3 text-slatewarm">Точный процент плотности ключей, запускающий пессимизацию NLP-классификатора, не раскрыт.</td>
+                                    <td class="py-2">Держать естественный текст: 2–3 вхождения ключевой фразы на 2 500–3 500 знаков.</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 pr-3 font-semibold">Глобальный график новых комиссий (2027)</td>
+                                    <td class="py-2 pr-3 text-slatewarm">Даты развертывания 10% Web-to-App service fee вне США, UK и ЕС уточняются поэтапно.</td>
+                                    <td class="py-2">Ежемесячный аудит Android Developers Blog и тарифных карт Play Console.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-stone-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="text-base font-bold text-ink">Библиография и верифицированные первоисточники (20)</h3>
+                            <p class="text-xs text-slatewarm">Официальная документация Google, статьи Google Research, материалы суда и ASO-лабораторий</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="search" id="bibSearchInput" placeholder="Поиск по источникам..." class="text-xs rounded-lg border border-stone-300 bg-alabaster px-3 py-1.5 text-ink focus:outline-none focus:border-navy">
+                            <select id="bibCategoryFilter" aria-label="Категория источника" class="text-xs rounded-lg border border-stone-300 bg-alabaster px-2.5 py-1.5 text-ink">
+                                <option value="all">Все категории</option>
+                                <option value="docs">Документация Google [A]</option>
+                                <option value="research">Google Research [A]</option>
+                                <option value="legal">Судебные материалы [A]</option>
+                                <option value="industry">ASO-лаборатории [B]</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="bibliographyList" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"><div class="p-3.5 rounded-xl bg-alabaster border border-stone-200 flex flex-col justify-between gap-2"><div><div class="flex items-start justify-between gap-2 mb-1"><span class="font-bold text-ink">1. App Discovery and Ranking — Play Console Help</span><span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border bg-emerald-50 text-sage border-emerald-200">Ур. A</span></div><p class="text-slatewarm leading-relaxed">Официальные принципы релевантности, намерений, качества и персонализации выдачи.</p></div><a href="https://support.google.com/googleplay/android-developer/answer/9958766?hl=en" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold hover:underline break-all">Открыть источник ↗</a></div><div class="p-3.5 rounded-xl bg-alabaster border border-stone-200 flex flex-col justify-between gap-2"><div><div class="flex items-start justify-between gap-2 mb-1"><span class="font-bold text-ink">2. Android Vitals — Android Developers</span><span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border bg-emerald-50 text-sage border-emerald-200">Ур. A</span></div><p class="text-slatewarm leading-relaxed">Спецификация Core Vitals и порогов плохого поведения (Crash, ANR, Wake Locks, Memory, DEX).</p></div><a href="https://developer.android.com/google/play/vitals" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold hover:underline break-all">Открыть источник ↗</a></div><div class="p-3.5 rounded-xl bg-alabaster border border-stone-200 flex flex-col justify-between gap-2"><div><div class="flex items-start justify-between gap-2 mb-1"><span class="font-bold text-ink">3. Monitor your app technical quality with Android vitals</span><span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border bg-emerald-50 text-sage border-emerald-200">Ур. A</span></div><p class="text-slatewarm leading-relaxed">Методика расчета DAU, 28-дневного окна, Emerging Issues и Low Memory Kills.</p></div><a href="https://support.google.com/googleplay/android-developer/answer/9844486?hl=en" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold hover:underline break-all">Открыть источник ↗</a></div><div class="p-3.5 rounded-xl bg-alabaster border border-stone-200 flex flex-col justify-between gap-2"><div><div class="flex items-start justify-between gap-2 mb-1"><span class="font-bold text-ink">4. Raising the bar on battery performance (Nov 2025)</span><span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border bg-emerald-50 text-sage border-emerald-200">Ур. A</span></div><p class="text-slatewarm leading-relaxed">Введение порога excessive partial wake locks (&gt;2 ч / 5% сессий) с 1 марта 2026 года.</p></div><a href="https://android-developers.googleblog.com/2025/11/raising-bar-on-battery-performance.html" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold hover:underline break-all">Открыть источник ↗</a></div><div class="p-3.5 rounded-xl bg-alabaster border border-stone-200 flex flex-col justify-between gap-2"><div><div class="flex items-start justify-between gap-2 mb-1"><span class="font-bold text-ink">5. Best practices for your store listing — Play Console Help</span><span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border bg-emerald-50 text-sage border-emerald-200">Ур. A</span></div><p class="text-slatewarm leading-relaxed">Официальные лимиты метаданных (30 / 80 / 4 000 знаков) и правила Metadata Policy.</p></div><a href="https://support.google.com/googleplay/android-developer/answer/13393723?hl=en" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold hover:underline break-all">Открыть источник ↗</a></div><div class="p-3.5 rounded-xl bg-alabaster border border-stone-200 flex flex-col justify-between gap-2"><div><div class="flex items-start justify-between gap-2 mb-1"><span class="font-bold text-ink">6. Run A/B tests on your store listing — Play Console Help</span><span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border bg-emerald-50 text-sage border-emerald-200">Ур. A</span></div><p class="text-slatewarm leading-relaxed">Правила Store Listing Experiments и автоостановки экспериментов через 6 месяцев.</p></div><a href="https://support.google.com/googleplay/android-developer/answer/12053285?hl=en" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold hover:underline break-all">Открыть источник ↗</a></div><div class="p-3.5 rounded-xl bg-alabaster border border-stone-200 flex flex-col justify-between gap-2"><div><div class="flex items-start justify-between gap-2 mb-1"><span class="font-bold text-ink">7. Evaluate your promotional content performance</span><span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border bg-emerald-50 text-sage border-emerald-200">Ур. A</span></div><p class="text-slatewarm leading-relaxed">Методика расчета Featuring Uplift при 95% доверительном интервале.</p></div><a href="https://support.google.com/googleplay/android-developer/answer/12932124?hl=en" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold hover:underline break-all">Открыть источник ↗</a></div><div class="p-3.5 rounded-xl bg-alabaster border border-stone-200 flex flex-col justify-between gap-2"><div><div class="flex items-start justify-between gap-2 mb-1"><span class="font-bold text-ink">8. App testing requirements for new personal accounts</span><span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border bg-emerald-50 text-sage border-emerald-200">Ур. A</span></div><p class="text-slatewarm leading-relaxed">Официальное правило 12 тестировщиков / 14 непрерывных дней для личных аккаунтов.</p></div><a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold hover:underline break-all">Открыть источник ↗</a></div><div class="p-3.5 rounded-xl bg-alabaster border border-stone-200 flex flex-col justify-between gap-2"><div><div class="flex items-start justify-between gap-2 mb-1"><span class="font-bold text-ink">9. Protect your growth with the Play Integrity API (Nov 2025)</span><span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border bg-emerald-50 text-sage border-emerald-200">Ур. A</span></div><p class="text-slatewarm leading-relaxed">Аппаратная защита, deviceRecall и встроенные диалоги восстановления.</p></div><a href="https://developer.android.com/blog/posts/stronger-threat-detection-simpler-integration-protect-your-growth-with-the-play-integrity-api" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold hover:underline break-all">Открыть источник ↗</a></div><div class="p-3.5 rounded-xl bg-alabaster border border-stone-200 flex flex-col justify-between gap-2"><div><div class="flex items-start justify-between gap-2 mb-1"><span class="font-bold text-ink">10. Cheng H.-T. et al. — Wide &amp; Deep Learning (arXiv:1606.07792)</span><span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border bg-emerald-50 text-sage border-emerald-200">Ур. A</span></div><p class="text-slatewarm leading-relaxed">Продакшен-архитектура рекомендаций Google Play (&gt;10M оценок/сек за ~14 мс).</p></div><a href="https://arxiv.org/abs/1606.07792" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold hover:underline break-all">Открыть источник ↗</a></div><div class="p-3.5 rounded-xl bg-alabaster border border-stone-200 flex flex-col justify-between gap-2"><div><div class="flex items-start justify-between gap-2 mb-1"><span class="font-bold text-ink">11. Yang J. et al. — Mixed Negative Sampling (Google Research)</span><span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border bg-emerald-50 text-sage border-emerald-200">Ур. A</span></div><p class="text-slatewarm leading-relaxed">Обучение двухбашенных нейросетей (Two-Tower) на этапе Retrieval в Google Play.</p></div><a href="https://research.google/pubs/mixed-negative-sampling-for-learning-two-tower-neural-networks-in-recommendations/" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold hover:underline break-all">Открыть источник ↗</a></div><div class="p-3.5 rounded-xl bg-alabaster border border-stone-200 flex flex-col justify-between gap-2"><div><div class="flex items-start justify-between gap-2 mb-1"><span class="font-bold text-ink">12. US Court of Appeals 9th Circuit — Epic Games v. Google (2025)</span><span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border bg-emerald-50 text-sage border-emerald-200">Ур. A</span></div><p class="text-slatewarm leading-relaxed">Постановление апелляционного суда, подтверждающее предписание об открытии экосистемы.</p></div><a href="https://cdn.ca9.uscourts.gov/datastore/opinions/2025/07/31/24-6256.pdf" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold hover:underline break-all">Открыть источник ↗</a></div><div class="p-3.5 rounded-xl bg-alabaster border border-stone-200 flex flex-col justify-between gap-2"><div><div class="flex items-start justify-between gap-2 mb-1"><span class="font-bold text-ink">13. Epic Games v. Google &amp; Samsung — Project Banyan Disclosure</span><span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border bg-emerald-50 text-sage border-emerald-200">Ур. A</span></div><p class="text-slatewarm leading-relaxed">Раскрытие деталей Project Banyan и соглашений о разделе выручки (RSA) с OEM.</p></div><a href="https://assets.bwbx.io/documents/users/iqjWHBFdfxIU/rxMyYVb99IDE/v0" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold hover:underline break-all">Открыть источник ↗</a></div><div class="p-3.5 rounded-xl bg-alabaster border border-stone-200 flex flex-col justify-between gap-2"><div><div class="flex items-start justify-between gap-2 mb-1"><span class="font-bold text-ink">14. AppTweak — Top Google Play Ranking Factors &amp; ASO Report</span><span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border bg-sand text-navy border-stone-300">Ур. B</span></div><p class="text-slatewarm leading-relaxed">Бенчмарки фичеринга (96% приложений ≥4.0 ★, пик 4.2–4.6 ★) и факторов ранжирования.</p></div><a href="https://www.apptweak.com/en/aso-blog/google-play-ranking-factors" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold hover:underline break-all">Открыть источник ↗</a></div><div class="p-3.5 rounded-xl bg-alabaster border border-stone-200 flex flex-col justify-between gap-2"><div><div class="flex items-start justify-between gap-2 mb-1"><span class="font-bold text-ink">15. Vmobify (May 2026) — Google Play Algorithm 2026</span><span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border bg-sand text-navy border-stone-300">Ур. B</span></div><p class="text-slatewarm leading-relaxed">Полевые тесты Velocity Decay Penalty, Uninstall Rate, частоты обновлений и In-App Review.</p></div><a href="https://vmobify.com/blog/google-play-algorithm-2026" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold hover:underline break-all">Открыть источник ↗</a></div><div class="p-3.5 rounded-xl bg-alabaster border border-stone-200 flex flex-col justify-between gap-2"><div><div class="flex items-start justify-between gap-2 mb-1"><span class="font-bold text-ink">16. ASOMobile (2026) — Google Play Promotional Content</span><span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border bg-sand text-navy border-stone-300">Ур. B</span></div><p class="text-slatewarm leading-relaxed">Критерии Premium Growth Tools, правила акций (≥10%) и безопасные зоны графики.</p></div><a href="https://asomobile.net/en/blog/google-play-promotional-content-2026/" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold hover:underline break-all">Открыть источник ↗</a></div><div class="p-3.5 rounded-xl bg-alabaster border border-stone-200 flex flex-col justify-between gap-2"><div><div class="flex items-start justify-between gap-2 mb-1"><span class="font-bold text-ink">17. BlueThrone (2026) — Google Play New Fees (2026)</span><span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border bg-sand text-navy border-stone-300">Ур. B</span></div><p class="text-slatewarm leading-relaxed">Финансовый разбор реформы комиссий (10% service + 5% billing) от 30 июня 2026 года.</p></div><a href="https://bluethrone.io/blog/google-play-fees-2026" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold hover:underline break-all">Открыть источник ↗</a></div><div class="p-3.5 rounded-xl bg-alabaster border border-stone-200 flex flex-col justify-between gap-2"><div><div class="flex items-start justify-between gap-2 mb-1"><span class="font-bold text-ink">18. MobileAction (Dec 2025) — Store Listing Experiments</span><span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border bg-sand text-navy border-stone-300">Ур. B</span></div><p class="text-slatewarm leading-relaxed">Методология проведения A/B-тестов графики и описаний в Google Play.</p></div><a href="https://www.mobileaction.co/blog/google-play-store-listing-experiments/" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold hover:underline break-all">Открыть источник ↗</a></div><div class="p-3.5 rounded-xl bg-alabaster border border-stone-200 flex flex-col justify-between gap-2"><div><div class="flex items-start justify-between gap-2 mb-1"><span class="font-bold text-ink">19. SplitMetrics — ASO on App Store and Google Play</span><span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border bg-sand text-navy border-stone-300">Ур. B</span></div><p class="text-slatewarm leading-relaxed">Сравнение лага индексации (2–3 недели) и NLP-подхода к полному описанию.</p></div><a href="https://splitmetrics.com/blog/how-to-run-app-store-optimization-on-the-app-store-and-google-play-main-differences-and-tips/" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold hover:underline break-all">Открыть источник ↗</a></div><div class="p-3.5 rounded-xl bg-alabaster border border-stone-200 flex flex-col justify-between gap-2"><div><div class="flex items-start justify-between gap-2 mb-1"><span class="font-bold text-ink">20. AppInstitute (Dec 2026) — Closed Testing: 12 Testers / 14 Days</span><span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border bg-sand text-navy border-stone-300">Ур. B</span></div><p class="text-slatewarm leading-relaxed">Детальный разбор правил и сроков проверки закрытого тестирования.</p></div><a href="https://appinstitute.com/google-play-closed-testing-12-testers/" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold hover:underline break-all">Открыть источник ↗</a></div></div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+<footer class="border-t border-stone-200 bg-sand/60 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slatewarm">
+            <div>
+                <strong>Google Play Market Deep Research (2026)</strong> — аналитическое руководство для этичного развития продуктов и AI инди-разработчиков.
+            </div>
+            <div>
+                Все данные верифицированы по открытым публикациям Google, судебным документам и отраслевым исследованиям.
+            </div>
+        </div>
+    </footer>
 </div>
-
-<nav class="kb-toc" aria-label="Guide sections">
-  <a href="#kb-s1" data-i18n="kbToc1">Surfaces &amp; ML</a>
-  <a href="#kb-s2" data-i18n="kbToc2">Formula &amp; simulator</a>
-  <a href="#kb-s3" data-i18n="kbToc3">Android Vitals 2026</a>
-  <a href="#kb-s4" data-i18n="kbToc4">ASO, CRO &amp; listings</a>
-  <a href="#kb-s5" data-i18n="kbToc5">Economics &amp; access</a>
-  <a href="#kb-s6" data-i18n="kbToc6">Framework &amp; sources</a>
-</nav>
-
-<div class="kb-stats" data-evidence="ab">
-  <div class="kb-stat"><b>&gt;10M/s · 14 ms</b><span>ML scoring · Wide &amp; Deep [A]</span></div>
-  <div class="kb-stat"><b>1.09% / 0.47%</b><span>Crash / ANR on DAU + wake locks [A]</span></div>
-  <div class="kb-stat"><b>96% ≥ 4.0 ★</b><span>Featuring distribution peak 4.2–4.6 [B]</span></div>
-  <div class="kb-stat"><b>10% + 5%</b><span>Service + Billing from 30.06.2026 [A]</span></div>
-</div>
-
-<article class="kb-section" id="kb-s1" data-evidence="ab">
-  <p class="kb-level ab"><i></i>Уровень A / B</p>
-  <h2>Поверхности обнаружения и ML-конвейер</h2>
-  <p class="kb-lead">Google Play обслуживает 190+ стран не как единый список, а как систему четырёх специализированных поверхностей. Перед ML срабатывает жёсткая фильтрация: страна, возрастной рейтинг, совместимость устройства и персональный граф активности.</p>
-  <div class="kb-cards">
-    <div class="kb-card"><h3>1. Search</h3><p>Explicit intent: брендовые и широкие функциональные запросы. При узком запросе 55–70% веса — точное совпадение метаданных; при широком — CVR, retention и свежесть отзывов.</p></div>
-    <div class="kb-card"><h3>2. Explore / Browse</h3><p>Implicit intent: «Для вас», похожие приложения, подборки и Editors' Choice. Здесь сильнее удержание и вовлечённость.</p></div>
-    <div class="kb-card"><h3>3. Top Charts</h3><p>Velocity &amp; Grossing: топ бесплатных/платных и бестселлеры. Чувствителен к скорости установок и выручке.</p></div>
-    <div class="kb-card"><h3>4. Promotional Content</h3><p>LiveOps и re-engagement: события, акции, крупные обновления и системные виджеты.</p></div>
-  </div>
-  <div class="kb-note" data-evidence="ab"><strong>Cross-surface amplification:</strong> трафик из Explore, кампаний или deep links усиливает поведенческие сигналы и через 1–3 недели может поднять органический поиск.</div>
-  <h3>Трёхступенчатый ML-конвейер (10–20 мс)</h3>
-  <div class="kb-pipeline">
-    <div class="kb-pipe"><div><strong>Retrieval</strong><span>&gt;2M → ~500</span></div><p>Two-Tower + Mixed Negative Sampling: быстрый отбор кандидатов по близости эмбеддингов пользователя и приложения.</p></div>
-    <div class="kb-pipe"><div><strong>Scoring</strong><span>~14 мс</span></div><p>Wide &amp; Deep + multi-task learning: memorization линейных кроссов и generalization плотных эмбеддингов, с прогнозом удержания, а не только установки.</p></div>
-    <div class="kb-pipe"><div><strong>Re-ranking</strong><span>Бизнес-правила</span></div><p>Штрафы Android Vitals, политика, диверсификация разработчиков/жанров и рекламные слоты.</p></div>
-  </div>
-</article>
-
-<article class="kb-section" id="kb-s2" data-evidence="bc">
-  <p class="kb-level b"><i></i>Уровень B / C · погрешность ±10–20%</p>
-  <h2>Аппроксимация ранжирования и симулятор</h2>
-  <p class="kb-lead">Google не публикует единую статическую формулу. Ниже — инженерная аппроксимация: мультипликативные фильтры Vitals и Trust могут обнулить усилия по ASO и закупке.</p>
-  <div class="kb-formula">S(a,q,u) = (w<sub>R</sub>·R<sub>rel</sub> + w<sub>V</sub>·V<sub>vel</sub> + w<sub>E</sub>·E<sub>eng</sub> + w<sub>F</sub>·F<sub>feed</sub> + w<sub>M</sub>·M<sub>fresh</sub>) × Φ<sub>vitals</sub>(a) × Ψ<sub>trust</sub>(a)</div>
-  <div class="kb-note">72-часовой искусственный всплеск без поддержки откатывается за 5–10 дней (Velocity Decay). 7-дневный uninstall rate — сильнейший негативный сигнал относительно peer-group.</div>
-  <div class="kb-tool">
-    <h3>Симулятор индекса видимости</h3>
-    <p>Ориентировочная модель для обучения, не официальный score Google.</p>
-    <form id="kb-sim-form" class="kb-fields">
-      <div class="kb-field"><label for="kb-sim-mode">Поверхность</label><select id="kb-sim-mode" name="mode"><option value="narrow">Search: узкий</option><option value="broad" selected>Search: широкий</option><option value="explore">Explore</option></select></div>
-      <div class="kb-field"><label for="kb-sim-rel">Релевантность %</label><input id="kb-sim-rel" name="rel" type="number" min="0" max="100" value="80"></div>
-      <div class="kb-field"><label for="kb-sim-vel">Velocity / CVR %</label><input id="kb-sim-vel" name="vel" type="number" min="0" max="100" value="65"></div>
-      <div class="kb-field"><label for="kb-sim-eng">Retention %</label><input id="kb-sim-eng" name="eng" type="number" min="0" max="100" value="70"></div>
-      <div class="kb-field"><label for="kb-sim-rating">Рейтинг ★</label><input id="kb-sim-rating" name="rating" type="number" min="1" max="5" step="0.1" value="4.4"></div>
-      <div class="kb-field"><label for="kb-sim-fresh">Свежесть релизов %</label><input id="kb-sim-fresh" name="fresh" type="number" min="0" max="100" value="60"></div>
-      <div class="kb-field"><label><input type="checkbox" name="vitals" checked> Vitals в норме</label></div>
-      <div class="kb-field"><label><input type="checkbox" name="trust" checked> Без накруток</label></div>
-    </form>
-    <div id="kb-sim-out" class="kb-result" aria-live="polite"></div>
-  </div>
-</article>
-
-<article class="kb-section" id="kb-s3" data-evidence="a">
-  <p class="kb-level a"><i></i>Официальные пороги 2026 · Уровень A</p>
-  <h2>Android Vitals: пороги и аудит</h2>
-  <p class="kb-lead">Vitals считает метрики на DAU за скользящие 28 дней, а не на сессии. С 1 марта 2026 добавлены excessive partial wake locks с влиянием на видимость.</p>
-  <div class="kb-table-wrap">
-    <table class="kb-table">
-      <thead><tr><th>Метрика</th><th>Общий порог</th><th>По устройству</th><th>Комментарий</th></tr></thead>
-      <tbody>
-        <tr><td>User-perceived crash</td><td>≥ 1.09% DAU</td><td>≥ 8% phone / ≥ 4% watch</td><td>Жёлтый ориентир &lt;0.70%</td></tr>
-        <tr><td>User-perceived ANR</td><td>≥ 0.47% DAU</td><td>≥ 8% phone / ≥ 5% watch</td><td>Цель &lt;0.30%</td></tr>
-        <tr><td>Excessive partial wake locks</td><td>≥ 5% sessions</td><td>P90/P99 &gt; 60 min</td><td>&gt;2 ч неисключённых wake locks / 24 ч</td></tr>
-        <tr><td>Memory (Anon RSS + Swap)</td><td>Apps 1.0/1.25/1.5 GB</td><td>Games 2.25/2.75/3.5 GB</td><td>Для 4 / 6 / 8 GB RAM</td></tr>
-        <tr><td>DEX shrink</td><td>≥ 25%</td><td>R8 / ProGuard</td><td>Обязательно при крупном DEX</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="kb-tool">
-    <h3>Калькулятор аудита Vitals</h3>
-    <p>Сверьте фактические значения из Play Console с жёсткими и «жёлтыми» порогами.</p>
-    <form id="kb-vitals-form" class="kb-fields">
-      <div class="kb-field"><label for="kb-crash">Crash % DAU</label><input id="kb-crash" name="crash" type="number" step="0.01" value="0.62"></div>
-      <div class="kb-field"><label for="kb-anr">ANR % DAU</label><input id="kb-anr" name="anr" type="number" step="0.01" value="0.28"></div>
-      <div class="kb-field"><label for="kb-wake">Wake locks % sessions</label><input id="kb-wake" name="wake" type="number" step="0.1" value="2.4"></div>
-      <div class="kb-field"><label for="kb-ram">Peak RAM @6GB (GB)</label><input id="kb-ram" name="ram" type="number" step="0.01" value="1.05"></div>
-      <div class="kb-field"><label for="kb-dex">DEX shrink %</label><input id="kb-dex" name="dex" type="number" step="1" value="32"></div>
-      <div class="kb-field"><label for="kb-kind">Тип</label><select id="kb-kind" name="kind"><option value="app">App</option><option value="game">Game</option></select></div>
-    </form>
-    <div id="kb-vitals-out" class="kb-result" aria-live="polite"></div>
-  </div>
-  <div class="kb-note">Emerging Issues: если сбой/ANR держится &gt;7 дней, у команды есть ~21 день буфера до заполнения 28-дневного окна. Редкие проблемные модели можно изолировать Device Exclusion Rules.</div>
-</article>
-
-<article class="kb-section" id="kb-s4" data-evidence="ab">
-  <p class="kb-level ab"><i></i>Уровень A / B</p>
-  <h2>ASO-метаданные, политики и CRO</h2>
-  <p class="kb-lead">Скрытого поля Keywords нет: индекс строится по открытым метаданным, тегам и отзывам. Short Description переиндексируется за 24–48 часов, полная стабилизация позиций — 2–3 недели.</p>
-  <div class="kb-cards">
-    <div class="kb-card"><h3>App Title · 30</h3><p>Главный ключ после бренда. Без эмодзи, ALL CAPS (если не бренд), «#1», «Лучшее», «Бесплатно».</p></div>
-    <div class="kb-card"><h3>Short Description · 80</h3><p>Видно до раскрытия карточки; влияет на CTR/CVR. Не дублируйте Title.</p></div>
-    <div class="kb-card"><h3>Full Description · 4000</h3><p>NLP-анализ сущностей. Keyword stuffing ведёт к пессимизации.</p></div>
-    <div class="kb-card"><h3>Package, tags, reviews</h3><p>Package неизменяем. До 5 тегов задают peer-group. Из отзывов извлекаются фразы и тональность.</p></div>
-  </div>
-  <div class="kb-tool">
-    <h3>ASO-линтер метаданных</h3>
-    <p>Базовая проверка лимитов и стоп-слов Metadata Policy.</p>
-    <form id="kb-aso-form" class="kb-fields">
-      <div class="kb-field" style="grid-column:1/-1"><label for="kb-aso-title">App Title <span data-count="title">0 / 30</span></label><input id="kb-aso-title" name="title" maxlength="60" value="NovaAI Photo Studio"></div>
-      <div class="kb-field" style="grid-column:1/-1"><label for="kb-aso-short">Short Description <span data-count="short">0 / 80</span></label><input id="kb-aso-short" name="short" maxlength="120" value="Enhance photos and video with on-device neural tools."></div>
-      <div class="kb-field" style="grid-column:1/-1"><label for="kb-aso-full">Full Description sample <span data-count="full">0 / 4000</span></label><textarea id="kb-aso-full" name="full">NovaAI helps process photos and video with neural networks on the phone. Sharpen portraits, remove objects and export high-resolution results.</textarea></div>
-    </form>
-    <div id="kb-aso-out" class="kb-result" aria-live="polite"></div>
-  </div>
-  <div class="kb-note"><strong>Store Listing Experiments:</strong> 1 графический ИЛИ до 5 локализованных параллельно; минимум ~7 дней, автостоп через 6 месяцев. Custom Store Listings — до 50. Promotional Content — LiveOps и re-engagement.</div>
-</article>
-
-<article class="kb-section" id="kb-s5" data-evidence="ab">
-  <p class="kb-level ab"><i></i>Уровень A / B</p>
-  <h2>Комиссии 2026, Epic v. Google, 12/14 и Integrity</h2>
-  <p class="kb-lead">С 30 июня 2026 на рынках США/UK/EU: 10% Service Fee + 5% Google Play Billing Fee. Внешний эквайринг экономит комиссию только если не теряется конверсия 1-клик оплаты.</p>
-  <div class="kb-tool">
-    <h3>Калькулятор комиссий</h3>
-    <form id="kb-fees-form" class="kb-fields">
-      <div class="kb-field"><label for="kb-gross">Валовая выручка $/мес</label><input id="kb-gross" name="gross" type="number" value="50000"></div>
-      <div class="kb-field"><label for="kb-model">Модель</label><select id="kb-model" name="model"><option value="sub">Подписки (10%+5%)</option><option value="iap_low">IAP ≤ $1M (10%+5%)</option><option value="iap_high">IAP &gt; $1M (20%+5%)</option></select></div>
-      <div class="kb-field"><label for="kb-drop">Падение CVR внешнего чекаута %</label><input id="kb-drop" name="drop" type="number" value="8"></div>
-    </form>
-    <div id="kb-fees-out" class="kb-result" aria-live="polite"></div>
-  </div>
-  <div class="kb-cards">
-    <div class="kb-card" data-evidence="a"><h3>Epic Games v. Google</h3><p>Вердикт и апелляция вскрыли RSA/OEM-схемы. Для AI-инди в США допустимо информировать о внешних ценах; часто оптимальна гибридная модель Billing + web Pro/B2B.</p></div>
-    <div class="kb-card" data-evidence="ab"><h3>Правило 12/14</h3><p>Личные аккаунты после 13.11.2023: минимум 12 тестировщиков непрерывно 14 дней. Организация с D-U-N-S освобождена. Фермы и накрутки дают associated account termination.</p></div>
-    <div class="kb-card" data-evidence="a"><h3>Play Integrity API</h3><p>MEETS_DEVICE_INTEGRITY / STRONG_INTEGRITY / GET_LICENSED. deviceRecall (beta) помнит абуз триалов даже после wipe устройства.</p></div>
-  </div>
-</article>
-
-<article class="kb-section" id="kb-s6" data-evidence="abc">
-  <p class="kb-level a"><i></i>Практикум и библиография</p>
-  <h2>Пирамида этичного роста и источники</h2>
-  <p class="kb-lead">Верхние слои масштабирования работают только при надёжном фундаменте. Отмечайте шаги чек-листа и сверяйтесь с первоисточниками.</p>
-  <p class="kb-progress">Прогресс готовности: <strong id="kb-checklist-progress">0 / 12</strong></p>
-  <ul class="kb-checklist" id="kb-checklist">
-    <li><label><input type="checkbox"> Подключён Play Developer Reporting API с жёлтыми порогами -30%</label></li>
-    <li><label><input type="checkbox"> R8/ProGuard: DEX shrink ≥ 25%</label></li>
-    <li><label><input type="checkbox"> Play Integrity + deviceRecall для защиты квот</label></li>
-    <li><label><input type="checkbox"> Онбординг первых 3 минут снижает 7-day uninstall</label></li>
-    <li><label><input type="checkbox"> In-App Review на 3–5 сессии после момента ценности</label></li>
-    <li><label><input type="checkbox"> Ответы на негативные отзывы за 24–48 часов</label></li>
-    <li><label><input type="checkbox"> Title/Short без переспама и дублей ключей</label></li>
-    <li><label><input type="checkbox"> Full Description 2500–3500 знаков, естественный NLP</label></li>
-    <li><label><input type="checkbox"> Store Listing Experiments + CSL для топ-стран</label></li>
-    <li><label><input type="checkbox"> Ровный целевой трафик вместо резких бустов</label></li>
-    <li><label><input type="checkbox"> Содержательные релизы каждые 4–6 недель</label></li>
-    <li><label><input type="checkbox"> При рейтинге ≥4.3 и чистых Vitals — featuring / promo</label></li>
-  </ul>
-
-  <div class="kb-table-wrap" data-evidence="c" style="margin-top:18px">
-    <table class="kb-table">
-      <thead><tr><th>Открытый вопрос [C]</th><th>Суть неопределённости</th><th>Как проверять</th></tr></thead>
-      <tbody>
-        <tr><td>Точные веса по категориям</td><td>Веса нелинейны и переобучаются</td><td>Регрессии на портфеле через Reporting API</td></tr>
-        <tr><td>Прямое влияние ARPU на органику</td><td>Google не подтверждает прямой буст поиска</td><td>Корреляция IAP с Explore при стабильном D7</td></tr>
-        <tr><td>Вес веб-бэклинков в Play</td><td>Помогают Web Search, эффект в Store спорен</td><td>PR-тесты без правки метаданных</td></tr>
-        <tr><td>Порог keyword stuffing</td><td>Точная плотность NLP-пессимизации скрыта</td><td>2–3 вхождения фразы на 2500–3500 знаков</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3 data-i18n="kbSourcesTitle">Bibliography and verified primary sources</h3>
-  <div class="kb-sources">
-    <article class="kb-source" data-evidence="a"><a href="https://support.google.com/googleplay/android-developer/answer/9958766?hl=en" target="_blank" rel="noopener">App Discovery and Ranking — Play Console Help</a><p>Official relevance, intent, quality and personalization principles.</p><p><span class="kb-level a"><i></i>Ур. A</span></p></article><article class="kb-source" data-evidence="a"><a href="https://developer.android.com/google/play/vitals" target="_blank" rel="noopener">Android Vitals — Android Developers</a><p>Core Vitals thresholds: Crash, ANR, Wake Locks, Memory, DEX.</p><p><span class="kb-level a"><i></i>Ур. A</span></p></article><article class="kb-source" data-evidence="a"><a href="https://support.google.com/googleplay/android-developer/answer/9844486?hl=en" target="_blank" rel="noopener">Monitor technical quality with Android vitals</a><p>DAU method, 28-day window, Emerging Issues and LMK.</p><p><span class="kb-level a"><i></i>Ур. A</span></p></article><article class="kb-source" data-evidence="a"><a href="https://support.google.com/googleplay/android-developer/answer/13393723?hl=en" target="_blank" rel="noopener">Raising the bar on battery performance</a><p>Excessive partial wake locks threshold from 1 Mar 2026.</p><p><span class="kb-level a"><i></i>Ур. A</span></p></article><article class="kb-source" data-evidence="a"><a href="https://support.google.com/googleplay/android-developer/answer/12053285?hl=en" target="_blank" rel="noopener">Best practices for your store listing</a><p>Metadata limits 30 / 80 / 4000 and Metadata Policy.</p><p><span class="kb-level a"><i></i>Ур. A</span></p></article><article class="kb-source" data-evidence="a"><a href="https://support.google.com/googleplay/android-developer/answer/12932124?hl=en" target="_blank" rel="noopener">Run A/B tests on your store listing</a><p>Store Listing Experiments and 6-month auto-stop.</p><p><span class="kb-level a"><i></i>Ур. A</span></p></article><article class="kb-source" data-evidence="a"><a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en" target="_blank" rel="noopener">Evaluate promotional content performance</a><p>Featuring uplift at 95% confidence.</p><p><span class="kb-level a"><i></i>Ур. A</span></p></article><article class="kb-source" data-evidence="a"><a href="https://support.google.com/googleplay/android-developer/answer/1415171" target="_blank" rel="noopener">App testing requirements for personal accounts</a><p>Official 12 testers / 14 continuous days rule.</p><p><span class="kb-level a"><i></i>Ур. A</span></p></article><article class="kb-source" data-evidence="a"><a href="https://developer.android.com/blog/posts/stronger-threat-detection-simpler-integration-protect-your-growth-with-the-play-integrity-api" target="_blank" rel="noopener">Protect growth with Play Integrity API</a><p>Device integrity, deviceRecall and recovery dialogs.</p><p><span class="kb-level a"><i></i>Ур. A</span></p></article><article class="kb-source" data-evidence="a"><a href="https://arxiv.org/abs/1606.07792" target="_blank" rel="noopener">Cheng et al. — Wide & Deep Learning</a><p>Production ranking architecture (>10M scores/s ≈14 ms).</p><p><span class="kb-level a"><i></i>Ур. A</span></p></article><article class="kb-source" data-evidence="a"><a href="https://cdn.ca9.uscourts.gov/datastore/opinions/2025/07/31/24-6256.pdf" target="_blank" rel="noopener">US 9th Circuit — Epic Games v. Google (2025)</a><p>Appeals ruling affirming ecosystem remedies.</p><p><span class="kb-level a"><i></i>Ур. A</span></p></article><article class="kb-source" data-evidence="b"><a href="https://www.apptweak.com/en/aso-blog/google-play-ranking-factors" target="_blank" rel="noopener">AppTweak — Google Play ranking factors</a><p>Featuring benchmarks and ranking-factor field studies.</p><p><span class="kb-level b"><i></i>Ур. B</span></p></article><article class="kb-source" data-evidence="b"><a href="https://vmobify.com/blog/google-play-algorithm-2026" target="_blank" rel="noopener">Vmobify — Google Play Algorithm 2026</a><p>Velocity decay, uninstall rate, update cadence, in-app review.</p><p><span class="kb-level b"><i></i>Ур. B</span></p></article><article class="kb-source" data-evidence="b"><a href="https://asomobile.net/en/blog/google-play-promotional-content-2026/" target="_blank" rel="noopener">ASOMobile — Promotional Content 2026</a><p>Premium growth tools and promo creative rules.</p><p><span class="kb-level b"><i></i>Ур. B</span></p></article><article class="kb-source" data-evidence="b"><a href="https://bluethrone.io/blog/google-play-fees-2026" target="_blank" rel="noopener">BlueThrone — Google Play fees 2026</a><p>10% service + 5% billing fee analysis.</p><p><span class="kb-level b"><i></i>Ур. B</span></p></article><article class="kb-source" data-evidence="b"><a href="https://www.mobileaction.co/blog/google-play-store-listing-experiments/" target="_blank" rel="noopener">MobileAction — Store Listing Experiments</a><p>A/B methodology for creatives and copy.</p><p><span class="kb-level b"><i></i>Ур. B</span></p></article><article class="kb-source" data-evidence="b"><a href="https://splitmetrics.com/blog/how-to-run-app-store-optimization-on-the-app-store-and-google-play-main-differences-and-tips/" target="_blank" rel="noopener">SplitMetrics — ASO differences</a><p>Indexing lag and NLP approach to full description.</p><p><span class="kb-level b"><i></i>Ур. B</span></p></article><article class="kb-source" data-evidence="b"><a href="https://appinstitute.com/google-play-closed-testing-12-testers/" target="_blank" rel="noopener">AppInstitute — Closed testing 12/14</a><p>Closed-testing rule walkthrough.</p><p><span class="kb-level b"><i></i>Ур. B</span></p></article>
-  </div>
-
-  <div class="kb-cta">
-    <a class="button button-primary" href="#services/testing" data-i18n="kbCtaPrivate">Order private testing</a>
-    <a class="button button-outline" href="https://t.me/Android12TestersBot" target="_blank" rel="noopener" data-bot-link="bot" data-i18n="kbCtaBot">Open the community bot</a>
-  </div>
-</article>
 </section>
+
+
 
 </main>
 

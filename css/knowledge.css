@@ -1,5 +1,26 @@
 /* Knowledge base chapters — dark theme companion to face.css */
 .chapter.knowledge-chapter { max-width: min(920px, calc(100% - 64px)); }
+/* Full-bleed interactive guide: max-w-7xl (80rem) with industry side gutters */
+#knowledge\/play-market.chapter.kb-play-wide {
+  width: min(80rem, calc(100% - 48px));
+  max-width: none;
+}
+@media (max-width: 640px) {
+  #knowledge\/play-market.chapter.kb-play-wide {
+    width: calc(100% - 32px);
+  }
+}
+.kb-play-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.25rem 0 1rem;
+  color: var(--quiet, #9aa8bd);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+.kb-play-back:hover { color: #e8eef8; text-decoration: none; }
+
 .knowledge-kicker { margin: 0 0 10px; color: var(--quiet); font-size: .84rem; font-weight: 550; }
 .knowledge-grid { display: grid; gap: 10px; margin: 24px 0 28px; }
 .knowledge-card {
