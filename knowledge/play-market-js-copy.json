@@ -1,0 +1,122 @@
+{
+  "en": {
+    "surface": {
+      "search": {
+        "title": "1. Search (Google Play Search)",
+        "badge": "Explicit Intent • Level A/B",
+        "desc": "Handles the user's explicit query. The system clearly separates narrow brand queries (the exact app name) from broad category/functional queries (\"photo editor,\" \"AI assistant\").",
+        "bullets": [
+          "For a narrow query, exact metadata match (Title, Package Name, Developer Name) accounts for 55–70% of the weight.",
+          "For a broad query, the full signal stack is engaged: query CVR (25–30%), D7/D30 retention (20–25%), rating and review freshness (15–20%).",
+          "Short Description reindexing takes 24–48 hours, but full ranking stabilization after a semantic change takes 2–3 weeks."
+        ]
+      },
+      "explore": {
+        "title": "2. Explore / Browse (Discovery and Recommendations)",
+        "badge": "Implicit Intent • Main Driver of Scale",
+        "desc": "Personalized \"For You\" clusters, \"Similar apps\" carousels on competitor listings, themed collections, category tabs, Editors' Choice, and the Kids / Teacher Approved section.",
+        "bullets": [
+          "Delivers explosive organic growth without direct search demand if the product outperforms its peer group on retention.",
+          "Up to 30–40% of the weight goes to behavioral engagement metrics (Ret D1/D7/D30, session frequency, low 7-day Uninstall Rate).",
+          "Membership in a cluster of similar apps is determined by the selected Google Play Tags (up to 5 tags) and the Two-Tower vector embedding."
+        ]
+      },
+      "charts": {
+        "title": "3. Top Charts (Algorithmic Charts)",
+        "badge": "Install & Revenue Velocity • Level A/B",
+        "desc": "Public \"Top Free,\" \"Top Paid,\" and \"Top Grossing\" lists broken down by country and category.",
+        "bullets": [
+          "Built primarily on short-term install velocity (Install Velocity) or the rate of gross revenue generation.",
+          "Modern charts filter out \"empty\" spikes: without retention and launches, the Velocity Decay Penalty applies, with a rollback within 5–10 days.",
+          "Reaching the top of the charts creates a powerful secondary effect of Cross-Surface Amplification for search."
+        ]
+      },
+      "promo": {
+        "title": "4. Promotional Content and System Collections",
+        "badge": "LiveOps & Re-engagement • Level A",
+        "desc": "Cards for events (up to 30 days), major updates (up to 28 days), and offers (discounts/bonuses of 10% or more), as well as system collections that bring back inactive users.",
+        "bullets": [
+          "Available to all games; for non-game apps — per the Premium Growth Tools criteria (≥1.6M MAU on a 3-month average or ≥$40K/month IAP).",
+          "Play Console automatically calculates Featuring Uplift using a controlled A/B experiment with a 95% confidence level (p ≤ 0.05).",
+          "Strict graphic requirements: 1920×1080 and 1080×1080 with no text, logos, or buttons, respecting safe zones."
+        ]
+      }
+    },
+    "mlStages": [
+      "<strong>Stage 1 — Retrieval (Candidate Selection) [Google Research, Mixed Negative Sampling, 2020]:</strong> From a catalog of more than 2 million apps, ~500 candidates are selected within milliseconds. Search combines a lexical index with semantic search; Explore uses Two-Tower Neural Networks trained on a mix of random and popular negative examples (MNS) to eliminate bias toward super-hits.",
+      "<strong>Stage 2 — Scoring / Ranking [Cheng et al., Wide & Deep Learning, arXiv:1606.07792]:</strong> In Google Play production, the model scores more than 10 million apps per second with an average latency of ~14 ms. The linear Wide component memorizes exact cross-features (Memorization), while the Deep neural network generalizes sparse features through embeddings (Generalization). In 2022–2026, the architecture evolved into Multi-Task Learning, optimizing simultaneously for install, retention, and satisfaction.",
+      "<strong>Stage 3 — Re-ranking and Business Rules [Play Console Help]:</strong> The final layer applies nonlinear penalties for crossing Android Vitals thresholds (Crash ≥1.09%, ANR ≥0.47%, Wake Locks ≥5%), excludes apps with policy violations, diversifies results (so a single publisher or genre does not fill the whole screen), and integrates Google Ads ad slots."
+    ],
+    "surfaceSource": "Source: Official Google Play Console Help (App Discovery and Ranking) and AppTweak / Vmobify benchmarks (2026).",
+    "simStrong": "Strong profile: high growth potential in Search and Explore recommendations.",
+    "simMixed": "Mixed profile: improve retention/Vitals before buying traffic.",
+    "simWeak": "Weak profile: fix Trust/Vitals and relevance first.",
+    "freshLabels": [
+      "Rare",
+      "Every 8–12 wks",
+      "Every 4 wks",
+      "Every 2 wks",
+      "Weekly+"
+    ]
+  },
+  "ru": {
+    "surface": {
+      "search": {
+        "title": "1. Search (Поиск Google Play)",
+        "badge": "Explicit Intent • Уровень A/B",
+        "desc": "Обрабатывает явный запрос пользователя. Система четко разделяет узкие брендовые запросы (точное имя приложения) и широкие категориальные/функциональные запросы («редактор фото», «AI-ассистент»).",
+        "bullets": [
+          "При узком запросе 55–70% веса занимает точное совпадение метаданных (Title, Package Name, Developer Name).",
+          "При широком запросе подключается полный стек сигналов: CVR по запросу (25–30%), удержание D7/D30 (20–25%), рейтинг и свежесть отзывов (15–20%).",
+          "Реиндексация Short Description занимает 24–48 часов, но полная стабилизация позиций после смены семантики занимает 2–3 недели."
+        ]
+      },
+      "explore": {
+        "title": "2. Explore / Browse (Исследование и рекомендации)",
+        "badge": "Implicit Intent • Главный драйвер масштаба",
+        "desc": "Персональные кластеры «Для вас» (For You), карусели «Похожие приложения» на карточках конкурентов, тематические подборки, вкладки категорий, Editors Choice и раздел Kids / Teacher Approved.",
+        "bullets": [
+          "Обеспечивает взрывной органический рост без прямого поискового спроса, если продукт превосходит peer-group по удержанию.",
+          "До 30–40% веса занимают поведенческие метрики вовлеченности (Ret D1/D7/D30, частота сессий, низкий 7-дневный Uninstall Rate).",
+          "Принадлежность к кластеру похожих приложений определяется выбранными Google Play Tags (до 5 тегов) и векторным эмбеддингом Two-Tower."
+        ]
+      },
+      "charts": {
+        "title": "3. Top Charts (Алгоритмические чарты)",
+        "badge": "Install & Revenue Velocity • Уровень A/B",
+        "desc": "Публичные списки «Топ бесплатных» (Top Free), «Топ платных» (Top Paid) и «Бестселлеры» (Top Grossing) в разрезе стран и категорий.",
+        "bullets": [
+          "Формируются преимущественно на базе краткосрочной скорости установок (Install Velocity) или скорости генерации валовой выручки.",
+          "Современные чарты фильтруют «пустые» всплески: без удержания и запусков работает Velocity Decay Penalty с откатом за 5–10 дней.",
+          "Попадание в топ чартов создает мощный вторичный эффект перекрестного усиления (Cross-Surface Amplification) для поиска."
+        ]
+      },
+      "promo": {
+        "title": "4. Promotional Content и системные витрины (Collections)",
+        "badge": "LiveOps & Re-engagement • Уровень A",
+        "desc": "Карточки событий (до 30 дней), крупных обновлений (до 28 дней) и акций (скидки/бонусы от 10%), а также системные коллекции, возвращающие неактивных пользователей.",
+        "bullets": [
+          "Доступны всем играм; для неигровых приложений — по критериям Premium Growth Tools (≥1.6M MAU в среднем за 3 мес. или ≥$40K/мес IAP).",
+          "Play Console автоматически рассчитывает Featuring Uplift методом контролируемого A/B-эксперимента с уровнем доверия 95% (p ≤ 0.05).",
+          "Строгие требования к графике: 1920×1080 и 1080×1080 без текста, логотипов и кнопок с соблюдением безопасных зон."
+        ]
+      }
+    },
+    "mlStages": [
+      "<strong>Этап 1 — Retrieval (Отбор кандидатов) [Google Research, Mixed Negative Sampling, 2020]:</strong> Из каталога более 2 млн приложений за считанные миллисекунды отбираются ~500 кандидатов. В поиске сочетаются лексический индекс и семантический поиск; в Explore работают двухбашенные нейросети (Two-Tower Neural Networks), обученные с использованием смеси случайных и популярных негативных примеров (MNS) для устранения смещения в сторону супер-хитов.",
+      "<strong>Этап 2 — Scoring / Ranking [Cheng et al., Wide & Deep Learning, arXiv:1606.07792]:</strong> В продакшене Google Play модель оценивает более 10 млн приложений в секунду со средней задержкой ~14 мс. Линейный Wide-компонент запоминает точные кросс-признаки (Memorization), а глубокая нейросеть Deep обобщает разреженные признаки через эмбеддинги (Generalization). В 2022–2026 гг. архитектура эволюционировала в Multi-Task Learning, оптимизируя одновременно установку, удержание и удовлетворенность.",
+      "<strong>Этап 3 — Re-ranking и бизнес-правила [Play Console Help]:</strong> Финальный слой применяет нелинейные штрафы за пересечение порогов Android Vitals (Crash ≥1.09%, ANR ≥0.47%, Wake Locks ≥5%), исключает приложения с нарушениями политик, диверсифицирует выдачу (чтобы один издатель или жанр не заняли весь экран) и интегрирует рекламные слоты Google Ads."
+    ],
+    "surfaceSource": "Источник: Официальная справка Google Play Console (App Discovery and Ranking) и бенчмарки AppTweak / Vmobify (2026).",
+    "simStrong": "Сильный профиль: высокий потенциал роста в поиске и рекомендациях Explore.",
+    "simMixed": "Смешанный профиль: улучшите retention/Vitals перед закупкой трафика.",
+    "simWeak": "Слабый профиль: сначала исправьте Trust/Vitals и релевантность.",
+    "freshLabels": [
+      "Редко",
+      "Раз в 8–12 нед.",
+      "Раз в 4 нед.",
+      "Раз в 2 нед.",
+      "Еженедельно+"
+    ]
+  }
+}

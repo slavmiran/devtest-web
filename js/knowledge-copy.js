@@ -27,6 +27,9 @@ Object.assign(window.SiteCopy.en, {
   kbGuideTitle: "Architecture and algorithms of Google Play Market",
   kbGuideLead: "Interactive research of ranking, Android Vitals, ASO, unit economics and anti-fraud.",
   kbEdition: "Edition 2026",
+  kbFilterLabel: "Evidence:",
+  kbFilterAria: "Evidence filter",
+  kbTocLabel: "On this page",
   kbFilterAll: "All levels",
   kbFilterA: "Level A: Confirmed",
   kbFilterB: "Level B: Empirical",
@@ -41,6 +44,8 @@ Object.assign(window.SiteCopy.en, {
   kbCtaBot: "Open the community bot",
   kbSourcesTitle: "Bibliography and verified primary sources",
   kbOpenSource: "Open source",
+  kbGuideFooterLead: "<strong>Google Play Market Deep Research (2026)</strong> — analytical guide for ethical product growth and indie AI builders.",
+  kbGuideFooterNote: "All data verified against open Google publications, court records, and industry research.",
   homeKnowledge: "Knowledge base"
 });
 Object.assign(window.SiteCopy.ru, {
@@ -70,6 +75,9 @@ Object.assign(window.SiteCopy.ru, {
   kbGuideTitle: "Архитектура и алгоритмы Google Play Market",
   kbGuideLead: "Интерактивное исследование ранжирования, метрик Vitals, ASO, экономики и антифрода.",
   kbEdition: "Редакция 2026",
+  kbFilterLabel: "Достоверность:",
+  kbFilterAria: "Фильтр уровня достоверности",
+  kbTocLabel: "На этой странице",
   kbFilterAll: "Все уровни",
   kbFilterA: "Ур. A: Подтверждено",
   kbFilterB: "Ур. B: Эмпирика",
@@ -84,5 +92,7 @@ Object.assign(window.SiteCopy.ru, {
   kbCtaBot: "Открыть бот сообщества",
   kbSourcesTitle: "Библиография и верифицированные первоисточники",
   kbOpenSource: "Открыть источник",
+  kbGuideFooterLead: "<strong>Google Play Market Deep Research (2026)</strong> — аналитическое руководство для этичного развития продуктов и AI инди-разработчиков.",
+  kbGuideFooterNote: "Все данные верифицированы по открытым публикациям Google, судебным документам и отраслевым исследованиям.",
   homeKnowledge: "База знаний"
 });

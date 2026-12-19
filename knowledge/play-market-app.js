@@ -42,85 +42,49 @@ function wrapLabel(label, maxChars) {
             return lines;
         }
 
-        var surfaceData = {
-            search: {
-                title: '1. Search (Поиск Google Play)',
-                badge: 'Explicit Intent • Уровень A/B',
-                desc: 'Обрабатывает явный запрос пользователя. Система четко разделяет узкие брендовые запросы (точное имя приложения) и широкие категориальные/функциональные запросы («редактор фото», «AI-ассистент»).',
-                bullets: [
-                    'При узком запросе 55–70% веса занимает точное совпадение метаданных (Title, Package Name, Developer Name).',
-                    'При широком запросе подключается полный стек сигналов: CVR по запросу (25–30%), удержание D7/D30 (20–25%), рейтинг и свежесть отзывов (15–20%).',
-                    'Реиндексация Short Description занимает 24–48 часов, но полная стабилизация позиций после смены семантики занимает 2–3 недели.'
-                ]
-            },
-            explore: {
-                title: '2. Explore / Browse (Исследование и рекомендации)',
-                badge: 'Implicit Intent • Главный драйвер масштаба',
-                desc: 'Персональные кластеры «Для вас» (For You), карусели «Похожие приложения» на карточках конкурентов, тематические подборки, вкладки категорий, Editors Choice и раздел Kids / Teacher Approved.',
-                bullets: [
-                    'Обеспечивает взрывной органический рост без прямого поискового спроса, если продукт превосходит peer-group по удержанию.',
-                    'До 30–40% веса занимают поведенческие метрики вовлеченности (Ret D1/D7/D30, частота сессий, низкий 7-дневный Uninstall Rate).',
-                    'Принадлежность к кластеру похожих приложений определяется выбранными Google Play Tags (до 5 тегов) и векторным эмбеддингом Two-Tower.'
-                ]
-            },
-            charts: {
-                title: '3. Top Charts (Алгоритмические чарты)',
-                badge: 'Install & Revenue Velocity • Уровень A/B',
-                desc: 'Публичные списки «Топ бесплатных» (Top Free), «Топ платных» (Top Paid) и «Бестселлеры» (Top Grossing) в разрезе стран и категорий.',
-                bullets: [
-                    'Формируются преимущественно на базе краткосрочной скорости установок (Install Velocity) или скорости генерации валовой выручки.',
-                    'Современные чарты фильтруют «пустые» всплески: без удержания и запусков работает Velocity Decay Penalty с откатом за 5–10 дней.',
-                    'Попадание в топ чартов создает мощный вторичный эффект перекрестного усиления (Cross-Surface Amplification) для поиска.'
-                ]
-            },
-            promo: {
-                title: '4. Promotional Content и системные витрины (Collections)',
-                badge: 'LiveOps & Re-engagement • Уровень A',
-                desc: 'Карточки событий (до 30 дней), крупных обновлений (до 28 дней) и акций (скидки/бонусы от 10%), а также системные коллекции, возвращающие неактивных пользователей.',
-                bullets: [
-                    'Доступны всем играм; для неигровых приложений — по критериям Premium Growth Tools (≥1.6M MAU в среднем за 3 мес. или ≥$40K/мес IAP).',
-                    'Play Console автоматически рассчитывает Featuring Uplift методом контролируемого A/B-эксперимента с уровнем доверия 95% (p ≤ 0.05).',
-                    'Строгие требования к графике: 1920×1080 и 1080×1080 без текста, логотипов и кнопок с соблюдением безопасных зон.'
-                ]
-            }
-        };
-
-        var mlStagesData = [
-            '<strong>Этап 1 — Retrieval (Отбор кандидатов) [Google Research, Mixed Negative Sampling, 2020]:</strong> Из каталога более 2 млн приложений за считанные миллисекунды отбираются ~500 кандидатов. В поиске сочетаются лексический индекс и семантический поиск; в Explore работают двухбашенные нейросети (Two-Tower Neural Networks), обученные с использованием смеси случайных и популярных негативных примеров (MNS) для устранения смещения в сторону супер-хитов.',
-            '<strong>Этап 2 — Scoring / Ranking [Cheng et al., Wide & Deep Learning, arXiv:1606.07792]:</strong> В продакшене Google Play модель оценивает более 10 млн приложений в секунду со средней задержкой ~14 мс. Линейный Wide-компонент запоминает точные кросс-признаки (Memorization), а глубокая нейросеть Deep обобщает разреженные признаки через эмбеддинги (Generalization). В 2022–2026 гг. архитектура эволюционировала в Multi-Task Learning, оптимизируя одновременно установку, удержание и удовлетворенность.',
-            '<strong>Этап 3 — Re-ranking и бизнес-правила [Play Console Help]:</strong> Финальный слой применяет нелинейные штрафы за пересечение порогов Android Vitals (Crash ≥1.09%, ANR ≥0.47%, Wake Locks ≥5%), исключает приложения с нарушениями политик, диверсифицирует выдачу (чтобы один издатель или жанр не заняли весь экран) и интегрирует рекламные слоты Google Ads.'
-        ];
+        function pmCopy() {
+            return (window.PlayMarketI18n && PlayMarketI18n.copy()) || (window.PlayMarketI18n && PlayMarketI18n.jsCopy && PlayMarketI18n.jsCopy.en) || null;
+        }
+        function surfaceData() {
+            var c = pmCopy();
+            return (c && c.surface) || {};
+        }
+        function mlStagesData() {
+            var c = pmCopy();
+            return (c && c.mlStages) || [];
+        }
+        var activeSurfaceKey = 'search';
+        var activeMlStage = 0;
 
         function renderSurfaceDetail(key) {
-            var d = surfaceData[key];
+            activeSurfaceKey = key || activeSurfaceKey || 'search';
+            var d = surfaceData()[activeSurfaceKey];
             var panel = document.getElementById('surfaceDetailPanel');
+            if (!d || !panel) return;
             var listHtml = '';
             for (var i = 0; i < d.bullets.length; i++) {
                 listHtml += '<li class="flex items-start gap-2"><span class="text-navy font-bold mt-0.5">•</span><span>' + d.bullets[i] + '</span></li>';
             }
+            var source = (pmCopy() && pmCopy().surfaceSource) || '';
             panel.innerHTML =
                 '<div>' +
                     '<div class="flex flex-wrap items-center justify-between gap-2 mb-2">' +
                         '<h4 class="text-base font-bold text-ink">' + d.title + '</h4>' +
-                        '<span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-white text-navy border border-stone-300">' + d.badge + '</span>' +
+                        '<span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-white text-navy">' + d.badge + '</span>' +
                     '</div>' +
                     '<p class="text-xs sm:text-sm text-slatewarm leading-relaxed mb-4">' + d.desc + '</p>' +
                     '<ul class="space-y-2 text-xs sm:text-sm text-ink leading-relaxed">' + listHtml + '</ul>' +
                 '</div>' +
-                '<div class="mt-4 pt-3 border-t border-stone-200 text-[11px] text-slatewarm">' +
-                    'Источник: Официальная справка Google Play Console (App Discovery and Ranking) и бенчмарки AppTweak / Vmobify (2026).' +
-                '</div>';
+                '<div class="mt-4 pt-3 border-t border-stone-200 text-[11px] text-slatewarm">' + source + '</div>';
         }
 
         var surfaceTabs = document.querySelectorAll('.surface-tab');
         for (var i = 0; i < surfaceTabs.length; i++) {
             surfaceTabs[i].addEventListener('click', function() {
                 for (var j = 0; j < surfaceTabs.length; j++) {
-                    surfaceTabs[j].classList.remove('border-2', 'border-navy', 'bg-sand/60');
-                    surfaceTabs[j].classList.add('border', 'border-stone-200', 'bg-white');
+                    surfaceTabs[j].classList.remove('is-active', 'border-2', 'border-navy', 'bg-sand/60');
                 }
-                this.classList.remove('border', 'border-stone-200', 'bg-white');
-                this.classList.add('border-2', 'border-navy', 'bg-sand/60');
+                this.classList.add('is-active');
                 renderSurfaceDetail(this.getAttribute('data-surface'));
             });
         }
@@ -129,30 +93,38 @@ function wrapLabel(label, maxChars) {
         var mlStages = document.querySelectorAll('.ml-stage');
         var mlStageDetail = document.getElementById('mlStageDetail');
         function renderMlStage(idx) {
-            mlStageDetail.innerHTML = mlStagesData[idx];
+            activeMlStage = idx;
+            if (mlStageDetail) mlStageDetail.innerHTML = mlStagesData()[idx] || '';
         }
         for (var i = 0; i < mlStages.length; i++) {
             mlStages[i].addEventListener('click', function() {
                 for (var j = 0; j < mlStages.length; j++) {
-                    mlStages[j].classList.remove('border-2', 'border-navy', 'shadow-sm');
-                    mlStages[j].classList.add('border', 'border-stone-200');
+                    mlStages[j].classList.remove('is-active', 'border-2', 'border-navy', 'shadow-sm');
                 }
-                this.classList.remove('border', 'border-stone-200');
-                this.classList.add('border-2', 'border-navy', 'shadow-sm');
+                this.classList.add('is-active');
                 renderMlStage(parseInt(this.getAttribute('data-stage'), 10));
             });
         }
         renderMlStage(0);
 
         var weightsCtx = document.getElementById('surfaceWeightsChart').getContext('2d');
-        var weightLabelsRaw = [
-            'Релевантность и метаданные (R_rel)',
-            'Скорость установок и CVR (V_vel)',
-            'Retention и низкие удаления (E_eng)',
-            'Рейтинг и свежесть отзывов (F_feed)',
-            'Регулярность релизов и LiveOps (M_fresh)'
-        ];
-        var weightLabelsWrapped = weightLabelsRaw.map(function(l) { return wrapLabel(l, 20); });
+        function weightLabelsRaw() {
+            var isRu = window.PlayMarketI18n && PlayMarketI18n.lang() === 'ru';
+            return isRu ? [
+                'Релевантность и метаданные (R_rel)',
+                'Скорость установок и CVR (V_vel)',
+                'Retention и низкие удаления (E_eng)',
+                'Рейтинг и свежесть отзывов (F_feed)',
+                'Регулярность релизов и LiveOps (M_fresh)'
+            ] : [
+                'Relevance & metadata (R_rel)',
+                'Install velocity & CVR (V_vel)',
+                'Retention & low uninstalls (E_eng)',
+                'Rating & review freshness (F_feed)',
+                'Release cadence & LiveOps (M_fresh)'
+            ];
+        }
+        var weightLabelsWrapped = weightLabelsRaw().map(function(l) { return wrapLabel(l, 20); });
 
         new Chart(weightsCtx, {
             type: 'bar',
@@ -216,7 +188,10 @@ function wrapLabel(label, maxChars) {
             broad: [0.285, 0.26, 0.215, 0.165, 0.075],
             explore: [0.195, 0.22, 0.34, 0.17, 0.075]
         };
-        var freshLabels = ['Раз в год', 'Раз в 6 мес.', 'Раз в 3 мес.', 'Раз в 6 нед.', 'Раз в 4 нед.'];
+        function freshLabels() {
+            var c = pmCopy();
+            return (c && c.freshLabels) || ['Rare', 'Every 8–12 wks', 'Every 4 wks', 'Every 2 wks', 'Weekly+'];
+        }
         var freshScores = [20, 40, 65, 88, 100];
 
         var simCtx = document.getElementById('simulatorBreakdownChart').getContext('2d');
@@ -272,7 +247,7 @@ function wrapLabel(label, maxChars) {
             document.getElementById('valVel').textContent = vel + '%';
             document.getElementById('valEng').textContent = eng + '%';
             document.getElementById('valFeed').textContent = ratingRaw.toFixed(1) + ' ★';
-            document.getElementById('valFresh').textContent = freshLabels[freshIdx];
+            document.getElementById('valFresh').textContent = freshLabels()[freshIdx];
 
             var feedNorm = ((ratingRaw - 2.5) / 2.5) * 100;
             if (ratingRaw < 4.0) {
@@ -296,21 +271,29 @@ function wrapLabel(label, maxChars) {
             document.getElementById('simTotalScore').textContent = total.toFixed(1);
 
             var badge = document.getElementById('simDiagnosticBadge');
+            var c = pmCopy() || {};
+            var isRu = window.PlayMarketI18n && PlayMarketI18n.lang() === 'ru';
             if (!trustOk) {
-                badge.className = 'text-xs font-medium px-3 py-2 rounded-lg bg-red-50 text-red-800 border border-red-200 max-w-xs';
-                badge.textContent = 'Критично (Ψ_trust = 0.25): подозрение на манипуляции/накрутку обрушивает видимость глобально.';
+                badge.className = 'text-xs font-medium px-3 py-2 rounded-lg bg-red-50 text-red-800 max-w-xs';
+                badge.textContent = isRu
+                    ? 'Критично (Ψ_trust = 0.25): подозрение на манипуляции/накрутку обрушивает видимость глобально.'
+                    : 'Critical (Ψ_trust = 0.25): suspected manipulation/fraud collapses visibility globally.';
             } else if (!vitalsOk) {
-                badge.className = 'text-xs font-medium px-3 py-2 rounded-lg bg-amber-50 text-copper border border-amber-200 max-w-xs';
-                badge.textContent = 'Штраф Vitals (Φ_vitals = 0.35): превышены пороги сбоев/ANR/Wake Locks — Explore заблокирован.';
+                badge.className = 'text-xs font-medium px-3 py-2 rounded-lg bg-amber-50 text-copper max-w-xs';
+                badge.textContent = isRu
+                    ? 'Штраф Vitals (Φ_vitals = 0.35): превышены пороги сбоев/ANR/Wake Locks — Explore заблокирован.'
+                    : 'Vitals penalty (Φ_vitals = 0.35): crash/ANR/wake-lock thresholds exceeded — Explore blocked.';
             } else if (ratingRaw < 4.0) {
-                badge.className = 'text-xs font-medium px-3 py-2 rounded-lg bg-amber-50 text-copper border border-amber-200 max-w-xs';
-                badge.textContent = 'Потолок рейтинга (<4.0 ★): фичеринг и масштабный органический рост ограничены.';
+                badge.className = 'text-xs font-medium px-3 py-2 rounded-lg bg-amber-50 text-copper max-w-xs';
+                badge.textContent = isRu
+                    ? 'Потолок рейтинга (<4.0 ★): фичеринг и масштабный органический рост ограничены.'
+                    : 'Rating ceiling (<4.0 ★): featuring and large-scale organic growth are limited.';
             } else if (total >= 70) {
-                badge.className = 'text-xs font-medium px-3 py-2 rounded-lg bg-emerald-50 text-sage border border-emerald-200 max-w-xs';
-                badge.textContent = 'Сильный профиль: высокий потенциал роста в поиске и рекомендациях Explore.';
+                badge.className = 'text-xs font-medium px-3 py-2 rounded-lg bg-emerald-50 text-sage max-w-xs';
+                badge.textContent = c.simStrong || 'Strong profile: high growth potential in Search and Explore.';
             } else {
-                badge.className = 'text-xs font-medium px-3 py-2 rounded-lg bg-sand text-ink border border-stone-300 max-w-xs';
-                badge.textContent = 'Умеренный профиль: усильте удержание D7 и конверсию карточки (CRO).';
+                badge.className = 'text-xs font-medium px-3 py-2 rounded-lg bg-sand text-ink max-w-xs';
+                badge.textContent = c.simMixed || 'Mixed profile: strengthen D7 retention and store-listing CRO.';
             }
 
             simChart.data.datasets[0].data = [cRel, cVel, cEng, cFeed, cFresh];
@@ -716,11 +699,9 @@ function wrapLabel(label, maxChars) {
             evBtns[i].addEventListener('click', function() {
                 var selected = this.getAttribute('data-level');
                 for (var j = 0; j < evBtns.length; j++) {
-                    evBtns[j].classList.remove('bg-navy', 'text-white');
-                    evBtns[j].classList.add('bg-white', 'text-ink', 'border', 'border-stone-300');
+                    evBtns[j].classList.remove('is-active', 'bg-navy', 'text-white');
                 }
-                this.classList.remove('bg-white', 'text-ink', 'border', 'border-stone-300');
-                this.classList.add('bg-navy', 'text-white');
+                this.classList.add('is-active');
 
                 for (var k = 0; k < evCards.length; k++) {
                     var cardLevel = evCards[k].getAttribute('data-ev');
@@ -739,11 +720,30 @@ function wrapLabel(label, maxChars) {
             });
         }
 
+        window.__playMarketRelocalize = function () {
+            renderSurfaceDetail(activeSurfaceKey);
+            if (mlStageDetail) mlStageDetail.innerHTML = mlStagesData()[activeMlStage] || '';
+            updateRankingSimulator();
+            try { updateVitalsAudit(); } catch (e1) {}
+            try { updateAsoLinter(); } catch (e2) {}
+            try { updateFeeCalculator(); } catch (e3) {}
+            try { renderBibliography(); } catch (e4) {}
+            if (window.PlayMarketI18n && typeof PlayMarketI18n.apply === 'function') {
+                PlayMarketI18n.apply();
+            }
+        };
+
       started = true;
+      if (window.PlayMarketI18n && typeof PlayMarketI18n.apply === 'function') {
+        PlayMarketI18n.apply();
+      }
       requestAnimationFrame(function () {
         resizeCharts();
         setTimeout(resizeCharts, 80);
         setTimeout(resizeCharts, 300);
+        if (window.PlayMarketI18n && typeof PlayMarketI18n.apply === 'function') {
+          PlayMarketI18n.apply();
+        }
       });
       return true;
     } catch (err) {

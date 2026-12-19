@@ -30,9 +30,9 @@
   <link rel="stylesheet" href="css/chapters.css?v=11">
   <link rel="stylesheet" href="css/trust.css?v=18">
   <link rel="stylesheet" href="css/checkout.css?v=25">
-  <link rel="stylesheet" href="css/knowledge.css?v=2">
+  <link rel="stylesheet" href="css/knowledge.css?v=3">
 
-  <link rel="stylesheet" href="knowledge/play-market.css?v=3">
+  <link rel="stylesheet" href="knowledge/play-market.css?v=5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -69,7 +69,7 @@
   <script src="js/faq-copy.js?v=18" defer></script>
   <script src="js/service-copy.js?v=26" defer></script>
   <script src="js/trust-copy.js?v=11" defer></script>
-  <script src="js/knowledge-copy.js?v=2" defer></script>
+  <script src="js/knowledge-copy.js?v=5" defer></script>
   <script src="js/i18n.js?v=10" defer></script>
   <script src="js/drawers.js?v=11" defer></script>
   <script src="js/api.js?v=9" defer></script>
@@ -77,8 +77,9 @@
   <script src="js/app.js?v=10" defer></script>
   <script src="js/landing.js?v=12" defer></script>
   <script src="js/trust.js?v=12" defer></script>
-  <script src="js/knowledge.js?v=2" defer></script>
-  <script src="knowledge/play-market-app.js?v=3" defer></script>
+  <script src="js/knowledge.js?v=4" defer></script>
+  <script src="knowledge/play-market-i18n.js?v=3" defer></script>
+  <script src="knowledge/play-market-app.js?v=6" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Service","name":"DevTestHub Private Google Play Testing","serviceType":"Google Play closed testing","url":"https://devtesthub.app/","provider":{"@type":"Organization","name":"DevTestHub","url":"https://devtesthub.app/"},"description":"A developer community for mutual Google Play testing and for growing published apps. The same community runs a managed 15-day private test with 12+ real testers. A written app review is available in the extended package.","offers":[{"@type":"Offer","name":"Private test, crypto","price":"20","priceCurrency":"USD","url":"https://devtesthub.app/#services/testing"},{"@type":"Offer","name":"Private test, PayPal or bank","price":"20","priceCurrency":"USD","url":"https://devtesthub.app/#services/testing"},{"@type":"Offer","name":"Detailed app review","price":"65","priceCurrency":"USD","url":"https://devtesthub.app/#services/testing"}]}
   </script>
@@ -315,7 +316,7 @@
 <section data-view id="knowledge/play-market" class="chapter knowledge-chapter kb-play-wide">
 <nav class="trail" aria-label="Breadcrumb"><a href="#top" data-i18n="directoryHome">Home</a> <i aria-hidden="true">/</i> <a href="#knowledge" data-i18n="trailKnowledge">Knowledge</a> <i aria-hidden="true">/</i> <span class="trail-current" aria-current="page" data-i18n="trailPlayMarket">Google Play Market</span></nav>
 <a class="kb-play-back" href="#knowledge" data-i18n="kbBackToHub">← Knowledge base</a>
-<div class="kb-play-root font-sans antialiased">
+<div class="kb-play-root font-sans antialiased" data-pm-root lang="en">
     <header class="sticky top-0 z-40 bg-alabaster/95 backdrop-blur border-b border-stone-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
@@ -325,62 +326,62 @@
                     </div>
                     <div>
                         <div class="flex items-center gap-2 flex-wrap">
-                            <h1 class="text-base sm:text-lg font-bold text-ink leading-tight">
-                                Архитектура и алгоритмы Google Play Market
+                            <h1 class="text-base sm:text-lg font-bold text-ink leading-tight" data-i18n="kbGuideTitle">
+                                Architecture and algorithms of Google Play Market
                             </h1>
-                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-sand text-navy border border-stone-300">
-                                Редакция 2026
+                            <span class="kb-edition-pill text-xs font-semibold px-2 py-0.5 rounded" data-i18n="kbEdition">
+                                Edition 2026
                             </span>
                         </div>
-                        <p class="text-xs text-slatewarm hidden sm:block">
-                            Интерактивное исследование ранжирования, метрик Vitals, ASO, экономики и антифрода
+                        <p class="text-xs text-slatewarm hidden sm:block" data-i18n="kbGuideLead">
+                            Interactive research of ranking, Android Vitals, ASO, unit economics and anti-fraud.
                         </p>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-1.5 flex-wrap" id="evidenceFilterBar" role="group" aria-label="Фильтр уровня достоверности">
-                    <span class="text-xs font-medium text-slatewarm mr-1">Достоверность:</span>
-                    <button type="button" data-level="all" class="ev-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-navy text-white transition">
-                        Все уровни
+                <div class="flex items-center gap-1.5 flex-wrap" id="evidenceFilterBar" role="group" aria-label="Evidence filter" data-i18n-aria="kbFilterAria">
+                    <span class="text-xs font-medium text-slatewarm mr-1" data-i18n="kbFilterLabel">Evidence:</span>
+                    <button type="button" data-level="all" class="ev-btn kb-ev-btn is-active px-2.5 py-1 rounded-md text-xs font-semibold transition" data-i18n="kbFilterAll">
+                        All levels
                     </button>
-                    <button type="button" data-level="A" class="ev-btn px-2.5 py-1 rounded-md text-xs font-medium bg-white text-ink border border-stone-300 hover:bg-sand transition">
-                        Ур. A: Подтверждено
+                    <button type="button" data-level="A" class="ev-btn kb-ev-btn px-2.5 py-1 rounded-md text-xs font-medium transition" data-i18n="kbFilterA">
+                        Level A: Confirmed
                     </button>
-                    <button type="button" data-level="B" class="ev-btn px-2.5 py-1 rounded-md text-xs font-medium bg-white text-ink border border-stone-300 hover:bg-sand transition">
-                        Ур. B: Эмпирика
+                    <button type="button" data-level="B" class="ev-btn kb-ev-btn px-2.5 py-1 rounded-md text-xs font-medium transition" data-i18n="kbFilterB">
+                        Level B: Empirical
                     </button>
-                    <button type="button" data-level="C" class="ev-btn px-2.5 py-1 rounded-md text-xs font-medium bg-white text-ink border border-stone-300 hover:bg-sand transition">
-                        Ур. C: Неопределенность
+                    <button type="button" data-level="C" class="ev-btn kb-ev-btn px-2.5 py-1 rounded-md text-xs font-medium transition" data-i18n="kbFilterC">
+                        Level C: Uncertainty
                     </button>
                 </div>
             </div>
 
-            <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2.5 pt-1 border-t border-stone-200/70" aria-label="Навигация по разделам">
-                <a href="#knowledge/play-market/section-ml" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-ink border border-stone-200 hover:border-navy hover:text-navy transition">
-                    🧭 Поверхности и ML
-                </a>
-                <a href="#knowledge/play-market/section-formula" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-ink border border-stone-200 hover:border-navy hover:text-navy transition">
-                    📐 Формула и Симулятор
-                </a>
-                <a href="#knowledge/play-market/section-vitals" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-ink border border-stone-200 hover:border-navy hover:text-navy transition">
-                    🩺 Android Vitals 2026
-                </a>
-                <a href="#knowledge/play-market/section-aso" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-ink border border-stone-200 hover:border-navy hover:text-navy transition">
-                    🔍 ASO, CRO и Витрины
-                </a>
-                <a href="#knowledge/play-market/section-economy" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-ink border border-stone-200 hover:border-navy hover:text-navy transition">
-                    💰 Экономика и Допуск
-                </a>
-                <a href="#knowledge/play-market/section-framework" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-ink border border-stone-200 hover:border-navy hover:text-navy transition">
-                    🚀 Фреймворк и Источники
-                </a>
+            <nav class="kb-play-toc-mobile no-scrollbar" aria-label="Guide sections">
+                <a href="#knowledge/play-market/section-ml" class="kb-toc-link" data-i18n="kbToc1">Surfaces &amp; ML</a>
+                <a href="#knowledge/play-market/section-formula" class="kb-toc-link" data-i18n="kbToc2">Formula &amp; simulator</a>
+                <a href="#knowledge/play-market/section-vitals" class="kb-toc-link" data-i18n="kbToc3">Android Vitals 2026</a>
+                <a href="#knowledge/play-market/section-aso" class="kb-toc-link" data-i18n="kbToc4">ASO, CRO &amp; listings</a>
+                <a href="#knowledge/play-market/section-economy" class="kb-toc-link" data-i18n="kbToc5">Economics &amp; access</a>
+                <a href="#knowledge/play-market/section-framework" class="kb-toc-link" data-i18n="kbToc6">Framework &amp; sources</a>
             </nav>
         </div>
     </header>
 
-    <div class="kb-play-main "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-10">
+    <div class="kb-play-layout">
 
-        <section class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm">
+<aside class="kb-play-toc" aria-label="Guide sections">
+  <p class="kb-play-toc-label" data-i18n="kbTocLabel">On this page</p>
+  <ol class="kb-play-toc-list">
+    <li><a href="#knowledge/play-market/section-ml" class="kb-toc-link" data-pm="toc1" data-i18n="kbToc1">Surfaces &amp; ML</a></li>
+    <li><a href="#knowledge/play-market/section-formula" class="kb-toc-link" data-pm="toc2" data-i18n="kbToc2">Formula &amp; simulator</a></li>
+    <li><a href="#knowledge/play-market/section-vitals" class="kb-toc-link" data-pm="toc3" data-i18n="kbToc3">Android Vitals 2026</a></li>
+    <li><a href="#knowledge/play-market/section-aso" class="kb-toc-link" data-pm="toc4" data-i18n="kbToc4">ASO, CRO &amp; listings</a></li>
+    <li><a href="#knowledge/play-market/section-economy" class="kb-toc-link" data-pm="toc5" data-i18n="kbToc5">Economics &amp; access</a></li>
+    <li><a href="#knowledge/play-market/section-framework" class="kb-toc-link" data-pm="toc6" data-i18n="kbToc6">Framework &amp; sources</a></li>
+  </ol>
+</aside>
+<div class="kb-play-content space-y-14 sm:space-y-16">
+        <section class="kb-play-block bg-white rounded-2xl p-6 sm:p-8">
             <div class="max-w-4xl">
                 <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-sand text-navy text-xs font-semibold mb-3">
                     <span>🔬</span>
@@ -425,22 +426,22 @@
             </div>
 
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mt-5 pt-5 border-t border-stone-200">
-                <div class="p-3.5 rounded-xl bg-alabaster border border-stone-200">
+                <div class="p-4 rounded-xl bg-alabaster kb-inset">
                     <div class="text-xs font-medium text-slatewarm">Скорость ML-скоринга</div>
                     <div class="text-lg sm:text-xl font-bold text-navy mt-0.5">&gt;10M/с • 14 мс</div>
                     <div class="text-[11px] text-slatewarm mt-1">Продакшен Wide &amp; Deep [Ур. A]</div>
                 </div>
-                <div class="p-3.5 rounded-xl bg-alabaster border border-stone-200">
+                <div class="p-4 rounded-xl bg-alabaster kb-inset">
                     <div class="text-xs font-medium text-slatewarm">Пороги Core Vitals</div>
                     <div class="text-lg sm:text-xl font-bold text-copper mt-0.5">1.09% / 0.47%</div>
                     <div class="text-[11px] text-slatewarm mt-1">Crash / ANR на DAU + 5% Wake Locks [Ур. A]</div>
                 </div>
-                <div class="p-3.5 rounded-xl bg-alabaster border border-stone-200">
+                <div class="p-4 rounded-xl bg-alabaster kb-inset">
                     <div class="text-xs font-medium text-slatewarm">Порог фичеринга</div>
                     <div class="text-lg sm:text-xl font-bold text-sage mt-0.5">96% ≥ 4.0 ★</div>
                     <div class="text-[11px] text-slatewarm mt-1">Пик распределения 4.2–4.6 ★ [Ур. B]</div>
                 </div>
-                <div class="p-3.5 rounded-xl bg-alabaster border border-stone-200">
+                <div class="p-4 rounded-xl bg-alabaster kb-inset">
                     <div class="text-xs font-medium text-slatewarm">Реформа комиссий 2026</div>
                     <div class="text-lg sm:text-xl font-bold text-navy mt-0.5">10% + 5%</div>
                     <div class="text-[11px] text-slatewarm mt-1">Service + Billing с 30.06.2026 [Ур. A]</div>
@@ -449,7 +450,7 @@
         </section>
 
         <section id="section-ml" class="scroll-mt-28 space-y-5">
-            <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm">
+            <div class="kb-play-block bg-white rounded-2xl p-6 sm:p-8">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span class="text-xs font-bold uppercase tracking-wider text-navy">Раздел 1 • Архитектура дистрибуции</span>
                     <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-emerald-50 text-sage border border-emerald-200">Уровень A / B</span>
@@ -463,7 +464,7 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                     <div class="lg:col-span-5 flex flex-col gap-2" id="surfaceTabs">
-                        <button type="button" data-surface="search" class="surface-tab text-left p-4 rounded-xl border-2 border-navy bg-sand/60 transition">
+                        <button type="button" data-surface="search" class="surface-tab text-left p-4 rounded-xl kb-soft-card is-active transition">
                             <div class="flex items-center justify-between">
                                 <span class="font-bold text-sm text-ink">1. Search (Поиск Google Play)</span>
                                 <span class="text-xs font-semibold text-navy">Explicit Intent</span>
@@ -555,7 +556,7 @@
         </section>
 
         <section id="section-formula" class="scroll-mt-28 space-y-5">
-            <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm">
+            <div class="kb-play-block bg-white rounded-2xl p-6 sm:p-8">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span class="text-xs font-bold uppercase tracking-wider text-navy">Раздел 2 • Математическая модель видимости</span>
                     <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-50 text-copper border border-amber-200">Уровень B / C • Погрешность ±10–20%</span>
@@ -687,7 +688,7 @@
         </section>
 
         <section id="section-vitals" class="scroll-mt-28 space-y-5">
-            <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm">
+            <div class="kb-play-block bg-white rounded-2xl p-6 sm:p-8">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span class="text-xs font-bold uppercase tracking-wider text-navy">Раздел 3 • Техническое здоровье (Core Vitals)</span>
                     <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-emerald-50 text-sage border border-emerald-200">Официальные пороги 2026 • Уровень A</span>
@@ -814,7 +815,7 @@
         </section>
 
         <section id="section-aso" class="scroll-mt-28 space-y-5">
-            <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm">
+            <div class="kb-play-block bg-white rounded-2xl p-6 sm:p-8">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span class="text-xs font-bold uppercase tracking-wider text-navy">Раздел 4 • Индексация, конверсия (CRO) и LiveOps</span>
                     <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-emerald-50 text-sage border border-emerald-200">Уровень A / B</span>
@@ -830,28 +831,28 @@
                     <div class="lg:col-span-6 space-y-3">
                         <h3 class="text-sm sm:text-base font-bold text-ink">Иерархия индексируемых полей и лимиты</h3>
                         <div class="space-y-2.5 text-xs">
-                            <div class="p-3.5 rounded-xl bg-alabaster border border-stone-200">
+                            <div class="p-4 rounded-xl bg-alabaster kb-inset">
                                 <div class="flex justify-between font-bold text-ink">
                                     <span>1. App Title (Название)</span>
                                     <span class="font-mono text-navy">30 символов • Вес: Макс.</span>
                                 </div>
                                 <p class="text-slatewarm mt-1">Главный ключ сразу после бренда. Запрещены эмодзи, ALL CAPS (если не бренд), знаки «#1», «Лучшее», «Бесплатно».</p>
                             </div>
-                            <div class="p-3.5 rounded-xl bg-alabaster border border-stone-200">
+                            <div class="p-4 rounded-xl bg-alabaster kb-inset">
                                 <div class="flex justify-between font-bold text-ink">
                                     <span>2. Short Description</span>
                                     <span class="font-mono text-navy">80 символов • Вес: Высокий</span>
                                 </div>
                                 <p class="text-slatewarm mt-1">Видно до раскрытия карточки; влияет на CTR и CVR. Не дублируйте ключи из Title; выносите главную ценность в начало.</p>
                             </div>
-                            <div class="p-3.5 rounded-xl bg-alabaster border border-stone-200">
+                            <div class="p-4 rounded-xl bg-alabaster kb-inset">
                                 <div class="flex justify-between font-bold text-ink">
                                     <span>3. Full Description</span>
                                     <span class="font-mono text-navy">4 000 символов • NLP-анализ</span>
                                 </div>
                                 <p class="text-slatewarm mt-1">Анализируется NLP-моделями (близкими к Cloud Natural Language API) для определения сущностей. Keyword stuffing ведет к пессимизации.</p>
                             </div>
-                            <div class="p-3.5 rounded-xl bg-alabaster border border-stone-200">
+                            <div class="p-4 rounded-xl bg-alabaster kb-inset">
                                 <div class="flex justify-between font-bold text-ink">
                                     <span>4. Package Name, Tags &amp; Reviews</span>
                                     <span class="font-mono text-navy">До 5 тегов • Кластеризация</span>
@@ -914,7 +915,7 @@
         </section>
 
         <section id="section-economy" class="scroll-mt-28 space-y-5">
-            <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm">
+            <div class="kb-play-block bg-white rounded-2xl p-6 sm:p-8">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span class="text-xs font-bold uppercase tracking-wider text-navy">Раздел 5 • Экономика, реформа 2026 и защита экосистемы</span>
                     <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-emerald-50 text-sage border border-emerald-200">Уровень A / B</span>
@@ -1009,7 +1010,7 @@
         </section>
 
         <section id="section-framework" class="scroll-mt-28 space-y-5">
-            <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm">
+            <div class="kb-play-block bg-white rounded-2xl p-6 sm:p-8">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span class="text-xs font-bold uppercase tracking-wider text-navy">Раздел 6 • Операционный план, открытые вопросы и источники</span>
                     <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sand text-navy border border-stone-300">Практикум &amp; Библиография</span>
@@ -1167,15 +1168,13 @@
             </div>
         </section>
 
-    </div>
-<footer class="border-t border-stone-200 bg-sand/60 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slatewarm">
-            <div>
-                <strong>Google Play Market Deep Research (2026)</strong> — аналитическое руководство для этичного развития продуктов и AI инди-разработчиков.
-            </div>
-            <div>
-                Все данные верифицированы по открытым публикациям Google, судебным документам и отраслевым исследованиям.
-            </div>
+    </div><!-- /.kb-play-content -->
+    </div><!-- /.kb-play-layout -->
+
+    <footer class="kb-play-footer">
+        <div class="py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div data-i18n="kbGuideFooterLead"><strong>Google Play Market Deep Research (2026)</strong> — analytical guide for ethical product growth and indie AI builders.</div>
+            <div data-i18n="kbGuideFooterNote">All data verified against open Google publications, court records, and industry research.</div>
         </div>
     </footer>
 </div>

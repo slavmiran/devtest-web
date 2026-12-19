@@ -1,5 +1,5 @@
 
-/* Play Market guide — dark adaptation of NotebookLM/Gemini template (structure unchanged). */
+/* Play Market guide — dark adaptation + denser editorial layout */
 .kb-play-root {
   --kb-alabaster: #0b1220;
   --kb-sand: #121a2b;
@@ -9,13 +9,14 @@
   --kb-copper: #f0a35a;
   --kb-sage: #5ec8b7;
   --kb-card: #101827;
-  --kb-border: rgba(148, 163, 184, 0.22);
+  --kb-border: rgba(148, 163, 184, 0.14);
+  --kb-border-soft: rgba(148, 163, 184, 0.08);
   color: var(--kb-ink);
   background: transparent;
   font-family: Inter, system-ui, -apple-system, sans-serif;
-  /* Width/gutters come from the template's max-w-7xl + px-* inside */
   width: 100%;
 }
+
 .kb-play-root .chart-container {
   position: relative;
   width: 100%;
@@ -32,18 +33,18 @@
 .kb-play-root .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 .kb-play-root input[type="range"] { accent-color: #7eb6ff; }
 
-/* Remap light Tailwind utility colors used by the template */
+/* Remap light Tailwind utility colors */
 .kb-play-root .bg-alabaster { background-color: var(--kb-alabaster) !important; }
 .kb-play-root .bg-alabaster\/95 { background-color: rgba(11, 18, 32, 0.95) !important; }
 .kb-play-root .bg-sand { background-color: var(--kb-sand) !important; }
-.kb-play-root .bg-sand\/60 { background-color: rgba(18, 26, 43, 0.6) !important; }
-.kb-play-root .bg-sand\/70 { background-color: rgba(18, 26, 43, 0.7) !important; }
+.kb-play-root .bg-sand\/60 { background-color: rgba(18, 26, 43, 0.55) !important; }
+.kb-play-root .bg-sand\/70 { background-color: rgba(18, 26, 43, 0.65) !important; }
 .kb-play-root .bg-white { background-color: var(--kb-card) !important; }
 .kb-play-root .bg-navy { background-color: #1e3a5f !important; color: #fff !important; }
 .kb-play-root .bg-amber-50,
 .kb-play-root .bg-amber-50\/40,
-.kb-play-root .bg-amber-50\/50 { background-color: rgba(180, 83, 9, 0.12) !important; }
-.kb-play-root .bg-emerald-50 { background-color: rgba(42, 111, 104, 0.18) !important; }
+.kb-play-root .bg-amber-50\/50 { background-color: rgba(180, 83, 9, 0.1) !important; }
+.kb-play-root .bg-emerald-50 { background-color: rgba(42, 111, 104, 0.14) !important; }
 
 .kb-play-root .text-ink { color: var(--kb-ink) !important; }
 .kb-play-root .text-slatewarm { color: var(--kb-slatewarm) !important; }
@@ -56,44 +57,270 @@
 .kb-play-root .border-stone-200,
 .kb-play-root .border-stone-200\/70,
 .kb-play-root .border-stone-300 { border-color: var(--kb-border) !important; }
-.kb-play-root .border-navy { border-color: #3d6aa5 !important; }
-.kb-play-root .border-amber-200 { border-color: rgba(240, 163, 90, 0.35) !important; }
-.kb-play-root .border-emerald-200 { border-color: rgba(94, 200, 183, 0.35) !important; }
-.kb-play-root .divide-stone-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--kb-border) !important; }
+.kb-play-root .border-navy { border-color: rgba(126, 182, 255, 0.35) !important; }
+.kb-play-root .border-amber-200 { border-color: rgba(240, 163, 90, 0.28) !important; }
+.kb-play-root .border-emerald-200 { border-color: rgba(94, 200, 183, 0.28) !important; }
+.kb-play-root .divide-stone-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--kb-border-soft) !important; }
 
-.kb-play-root .hover\:border-navy:hover { border-color: #7eb6ff !important; }
+.kb-play-root .hover\:border-navy:hover { border-color: rgba(126, 182, 255, 0.45) !important; }
 .kb-play-root .hover\:text-navy:hover { color: #7eb6ff !important; }
 .kb-play-root .hover\:bg-sand:hover,
-.kb-play-root .hover\:bg-sand\/40:hover { background-color: rgba(18, 26, 43, 0.85) !important; }
-.kb-play-root .hover\:bg-stone-200:hover { background-color: rgba(148, 163, 184, 0.12) !important; }
+.kb-play-root .hover\:bg-sand\/40:hover { background-color: rgba(18, 26, 43, 0.75) !important; }
+.kb-play-root .hover\:bg-stone-200:hover { background-color: rgba(148, 163, 184, 0.1) !important; }
 .kb-play-root .focus\:border-navy:focus { border-color: #7eb6ff !important; }
 
+/* Sticky chrome */
 .kb-play-root > header.sticky {
-  top: 70px; /* below .site-header */
+  top: 70px;
   z-index: 25;
   background: rgba(11, 18, 32, 0.92) !important;
-  border-bottom-color: var(--kb-border) !important;
+  border-bottom: 1px solid var(--kb-border-soft) !important;
+  backdrop-filter: blur(12px);
 }
 @media (max-width: 900px) {
   .kb-play-root > header.sticky { top: 58px; }
 }
-.kb-play-root .scroll-mt-28 { scroll-margin-top: 11rem; }
+.kb-play-root .scroll-mt-28 { scroll-margin-top: 9.5rem; }
 .kb-play-root .opacity-35 { opacity: 0.35 !important; }
-.kb-play-root .ring-2 { box-shadow: 0 0 0 2px #3d6aa5 !important; }
+.kb-play-root .ring-2 { box-shadow: 0 0 0 1px rgba(126, 182, 255, 0.45) !important; }
 .kb-play-root .ring-navy { --tw-ring-color: #3d6aa5; }
 
-/* Evidence filter active state (JS toggles bg-navy text-white) */
-.kb-play-root .ev-btn.bg-navy { background-color: #1e3a5f !important; color: #fff !important; }
-.kb-play-root .nav-pill.is-active,
-.kb-play-root a.nav-pill[aria-current="true"] {
-  border-color: #7eb6ff !important;
-  color: #7eb6ff !important;
+.kb-edition-pill {
+  background: rgba(126, 182, 255, 0.1) !important;
+  color: var(--kb-navy) !important;
+  border: 1px solid transparent !important;
 }
 
-/* Hide duplicate top chrome when inside DevTestHub chapter (we keep trail outside) */
-.kb-play-root > header .w-9.h-9 { /* keep brand mark */ }
+/* Evidence filter — soft chips, no heavy outline */
+.kb-play-root .kb-ev-btn {
+  background: transparent !important;
+  color: var(--kb-slatewarm) !important;
+  border: 1px solid transparent !important;
+}
+.kb-play-root .kb-ev-btn:hover {
+  background: rgba(148, 163, 184, 0.08) !important;
+  color: var(--kb-ink) !important;
+}
+.kb-play-root .kb-ev-btn.is-active,
+.kb-play-root .kb-ev-btn.bg-navy,
+.kb-play-root .ev-btn.bg-navy {
+  background: rgba(126, 182, 255, 0.14) !important;
+  color: #dbeafe !important;
+  border-color: transparent !important;
+  font-weight: 600 !important;
+}
 
-/* Chapter shell: template max-w-7xl (80rem) + industry side gutters */
+/* Soft interactive cards (surface tabs etc.) */
+.kb-play-root .kb-soft-card {
+  background: rgba(16, 24, 39, 0.55) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+.kb-play-root .kb-soft-card:hover {
+  background: rgba(18, 26, 43, 0.9) !important;
+}
+.kb-play-root .kb-soft-card.is-active,
+.kb-play-root .surface-tab.border-2,
+.kb-play-root .surface-tab.border-navy {
+  background: rgba(126, 182, 255, 0.08) !important;
+  border: 1px solid rgba(126, 182, 255, 0.28) !important;
+  box-shadow: none !important;
+}
+
+.kb-play-root .kb-inset {
+  border: 1px solid var(--kb-border-soft) !important;
+  background: rgba(11, 18, 32, 0.55) !important;
+}
+.kb-play-root .ev-card {
+  border-color: var(--kb-border-soft) !important;
+  padding: 1.1rem 1.15rem !important;
+}
+.kb-play-root .ml-stage {
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  background: rgba(16, 24, 39, 0.45) !important;
+}
+.kb-play-root .ml-stage.is-active,
+.kb-play-root .ml-stage.border-navy {
+  border-color: rgba(126, 182, 255, 0.28) !important;
+  background: rgba(126, 182, 255, 0.08) !important;
+}
+
+/* Section blocks — more air, lighter frame */
+.kb-play-root .kb-play-block {
+  background: rgba(16, 24, 39, 0.72) !important;
+  border: 1px solid var(--kb-border-soft) !important;
+  box-shadow: none !important;
+}
+.kb-play-root .kb-play-block + .kb-play-block,
+.kb-play-root .kb-play-content > section {
+  margin-top: 0; /* gap via space-y on parent */
+}
+.kb-play-root .kb-play-content {
+  min-width: 0;
+}
+.kb-play-root .kb-play-content > section.scroll-mt-28 {
+  padding-top: 0.25rem;
+}
+
+/* Kill heavy Tailwind borders inside guide where they fight the soft look */
+.kb-play-root .kb-play-block .border-2 {
+  border-width: 1px !important;
+}
+.kb-play-root table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.kb-play-root th,
+.kb-play-root td {
+  padding: 0.75rem 0.85rem !important;
+}
+
+/* Layout: sidebar TOC + content */
+.kb-play-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2rem;
+}
+@media (min-width: 640px) {
+  .kb-play-layout { padding: 1.5rem 1.5rem 2.5rem; gap: 1.5rem; }
+}
+@media (min-width: 1024px) {
+  .kb-play-layout {
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    gap: 2rem;
+    padding: 1.75rem 2rem 3rem;
+    align-items: start;
+  }
+}
+
+.kb-play-toc {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .kb-play-toc {
+    display: block;
+    position: sticky;
+    top: 9.5rem;
+    align-self: start;
+    padding: 0.25rem 0.5rem 0.25rem 0;
+  }
+}
+.kb-play-toc-label {
+  margin: 0 0 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--kb-slatewarm);
+}
+.kb-play-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem;
+  border-left: 1px solid var(--kb-border-soft);
+}
+.kb-play-toc-list .kb-toc-link {
+  display: block;
+  padding: 0.45rem 0.65rem 0.45rem 0.85rem;
+  margin-left: -1px;
+  border-left: 2px solid transparent;
+  color: var(--kb-slatewarm);
+  text-decoration: none;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  border-radius: 0 8px 8px 0;
+  transition: color .15s ease, background .15s ease, border-color .15s ease;
+}
+.kb-play-toc-list .kb-toc-link:hover {
+  color: var(--kb-ink);
+  background: rgba(148, 163, 184, 0.06);
+  text-decoration: none;
+}
+.kb-play-toc-list .kb-toc-link.is-active,
+.kb-play-toc-list .kb-toc-link[aria-current="true"] {
+  color: #dbeafe;
+  border-left-color: #7eb6ff;
+  background: rgba(126, 182, 255, 0.08);
+}
+
+/* Mobile horizontal TOC under sticky header */
+.kb-play-toc-mobile {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding: 0.55rem 0 0.15rem;
+  margin-top: 0.15rem;
+  border-top: 1px solid var(--kb-border-soft);
+}
+.kb-play-toc-mobile .kb-toc-link {
+  flex: 0 0 auto;
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 550;
+  color: var(--kb-slatewarm);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid transparent;
+}
+.kb-play-toc-mobile .kb-toc-link:hover {
+  color: var(--kb-ink);
+  background: rgba(148, 163, 184, 0.08);
+  text-decoration: none;
+}
+.kb-play-toc-mobile .kb-toc-link.is-active,
+.kb-play-toc-mobile .kb-toc-link[aria-current="true"] {
+  color: #dbeafe;
+  background: rgba(126, 182, 255, 0.12);
+}
+@media (min-width: 1024px) {
+  .kb-play-toc-mobile { display: none; }
+}
+
+.kb-play-footer {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  border-top: 1px solid var(--kb-border-soft);
+  color: var(--kb-slatewarm);
+  font-size: 0.75rem;
+}
+@media (min-width: 640px) {
+  .kb-play-footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+}
+@media (min-width: 1024px) {
+  .kb-play-footer { padding-left: 2rem; padding-right: 2rem; }
+}
+
+/* Extra breathing room inside common nested grids */
+.kb-play-root .kb-play-block .grid { gap: 1rem !important; }
+.kb-play-root .kb-play-block .space-y-3 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.9rem !important;
+}
+.kb-play-root .kb-play-block .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 1.1rem !important;
+}
+.kb-play-root .kb-play-block .space-y-5 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 1.35rem !important;
+}
+.kb-play-root .kb-play-content.space-y-14 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 3.25rem !important;
+}
+@media (min-width: 640px) {
+  .kb-play-root .kb-play-content.sm\:space-y-16 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 3.75rem !important;
+  }
+}
+
+/* Chapter shell width */
 #knowledge\/play-market.chapter.knowledge-chapter.kb-play-wide {
   width: min(80rem, calc(100% - 48px));
   max-width: none;
@@ -105,3 +332,14 @@
     width: calc(100% - 32px);
   }
 }
+
+.kb-play-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.25rem 0 0.85rem;
+  color: var(--quiet, #9aa8bd);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+.kb-play-back:hover { color: #e8eef8; text-decoration: none; }
